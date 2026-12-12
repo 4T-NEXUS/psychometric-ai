@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פסיכומטרי חדש בלי אנגלית | אבחון חינם</title>
+<meta name="description" content="אבחון חינם של 15 שאלות לפסיכומטרי בפורמט החדש. בלי אנגלית. תכנית לימוד אישית.">
+<meta property="og:title" content="הפסיכומטרי החדש בלי אנגלית: בודק כתיבה, מחשבון ציון ואבחון חינם">
+<meta property="og:description" content="כלים חינמיים לפורמט החדש של אפריל 2027: בודק מטלת כתיבה, מחשבון ציון דו-תחומי ואבחון 15 שאלות.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<style>
+:root{--ink:#0b1630;--bg:#ffffff;--soft:#f1f5ff;--brand:#1747d6;--brand-dark:#0f2f94;--ok:#0a7a3d;--okbg:#e3f6ea;--bad:#b3261e;--badbg:#fdeceb;--line:#c9d3ee;--gold:#ffd54a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Heebo","Assistant","Segoe UI",system-ui,Arial,sans-serif;font-size:19px;line-height:1.75;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.35;margin:0 0 14px}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.2rem}
+ul{padding:0 22px 0 0;margin:0 0 14px}
+li{margin-bottom:10px}
+.proto{background:#f3f6fc;color:#1d2b52;border-bottom:1px solid var(--line);text-align:center;font-weight:600;font-size:14px;padding:6px 12px}
+.hero{background:var(--ink);color:#fff;padding:44px 0 48px}
+.hero h1{color:#fff}
+.hero .sub{font-size:1.15rem;color:#dbe4ff}
+.hero ul{list-style:none;padding:0}
+.hero li:before{content:"\2713";color:#7dffb0;margin-left:10px;font-weight:700}
+.btn{display:inline-block;border:0;border-radius:14px;padding:16px 26px;font:inherit;font-weight:800;cursor:pointer;background:var(--brand);color:#fff;text-align:center;min-height:56px}
+.btn:hover,.btn:focus{background:var(--brand-dark)}
+.btn.big{width:100%;font-size:1.15rem}
+.btn.gold{background:var(--gold);color:#111}
+.btn.gold:hover{background:#ffc400}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+section.block{padding:40px 0;border-bottom:1px solid var(--line)}
+.card{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.grid{display:grid;gap:14px}
+@media(min-width:640px){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:1fr 1fr}}
+.step-n{display:inline-block;background:var(--brand);color:#fff;width:38px;height:38px;border-radius:50%;text-align:center;line-height:38px;font-weight:800;margin-bottom:8px}
+.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+.price .new{font-size:2.6rem;font-weight:900;color:var(--brand)}
+.price .old{font-size:1.3rem;text-decoration:line-through;color:#444}
+.small{font-size:15px;color:#2a3558}
+details{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+footer{padding:30px 0 60px;font-size:15px;color:#2a3558}
+.hidden{display:none!important}
+/* quiz */
+.topbar{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--line);padding:12px 0;z-index:5}
+.progress{height:14px;background:#dfe6fa;border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:16px;gap:10px;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.qtext{font-size:1.25rem;font-weight:700;margin:18px 0}
+.passage{background:#fffbe6;border:2px solid #e6d27a;border-radius:14px;padding:16px;margin:14px 0;font-size:18px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:#fff;border:3px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;font:inherit;cursor:pointer;color:var(--ink);min-height:60px}
+.opt:hover{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--soft);font-weight:700}
+.opt .l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft);border:2px solid var(--line);text-align:center;line-height:32px;font-weight:800}
+.opt.sel .l{background:var(--brand);color:#fff;border-color:var(--brand)}
+.nav{display:flex;gap:12px;margin:18px 0}
+.nav .btn{flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 30px}
+.dot{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.dot.done{background:var(--soft);border-color:var(--brand)}
+.dot.cur{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chart{margin:10px 0}
+/* results */
+.score{font-size:3rem;font-weight:900;color:var(--brand)}
+.bar{height:22px;background:#dfe6fa;border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.bar>i{display:block;height:100%;background:var(--brand)}
+.rev{border-radius:14px;padding:16px;margin-bottom:14px;border:2px solid}
+.rev.ok{background:var(--okbg);border-color:var(--ok)}
+.rev.bad{background:var(--badbg);border-color:var(--bad)}
+.ai{background:#fff;border-radius:10px;padding:10px 14px;margin-top:10px;border:2px dashed var(--brand)}
+input[type=text]{width:100%;font:inherit;padding:14px;border:3px solid var(--line);border-radius:12px;margin:8px 0;min-height:56px;direction:ltr;text-align:right}
+.err{color:var(--bad);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(5,10,30,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal .box{background:#fff;border-radius:20px;padding:28px;max-width:460px;width:100%;text-align:center}
+.admin{background:#111;color:#e9ffe9;padding:14px 0;font-size:16px;font-family:monospace}
+.admin b{color:#7dffb0}
+.admin button{font:inherit;margin:4px 0 0 8px;padding:6px 12px;border-radius:8px;border:0;cursor:pointer}
+#selftest{font-size:12px;color:#555;padding:4px 20px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{flex:1;min-width:140px;font:inherit;font-weight:800;padding:14px 10px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:56px}
+.tab[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.panel{display:none}.panel.on{display:block}
+textarea{width:100%;font:inherit;padding:14px;border:3px solid var(--line);border-radius:12px;min-height:220px;line-height:1.8;direction:rtl;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.row .btn{flex:1;min-width:130px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(min-width:640px){.stats{grid-template-columns:repeat(5,1fr)}}
+.stat{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--brand)}
+.stat span{font-size:14px}
+.chk{list-style:none;padding:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;margin-bottom:8px;border:2px solid}
+.chk li.ok{background:var(--okbg);border-color:var(--ok)}
+.chk li.no{background:var(--badbg);border-color:var(--bad)}
+.chk .mk{flex:none;font-weight:900;min-width:48px}
+.chip.on{background:var(--okbg);border-color:var(--ok)}
+.chip.off{background:#fff;color:#555}
+.note{background:#fffbe6;border:2px solid #e6d27a;border-radius:12px;padding:10px 14px;font-size:15px}
+label.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:17px}
+label.check input{width:26px;height:26px;flex:none;margin-top:4px}
+.sl{margin:16px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:700}
+input[type=range]{width:100%;height:36px;accent-color:#1747d6;direction:ltr}
+input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--line);border-radius:12px;min-height:52px;direction:ltr;text-align:right}
+.focus .hero,.focus .block:not(#toolsSection),.focus footer{display:none}
+.vs td,.vs th{padding:10px;border:2px solid var(--line);text-align:right;vertical-align:top}
+.vs{border-collapse:collapse;width:100%;margin-bottom:14px}
+.vs th{background:var(--soft)}
+</style>
+</head>
+<body>
+
+<div class="proto">הרשמה מוקדמת ללא חיוב כרגע</div>
+
+<div id="admin" class="admin hidden"><div class="wrap" id="adminBody"></div></div>
+
+<!-- LANDING -->
+<main id="landing">
+  <header class="hero">
+    <div class="wrap">
+      <p class="chip" style="color:#0b1630">100% פורמט חדש. בלי אנגלית. אפריל 2027.</p>
+      <h1>הפסיכומטרי החדש.<br>עם משוב AI על מטלת הכתיבה.</h1>
+      <p class="sub">תרגול חינם יש בכל מקום. כאן מקבלים גם:</p>
+      <ul>
+        <li>משוב AI על מטלת הכתיבה (לפי מחוון מאל"ו)</li>
+        <li>תכנית לימוד אישית למועד 18-19 באפריל 2027</li>
+        <li>רק שני תחומים: כמותי ומילולי</li>
+        <li>הרשמה מוקדמת 199 ש"ח (רגיל: 449 ש"ח ל-90 יום)</li>
+      </ul>
+      <button class="btn gold big" data-tab="writing">נסה בודק כתיבה AI חינם</button>
+      <p></p>
+      <button class="btn ghost big" data-start>התחל אבחון חינם (5 דקות, 15 שאלות)</button>
+      <p class="small" style="color:#cfd8ff">בלי הרשמה. בלי כרטיס אשראי.</p>
+    </div>
+  </header>
+
+  <section class="block" id="toolsSection"><div class="wrap">
+    <h2>3 כלים חינם. נסה עכשיו.</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="writing" id="tab-writing" aria-selected="true">1) בודק כתיבה AI</button>
+      <button class="tab" role="tab" data-tab="calc" id="tab-calc" aria-selected="false">2) מחשבון ציון</button>
+      <button class="tab" role="tab" data-tab="quiz" id="tab-quiz" aria-selected="false">3) אבחון 15 שאלות</button>
+    </div>
+
+    <!-- WRITING -->
+    <div class="panel on" id="panel-writing" role="tabpanel">
+      <h3>בודק מטלת כתיבה AI (הדמיה)</h3>
+      <ul>
+        <li>הדבק חיבור או פסקה.</li>
+        <li>תקבל בדיקת מבנה מיידית.</li>
+        <li>במבחן האמיתי כותבים בכתב יד, לפחות 25 שורות.</li>
+      </ul>
+      <textarea id="essay" aria-label="הדבק כאן חיבור בעברית" placeholder="הדבק כאן חיבור או פסקה בעברית..."></textarea>
+      <div class="row">
+        <button class="btn" id="checkEssay">בדוק עכשיו</button>
+        <button class="btn gold" id="loadSample">טען פסקה לדוגמה</button>
+        <button class="btn ghost" id="clearEssay">נקה</button>
+      </div>
+      <div id="essayOut" class="hidden"></div>
+      <div class="note">זו בדיקת מבנה אוטומטית בסיסית, בתוך הדפדפן. היא לא בודקת איכות תוכן, דקדוק או כתיבה לפי מחוון מאל"ו. את המשוב המלא נבנה בגרסה המלאה.</div>
+      <div class="card" style="margin-top:16px;border-color:var(--brand)" id="essayCta">
+        <h3>רוצה משוב AI מלא לפי מחוון מאל"ו?</h3>
+        <ul><li>ציון תוכן ולשון</li><li>איפה לשפר, משפט אחרי משפט</li></ul>
+        <form class="signup" data-src="checker" novalidate>
+        <label for="c_checker">אימייל או טלפון (וואטסאפ)</label>
+        <input type="text" class="contact" id="c_checker" placeholder="name@mail.com או 050-1234567" autocomplete="email">
+        <p class="small">פרטי הקשר משמשים רק לעדכון על ההשקה. בלי ספאם ובלי מכירה למפרסמים. הנתונים נשמרים באמצעות שירות טפסים מאובטח.</p>
+        <label class="check"><input type="checkbox" class="consent"><span>אני בן/בת 18 ומעלה, או שיש לי אישור הורה להירשם</span></label>
+        <div class="err" role="alert"></div>
+        <button class="btn big" type="submit">קבלו עדכון על משוב AI מלא</button>
+      </form>
+        <div class="signupOk hidden"><p><b>נשמר. תודה!</b> נעדכן אותך בהשקה.</p></div>
+        <p>או שריינו מקום עכשיו:</p>
+        <button class="btn gold big" data-preorder="checker">הזמנה מוקדמת ב-199 ש"ח במקום 449 ש"ח ל-90 יום</button>
+        <p class="small">בלי חיוב כרגע.</p>
+      </div>
+    </div>
+
+    <!-- CALC -->
+    <div class="panel" id="panel-calc" role="tabpanel">
+      <h3>מחשבון ציון דו-תחומי</h3>
+      <ul>
+        <li>חשיבה כמותית: 50%</li>
+        <li>חשיבה מילולית: 50%</li>
+        <li>טווח הציון: 200 עד 800</li>
+      </ul>
+      <div class="tabs">
+        <button class="tab" id="mode-pct" data-mode="pct" aria-selected="true">לפי אחוז נכון</button>
+        <button class="tab" id="mode-scaled" data-mode="scaled" aria-selected="false">לפי ציון תחום, 50 עד 150</button>
+      </div>
+      <div id="calcPct">
+        <div class="sl"><label for="sQ"><span>חשיבה כמותית: אחוז נכון</span><span id="vQ">60%</span></label><input type="range" id="sQ" min="0" max="100" value="60"></div>
+        <div class="sl"><label for="sV"><span>מילולי (שאלות סגורות): אחוז נכון</span><span id="vV">60%</span></label><input type="range" id="sV" min="0" max="100" value="60"></div>
+        <div class="sl"><label for="sW"><span>מטלת כתיבה: הערכה עצמית</span><span id="vW">60%</span></label><input type="range" id="sW" min="0" max="100" value="60"></div>
+        <p class="small">במילולי: 75% שאלות סגורות ו-25% מטלת כתיבה (לפי מאל"ו).</p>
+      </div>
+      <div id="calcScaled" class="hidden">
+        <div class="sl"><label for="nQ">ציון בחשיבה כמותית (50 עד 150)</label><input type="number" id="nQ" min="50" max="150" value="100"></div>
+        <div class="sl"><label for="nV">ציון בחשיבה מילולית (50 עד 150)</label><input type="number" id="nV" min="50" max="150" value="100"></div>
+      </div>
+      <div class="card" id="calcOut" aria-live="polite"></div>
+      <div class="note"><b>חשוב:</b> זו הערכה בלבד. הציון הרשמי של מאל"ו נקבע לפי המיקום שלך ביחס לשאר הנבחנים (נורמה), לא לפי מספר התשובות. ההמרה כאן היא קירוב פשוט.</div>
+      <p></p>
+      <button class="btn gold big" data-preorder="calc">הזמנה מוקדמת ב-199 ש"ח במקום 449 ש"ח ל-90 יום</button>
+      <p class="small">בלי חיוב כרגע.</p>
+    </div>
+
+    <!-- QUIZ TAB -->
+    <div class="panel" id="panel-quiz" role="tabpanel">
+      <h3>אבחון 15 שאלות</h3>
+      <ul>
+        <li>8 שאלות כמותי, 7 שאלות מילולי</li>
+        <li>שאלות מקוריות בפורמט החדש</li>
+        <li>תוצאות לפי תחום והסבר על כל טעות</li>
+      </ul>
+      <button class="btn big" data-start>התחל אבחון חינם (5 דקות, 15 שאלות)</button>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>למה לשלם 199 ש"ח אם יש תרגול חינם?</h2>
+    <table class="vs">
+      <tr><th>תרגול חינם</th><th>המסלול שלנו</th></tr>
+      <tr><td>שאלות וחומר כללי</td><td>רק הפורמט החדש, בלי אנגלית</td></tr>
+      <tr><td>לרוב בלי משוב אישי על כתיבה</td><td>משוב AI על מטלת הכתיבה</td></tr>
+      <tr><td>כולם לומדים אותו דבר</td><td>תכנית אישית לאפריל 2027</td></tr>
+    </table>
+    <p class="small">קורס רגיל עולה לרוב אלפי שקלים.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>מה השתנה בבחינה?</h2>
+    <ul>
+      <li>מדצמבר 2026 יש רק <b>שני תחומים</b>: כמותי ומילולי.</li>
+      <li>אנגלית יוצאת מהבחינה. היא נבחנת בנפרד (אמירנט).</li>
+      <li>הציון: חצי כמותי, חצי מילולי.</li>
+      <li>במילולי יש גם מטלת כתיבה (25% מהתחום).</li>
+      <li>הבחינה נמשכת כ-150 דקות.</li>
+      <li>המועד הבא: 18-19 באפריל 2027.</li>
+    </ul>
+    <p class="small">מקור: אתר מאל"ו (המרכז הארצי לבחינות ולהערכה).</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>איך זה עובד?</h2>
+    <div class="grid three">
+      <div class="card"><span class="step-n">1</span><h3>בדיקה</h3><p>כתיבה, ציון או אבחון.</p></div>
+      <div class="card"><span class="step-n">2</span><h3>נקודות חולשה</h3><p>רואים מה לתקן קודם.</p></div>
+      <div class="card"><span class="step-n">3</span><h3>תכנית אישית</h3><p>תרגול יומי קצר עד אפריל.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>מה מקבלים בהרשמה?</h2>
+    <ul>
+      <li>משוב AI על מטלת הכתיבה</li>
+      <li>תכנית לימוד אישית</li>
+      <li>שאלות מקוריות בפורמט החדש</li>
+      <li>הסבר קצר על כל טעות</li>
+      <li>גישה ל-90 יום</li>
+    </ul>
+    <div class="card" style="border-color:var(--brand)">
+      <h3>הרשמה מוקדמת</h3>
+      <div class="price"><span class="new">199 ש"ח</span><span class="old">449 ש"ח</span></div>
+      <p>מחיר רגיל מתוכנן: 449 ש"ח ל-90 יום.<br>עכשיו: 199 ש"ח למשריינים ראשונים.</p>
+      <button class="btn big" data-preorder="landing">הזמנה מוקדמת ב-199 ש"ח במקום 449 ש"ח ל-90 יום</button>
+      <p class="small">בלי חיוב כרגע. זה רק שריון מקום.</p>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>שאלות נפוצות</h2>
+    <details><summary>זה באמת חינם?</summary><p>כן. הכלים כאן חינם. אין כרטיס אשראי.</p></details>
+    <details><summary>הבודק כאן הוא AI אמיתי?</summary><p>לא עדיין. זו בדיקת מבנה בסיסית בדפדפן. המשוב המלא יגיע בגרסה המלאה.</p></details>
+    <details><summary>השאלות מהבחינה האמיתית?</summary><p>לא. כל השאלות מקוריות. אנחנו לא קשורים למאל"ו.</p></details>
+    <details><summary>מה עם אנגלית?</summary><p>אנגלית כבר לא חלק מהפסיכומטרי. אנחנו לא מתרגלים אותה.</p></details>
+    <details><summary>מתי המבחן הבא?</summary><p>18-19 באפריל 2027. תמיד בדקו באתר מאל"ו.</p></details>
+    <details><summary>האם יש הבטחה לציון?</summary><p>לא. תרגול עוזר, אבל אין הבטחות.</p></details>
+  </div></section>
+
+  <footer><div class="wrap">
+    <p>אתר זה אינו קשור למרכז הארצי לבחינות ולהערכה (מאל"ו). כל השאלות מקוריות.</p>
+    <p>ההסברים והבדיקות כתובים מראש או מבוססים על ספירה בדפדפן.</p>
+    <p><a href="#" id="adminToggle">מצב מייסד</a></p>
+  </div></footer>
+</main>
+
+<!-- QUIZ -->
+<main id="quiz" class="hidden">
+  <div class="topbar"><div class="wrap">
+    <div class="meta">
+      <span id="qCount">שאלה 1 מתוך 15</span>
+      <span class="chip" id="qTopic"></span>
+      <label class="small"><input type="checkbox" id="timerToggle"> טיימר</label>
+      <span id="timer" class="chip hidden">00:00</span>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+  </div></div>
+  <div class="wrap">
+    <div id="qBody"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev">הקודמת</button>
+      <button class="btn" id="next">הבאה</button>
+    </div>
+    <p class="small">אפשר לדלג ולחזור. עוברים בין שאלות בחופשיות.</p>
+    <div class="dots" id="dots"></div>
+  </div>
+</main>
+
+
+<!-- RESULTS -->
+<main id="results" class="hidden"><div class="wrap" style="padding-top:30px;padding-bottom:60px">
+  <h1>התוצאות שלך</h1>
+  <div class="card">
+    <div class="score" id="scoreTotal"></div>
+    <div id="timeUsed" class="small"></div>
+  </div>
+  <h2>לפי תחום</h2>
+  <div id="byTopic"></div>
+  <h2>נקודות חולשה</h2>
+  <div id="weak" class="card"></div>
+
+  <div class="card" style="border-color:var(--brand)">
+    <h2>תכנית לימוד אישית (חינם)</h2>
+    <p>השאר אימייל או וואטסאפ. נשלח לך תכנית לפי החולשות שלך.</p>
+    <form class="signup" data-src="results" novalidate>
+        <label for="c_results">אימייל או טלפון (וואטסאפ)</label>
+        <input type="text" class="contact" id="c_results" placeholder="name@mail.com או 050-1234567" autocomplete="email">
+        <p class="small">פרטי הקשר משמשים רק לעדכון על ההשקה. בלי ספאם ובלי מכירה למפרסמים. הנתונים נשמרים באמצעות שירות טפסים מאובטח.</p>
+        <label class="check"><input type="checkbox" class="consent"><span>אני בן/בת 18 ומעלה, או שיש לי אישור הורה להירשם</span></label>
+        <div class="err" role="alert"></div>
+        <button class="btn big" type="submit">שלחו לי תכנית אישית</button>
+      </form>
+    <div class="signupOk hidden"><p><b>נשמר. תודה!</b></p><div id="plan"></div></div>
+    <p class="small">הפרטים משמשים רק לעדכון על ההשקה.</p>
+  </div>
+
+  <div class="card">
+    <h2>רוצה להמשיך?</h2>
+    <p>מחיר רגיל מתוכנן: 449 ש"ח ל-90 יום.</p>
+    <button class="btn gold big" data-preorder="results">שריין גישה מוקדמת ב-199 ש"ח (במקום 449 ש"ח) ל-90 יום</button>
+    <p class="small">בלי חיוב כרגע.</p>
+  </div>
+
+  <h2>סקירת תשובות</h2>
+  <div id="review"></div>
+  <button class="btn ghost big" id="again">נסה שוב</button>
+  <p style="margin-top:14px"><button class="btn ghost big" id="home">חזרה לדף הראשי</button></p>
+</div></main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h2 id="mTitle">שמרת מקום בהרשמה המוקדמת (בלי חיוב כרגע)</h2>
+    <p>תודה! נעדכן אותך כשנפתח.</p>
+    <p class="small">לא נגבה כסף.</p>
+    <button class="btn big" id="mClose">סגור</button>
+  </div>
+</div>
+<div id="selftest"></div>
+
+<script>
+/*QUESTIONS_START*/
+var QUESTIONS = [
+ {id:1,sec:'quant',topic:'אלגברה',text:'מהו ערכו של <bdi dir="ltr">x</bdi> אם <bdi dir="ltr">3x + 7 = 2x + 19</bdi> ?',opts:['8','10','12','14'],a:2,
+  exp:'מחסרים 2x משני הצדדים ומקבלים x + 7 = 19. מחסרים 7 ומקבלים x = 12.'},
+ {id:2,sec:'quant',topic:'יחס ופרופורציה',text:'במתכון, היחס בין סוכר לקמח הוא <bdi dir="ltr">2:5</bdi>. יש 150 גרם סוכר. כמה גרם קמח צריך?',opts:['375','300','360','400'],a:0,
+  exp:'2 חלקים הם 150 גרם, אז חלק אחד הוא 75 גרם. קמח הוא 5 חלקים: 5 כפול 75 הם 375.'},
+ {id:3,sec:'quant',topic:'אחוזים',text:'מחיר מוצר הוא 200 ש"ח. מורידים 20%. אחר כך מורידים עוד 10% מהמחיר החדש. מה המחיר הסופי?',opts:['160','150','140','144'],a:3,
+  exp:'אחרי 20% הנחה המחיר הוא 160. עוד 10% מ-160 הם 16. המחיר הסופי הוא 144. שימו לב: זה לא 30% הנחה, כי ההנחה השנייה היא על המחיר החדש.'},
+ {id:4,sec:'quant',topic:'גיאומטריה',text:'היקף של מלבן הוא 36 ס"מ. האורך שווה לפעמיים הרוחב. מה שטח המלבן (בסמ"ר)?',opts:['72','54','81','96'],a:0,
+  exp:'נסמן רוחב w ואורך 2w. ההיקף הוא 2(w + 2w) = 6w = 36, אז w = 6 ואורך 12. השטח: 6 כפול 12 הם 72.'},
+ {id:5,sec:'quant',topic:'בעיות מילוליות',text:'דני גומר עבודה לבד ב-6 שעות. רוני גומר אותה לבד ב-3 שעות. כמה זמן ייקח להם לגמור אותה יחד?',opts:['שעה וחצי','שעתיים','3 שעות','4.5 שעות'],a:1,
+  exp:'בשעה אחת דני עושה 1/6 מהעבודה ורוני 1/3. יחד: 1/6 + 2/6 = 3/6 = חצי עבודה בשעה. לכן כל העבודה לוקחת שעתיים.'},
+ {id:6,sec:'quant',topic:'גרפים',text:'הגרף מראה מכירות חודשיות. באיזה אחוז עלו המכירות מפברואר למרץ?',chart:{labels:['ינואר','פברואר','מרץ','אפריל'],values:[40,60,90,50]},opts:['30%','33%','50%','150%'],a:2,
+  exp:'בפברואר 60 ובמרץ 90. העלייה היא 30. אחוז העלייה לפי הערך המקורי: 30 לחלק ל-60 הם 50%.'},
+ {id:7,sec:'quant',topic:'גיאומטריה',text:'במשולש ישר זווית אורכי הניצבים הם 6 ס"מ ו-8 ס"מ. מה היקף המשולש (בס"מ)?',opts:['28','24','14','20'],a:1,
+  exp:'לפי משפט פיתגורס היתר הוא שורש של 36 + 64, כלומר 10. ההיקף: 6 + 8 + 10 = 24.'},
+ {id:8,sec:'quant',topic:'ממוצעים',text:'ממוצע של 5 מספרים הוא 12. מוסיפים מספר שישי והממוצע של ששת המספרים הופך ל-14. מהו המספר השישי?',opts:['18','26','30','24'],a:3,
+  exp:'סכום חמשת המספרים: 5 כפול 12 הם 60. סכום ששת המספרים: 6 כפול 14 הם 84. המספר החדש: 84 פחות 60 הם 24.'},
+ {id:9,sec:'verbal',topic:'אנלוגיות',text:'מצאו זוג מילים עם אותו יחס כמו בזוג שבכותרת.',stem:'מדחום : חום',opts:['מחק : עיפרון','כוס : מים','סרגל : אורך','ספר : עמוד'],a:2,
+  exp:'מדחום הוא כלי שמודד חום. סרגל הוא כלי שמודד אורך. בשאר הזוגות אין יחס של כלי מדידה.'},
+ {id:10,sec:'verbal',topic:'אנלוגיות',text:'מצאו זוג מילים עם אותו יחס כמו בזוג שבכותרת.',stem:'חיוך : צחוק',opts:['פרח : גן','לחישה : צעקה','עיתון : כתב','כביש : מכונית'],a:1,
+  exp:'צחוק הוא חיוך בעוצמה גדולה. צעקה היא לחישה בעוצמה גדולה. היחס הוא דרגה קטנה מול דרגה גדולה.'},
+ {id:11,sec:'verbal',topic:'השלמת משפטים',text:'בחרו את המילה המתאימה ביותר: למרות שהמסקנות נראו ______ בתחילה, בדיקה מעמיקה גילתה שהן נשענות על נתונים חלקיים בלבד.',opts:['מגוחכות','חסרות חשיבות','מסוכנות','מוצקות'],a:3,
+  exp:'המילה "למרות" מסמנת ניגוד. הניגוד לנתונים חלקיים הוא מסקנות שנראו חזקות, כלומר מוצקות.'},
+ {id:12,sec:'verbal',topic:'השלמת משפטים',text:'בחרו את המילה המתאימה ביותר: הקבלן הבטיח לסיים תוך חודש, אך העבודה נמשכה חצי שנה. ההבטחה שלו הייתה ______ מדי.',opts:['זהירה','אופטימית','מדויקת','מאוחרת'],a:1,
+  exp:'הבטיח מעט זמן ולקח הרבה. הבטחה כזו היא אופטימית מדי. "זהירה" ו"מדויקת" הפוכות מהמצב.'},
+ {id:13,sec:'verbal',topic:'הבנת הנקרא',passage:'בעיר קטנה הוחלט לסגור את הספרייה הציבורית בשבתות כדי לחסוך בעלויות. בתוך חודשיים ירד מספר הנכנסים לספרייה בכ-30%. ראש העיר טען שהחיסכון הכספי מצדיק את ההחלטה. הורי תלמידים טענו שהספרייה היא המקום היחיד בעיר שמאפשר פעילות חינוכית חינמית בסוף השבוע.',
+  text:'איזו קביעה נתמכת ישירות על ידי הקטע?',opts:['כל המשפחות בעיר הפסיקו לבקר בספרייה','מספר המבקרים בספרייה ירד אחרי הסגירה בשבתות','ראש העיר הסכים לפתוח את הספרייה מחדש','אין בעיר פעילות חינוכית חינמית אחרת'],a:1,
+  exp:'הקטע אומר שמספר הנכנסים ירד בכ-30%. שאר המשפטים לא כתובים. "המקום היחיד" היא טענה של ההורים, לא עובדה שהקטע קובע.'},
+ {id:14,sec:'verbal',topic:'הבנת הנקרא',passage:'בעיר קטנה הוחלט לסגור את הספרייה הציבורית בשבתות כדי לחסוך בעלויות. בתוך חודשיים ירד מספר הנכנסים לספרייה בכ-30%. ראש העיר טען שהחיסכון הכספי מצדיק את ההחלטה. הורי תלמידים טענו שהספרייה היא המקום היחיד בעיר שמאפשר פעילות חינוכית חינמית בסוף השבוע.',
+  text:'במה חלוקים ראש העיר וההורים?',opts:['אם הספרייה צריכה להישאר פתוחה בימי חול','אם מספר המבקרים ירד','אם יש בעיר יותר מספרייה אחת','אם החיסכון הכספי חשוב יותר מפעילות חינוכית בסוף השבוע'],a:3,
+  exp:'ראש העיר מדגיש חיסכון. ההורים מדגישים פעילות חינוכית בסוף השבוע. הם חלוקים מה חשוב יותר. אף אחד לא חולק על הירידה במבקרים.'},
+ {id:15,sec:'verbal',topic:'הסקה לוגית',text:'כל מתמחה בחברה עבר הכשרה. חלק מהעובדים בחברה הם מתמחים. מה בהכרח נכון?',opts:['חלק מהעובדים בחברה עברו הכשרה','כל העובדים בחברה עברו הכשרה','אף מתמחה אינו עובד בחברה','כל מי שעבר הכשרה הוא מתמחה'],a:0,
+  exp:'יש עובדים שהם מתמחים, וכל מתמחה עבר הכשרה. לכן לפחות חלק מהעובדים עברו הכשרה. שאר המסקנות לא בהכרח נכונות.'}
+];
+/*QUESTIONS_END*/
+
+
+/* ============================================================
+   LEAD CAPTURE CONFIG (optional). Leave blank for local-only mode.
+   While blank: NOTHING is sent anywhere (0 network requests).
+   Leads are saved only in this browser (localStorage).
+
+   Option A: Google Forms
+     provider: 'googleForms'
+     googleForms.actionUrl: 'https://docs.google.com/forms/d/e/FORM_ID/formResponse'
+     googleForms.fields: the "entry.NNNN" id of each question (leave '' to skip a field)
+   Option B: Formspree
+     provider: 'formspree'
+     formspree.endpoint: 'https://formspree.io/f/XXXXXXX'
+   Option C: FormSubmit (no account; first submission sends an activation email to this address)
+     provider: 'formsubmit'
+     formsubmit.email: 'you@example.com'   (or the random alias FormSubmit gives you)
+   Option D: Web3Forms (access key is emailed after entering an email on web3forms.com)
+     provider: 'web3forms'
+     web3forms.accessKey: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+
+   Sent fields: event ('signup' | 'preorder'), contact (signup only; preorder has none),
+   contactType, consent18, source (page area), details (short JSON), at (time).
+   If sending fails, the record is queued locally and retried on the next visit.
+   ============================================================ */
+var LEAD_ENDPOINT_CONFIG = {
+  provider: 'formsubmit',
+  googleForms: {
+    actionUrl: '',
+    fields: { event: '', contact: '', contactType: '', consent18: '', source: '', details: '', at: '' }
+  },
+  formspree: { endpoint: '' },
+  formsubmit: { email: 'noam10.chen@gmail.com' },
+  web3forms: { accessKey: '' }
+};
+
+var LEAD_NET = { attempts: 0, sent: 0, failed: 0 };
+function leadEndpointReady(){
+  var c = LEAD_ENDPOINT_CONFIG;
+  if (c.provider === 'googleForms') return /^https:\/\/docs\.google\.com\/forms\//.test(c.googleForms.actionUrl || '');
+  if (c.provider === 'formspree') return /^https:\/\/formspree\.io\//.test(c.formspree.endpoint || '');
+  if (c.provider === 'formsubmit') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.formsubmit.email || '') || /^[a-f0-9]{16,}$/i.test(c.formsubmit.email || '');
+  if (c.provider === 'web3forms') return /^[a-f0-9-]{20,}$/i.test(c.web3forms.accessKey || '');
+  return false;
+}
+function leadRecord(kind, obj){
+  var rec = { event: kind, contact: '', contactType: '', consent18: '', source: obj.src || '', details: '', at: obj.at || new Date().toISOString() };
+  if (kind === 'signup') { rec.contact = obj.contact || ''; rec.contactType = obj.type || ''; rec.consent18 = obj.consent18 ? 'yes' : 'no'; rec.details = JSON.stringify(obj.ctx || {}); }
+  else { rec.details = JSON.stringify({ price: obj.price }); }
+  return rec;
+}
+function sendLead(rec){
+  if (!leadEndpointReady()) return Promise.resolve(false);
+  var c = LEAD_ENDPOINT_CONFIG, body, url, headers = {};
+  LEAD_NET.attempts++;
+  try {
+    if (c.provider === 'googleForms') {
+      url = c.googleForms.actionUrl; body = new URLSearchParams();
+      Object.keys(c.googleForms.fields).forEach(function(k){ var id = c.googleForms.fields[k]; if (id) body.append(id, rec[k] == null ? '' : String(rec[k])); });
+    } else if (c.provider === 'formsubmit') {
+      url = 'https://formsubmit.co/ajax/' + encodeURIComponent(c.formsubmit.email);
+      body = JSON.stringify(Object.assign({ _subject: 'Psychometric lead: ' + rec.event, _template: 'table', _captcha: 'false' }, rec));
+      headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+    } else if (c.provider === 'web3forms') {
+      url = 'https://api.web3forms.com/submit';
+      body = JSON.stringify(Object.assign({ access_key: c.web3forms.accessKey, subject: 'Psychometric lead: ' + rec.event, from_name: 'Psychometric page' }, rec));
+      headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+    } else {
+      url = c.formspree.endpoint; body = JSON.stringify(rec);
+      headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+    }
+    return fetch(url, { method: 'POST', mode: c.provider === 'googleForms' ? 'no-cors' : 'cors', headers: headers, body: body, keepalive: true })
+      .then(function(res){
+        if (res && res.type !== 'opaque' && res.ok === false) throw new Error('http');
+        if (res && typeof res.json === 'function' && res.type !== 'opaque') {
+          return res.json().then(function(j){ if (j && (j.success === false || j.success === 'false')) throw new Error('rejected'); return j; }, function(){ return null; });
+        }
+        return null;
+      })
+      .then(function(){ LEAD_NET.sent++; return true; }, function(){ LEAD_NET.failed++; queueLead(rec); return false; });
+  } catch (e) { LEAD_NET.failed++; queueLead(rec); return Promise.resolve(false); }
+}
+var QKEY = 'psy_lead_queue_v1';
+function queueLead(rec){ try { var q = JSON.parse(localStorage.getItem(QKEY) || '[]'); q.push(rec); localStorage.setItem(QKEY, JSON.stringify(q.slice(-50))); } catch (e) {} }
+function flushLeadQueue(){
+  if (!leadEndpointReady()) return;
+  var q = []; try { q = JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) {}
+  if (!q.length) return;
+  try { localStorage.removeItem(QKEY); } catch (e) {}
+  q.forEach(function(rec){ sendLead(rec); });
+}
+
+var KEY='psy_proto_v1';
+var LET=['א','ב','ג','ד'];
+var SECNAME={quant:'חשיבה כמותית',verbal:'חשיבה מילולית'};
+var st={cur:0,ans:[],t0:0,tick:null,done:false,lastScore:null,essay:null};
+var SAMPLE_ESSAY="בשנים האחרונות המסכים תופסים חלק גדול מחייהם של בני נוער. יש הטוענים שצריך להגביל את זמן המסך בכללים ברורים בבית ובבית הספר. לדעתי, הגבלה סבירה היא צעד נכון, אך היא צריכה להיות מלווה בהסברים ולא רק באיסורים. בחיבור זה אציג את שני הצדדים ואנמק את עמדתי.\n\nמצד אחד, שימוש מוגזם במסך פוגע בשינה ובריכוז. נער שמשחק עד שעות הלילה מגיע עייף לשיעורים, ולכן הציונים שלו עלולים לרדת. בנוסף, בזמן שהוא מול המסך הוא לא פוגש חברים ולא מתאמן. גם הבריאות הגופנית נפגעת כשיושבים שעות רבות בלי תנועה. למשל, מחקרים רבים מצאו קשר בין שעות מסך רבות לבין תחושת בדידות. נוסף על כך, מי שמרבה להשתמש בטלפון מתקשה להתרכז גם בשיחה פנים אל פנים עם אנשים אחרים. לכן יש היגיון בכללים שמגבילים את השימוש בשעות הערב.\n\nמצד שני, המסך הוא גם כלי חשוב ללמידה ולחברות. תלמידים משתמשים בו כדי להכין שיעורי בית, ללמוד שפות ולשוחח עם חברים שגרים רחוק. יש גם בני נוער שמפתחים באמצעותו תחביבים כמו עריכת סרטונים ותכנות. הם לומדים לעבוד בצוות דרך פרויקטים משותפים ברשת. לעומת זאת, איסור גורף עלול להרחיק אותם ממיומנויות שיהיו נחוצות להם בעתיד. כמו כן, נער שמרגיש שלוחצים עליו נוטה להתעלם מהכללים ולהסתיר את השימוש שלו. יתרה מכך, הורים שמשתמשים במסך בעצמם מתקשים לדרוש זאת מילדיהם.\n\nלסיכום, לדעתי נכון להגביל את זמן המסך, אך לא באופן קיצוני. עדיף לקבוע שעות קבועות לשימוש, להסביר את הסיבות ולתת דוגמה אישית. כך הנער ילמד לווסת את עצמו, וגם ייהנה מהיתרונות של הטכנולוגיה בלי לשלם את מחירה. זו גם הדרך להגיע להסכמה בין הורים לילדים. הורים ומורים יכולים לעזור בכך בשיחה פתוחה ולא בהטלת אימה. בסופו של דבר, איזון הוא המפתח.";
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function clamp(x,a,b){x=Number(x);if(isNaN(x))x=a;return Math.min(b,Math.max(a,x));}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.signups)return d;}catch(e){}return {signups:[],preorders:[],starts:0,completes:0,essayChecks:0};}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function track(kind,obj){var d=load();if(kind==='signup')d.signups.push(obj);else if(kind==='preorder')d.preorders.push(obj);else if(kind==='start')d.starts++;else if(kind==='complete')d.completes++;else if(kind==='essay')d.essayChecks=(d.essayChecks||0)+1;save(d);renderAdmin();}
+function show(id){['landing','quiz','results'].forEach(function(x){$(x).classList.toggle('hidden',x!==id);});window.scrollTo(0,0);}
+
+/* ---------- tabs ---------- */
+function openTab(name){
+  ['writing','calc','quiz'].forEach(function(n){
+    $('panel-'+n).classList.toggle('on',n===name);
+    $('tab-'+n).setAttribute('aria-selected',n===name?'true':'false');
+  });
+  var s=$('toolsSection');if(s&&s.scrollIntoView)s.scrollIntoView();
+}
+
+/* ---------- score calculator ---------- */
+function calcScore(q,v){
+  q=clamp(q,50,150);v=clamp(v,50,150);
+  var total=Math.round(200+((q+v)/2-50)*6);
+  return {q:q,v:v,total:total,low:Math.max(200,total-30),high:Math.min(800,total+30)};
+}
+function pctToScaled(p){return 50+clamp(p,0,100);}
+function verbalPct(closedPct,writePct){return 0.75*clamp(closedPct,0,100)+0.25*clamp(writePct,0,100);}
+var calcMode='pct';
+function renderCalc(){
+  var q,v;
+  if(calcMode==='pct'){
+    var a=+$('sQ').value,b=+$('sV').value,c=+$('sW').value;
+    $('vQ').textContent=a+'%';$('vV').textContent=b+'%';$('vW').textContent=c+'%';
+    q=pctToScaled(a);v=pctToScaled(verbalPct(b,c));
+  }else{
+    q=clamp($('nQ').value,50,150);v=clamp($('nV').value,50,150);
+  }
+  var r=calcScore(q,v);
+  var h='<div class="small">הציון המשוער שלך</div><div class="score">'+r.total+'</div>';
+  h+='<p>טווח סביר: <b>'+r.low+' עד '+r.high+'</b> (מתוך 200 עד 800)</p>';
+  h+='<div><b>חשיבה כמותית: '+Math.round(r.q)+' (מתוך 150)</b><div class="bar"><i style="width:'+Math.round((r.q-50))+'%"></i></div></div>';
+  h+='<div><b>חשיבה מילולית: '+Math.round(r.v)+' (מתוך 150)</b><div class="bar"><i style="width:'+Math.round((r.v-50))+'%"></i></div></div>';
+  h+='<p class="small">חישוב: 50% כמותי + 50% מילולי.</p>';
+  $('calcOut').innerHTML=h;
+  return r;
+}
+function setMode(m){
+  calcMode=m;
+  $('calcPct').classList.toggle('hidden',m!=='pct');$('calcScaled').classList.toggle('hidden',m!=='scaled');
+  $('mode-pct').setAttribute('aria-selected',m==='pct'?'true':'false');$('mode-scaled').setAttribute('aria-selected',m==='scaled'?'true':'false');
+  renderCalc();
+}
+
+/* ---------- essay checker (basic structure check, runs in browser) ---------- */
+var LINKS=[
+ {cat:'ניגוד',words:['אולם','אך','אבל','לעומת זאת','מצד שני','עם זאת','למרות זאת']},
+ {cat:'סיבה ותוצאה',words:['לכן','לפיכך','משום ש','מכיוון ש','כתוצאה מכך','מפני ש']},
+ {cat:'הוספה',words:['בנוסף','כמו כן','יתרה מכך','נוסף על כך']},
+ {cat:'דוגמה',words:['לדוגמה','למשל','כך למשל']},
+ {cat:'סיכום',words:['לסיכום','בסופו של דבר','סך הכול','כללו של דבר']}
+];
+var STOP='של את על הוא היא הם הן זה זאת לא כל אך גם עם או כי אל מן אני כך יש אם עד כמו בין שלו שלה לפי אשר אבל כמו שלא היה היו להיות עוד רק מאוד';
+function linkRe(w){var tail=/ ש$/.test(w)?'':'(?![א-ת])';return new RegExp('(?:^|[^א-ת])ו?'+w.replace(/ /g,'\\s+')+tail,'g');}
+function analyzeEssay(text){
+  text=String(text||'').replace(/\r/g,'');
+  var words=text.match(/[א-תA-Za-z0-9]+(?:["'\u05f3\u05f4-][א-תA-Za-z0-9]+)*/g)||[];
+  var paras=text.split(/\n+/).map(function(s){return s.trim();}).filter(function(s){return s.length>0&&/[א-תA-Za-z0-9]/.test(s);});
+  var sents=text.split(/[.!?]+|\n+/).map(function(s){return (s.match(/[א-תA-Za-z0-9]+/g)||[]).length;}).filter(function(n){return n>0;});
+  var punct=(text.match(/[.!?]/g)||[]).length;
+  var avg=sents.length?words.length/sents.length:0;
+  var longest=sents.length?Math.max.apply(null,sents):0;
+  var found={},distinct=0,catHit={};
+  LINKS.forEach(function(g){
+    g.words.forEach(function(w){
+      var m=text.match(linkRe(w));
+      if(m&&m.length){found[w]=(found[w]||0)+m.length;distinct++;catHit[g.cat]=true;}
+    });
+  });
+  var freq={},top='',topN=0,stop={};
+  STOP.split(' ').forEach(function(s){stop[s]=1;});
+  words.forEach(function(w){if(w.length>=4&&!stop[w]){freq[w]=(freq[w]||0)+1;if(freq[w]>topN){topN=freq[w];top=w;}}});
+  var repeatBad=topN>=6&&topN/Math.max(1,words.length)>0.03;
+  var n=words.length;
+  var items=[
+   {g:'תוכן',ok:n>=250&&n<=450,t:'אורך בין 250 ל-450 מילים (כ-25 שורות ומעלה)',tip:n<250?'קצר מדי. הוסף נימוק או דוגמה.':(n>450?'ארוך מדי. סכנת חזרות.':'')},
+   {g:'תוכן',ok:!!catHit['ניגוד'],t:'מוצגים שני צדדים (ניגוד כמו "מצד שני")',tip:'הוסף את העמדה הנגדית והתייחס אליה.'},
+   {g:'תוכן',ok:!!catHit['דוגמה'],t:'יש דוגמה אחת לפחות',tip:'הוסף "למשל" ודוגמה קצרה.'},
+   {g:'תוכן',ok:!!catHit['סיכום'],t:'יש פסקת סיכום ("לסיכום")',tip:'סיים בעמדה ברורה.'},
+   {g:'תוכן',ok:!repeatBad&&n>0,t:'אין חזרה מוגזמת על אותה מילה',tip:repeatBad?('המילה "'+top+'" חוזרת '+topN+' פעמים.'):''},
+   {g:'לשון',ok:paras.length>=3,t:'לפחות 3 פסקאות (פתיחה, גוף, סיום)',tip:'חלק לפסקאות עם שורה ריקה.'},
+   {g:'לשון',ok:distinct>=4,t:'לפחות 4 מילות קישור שונות',tip:'מצאתי '+distinct+'. הוסף קישורים.'},
+   {g:'לשון',ok:avg>0&&avg<=20&&longest<=40,t:'משפטים קצרים וברורים (ממוצע עד 20 מילים)',tip:'קצר משפטים ארוכים.'},
+   {g:'לשון',ok:punct>=Math.max(3,n/35),t:'יש נקודות בסוף משפטים',tip:'סמן סוף משפט בנקודה.'}
+  ];
+  var pass=items.filter(function(i){return i.ok;}).length;
+  return {words:n,lines:Math.round(n/10),paras:paras.length,sentences:sents.length,avg:Math.round(avg*10)/10,longest:longest,punct:punct,found:found,distinct:distinct,catHit:catHit,top:top,topN:topN,items:items,pass:pass,total:items.length};
+}
+function renderEssay(r){
+  var h='<h3>תוצאות בדיקה</h3><p class="small">בדיקת מבנה אוטומטית בסיסית. לא בודקת איכות תוכן או דקדוק.</p>';
+  h+='<div class="stats">';
+  h+='<div class="stat"><b>'+r.words+'</b><span>מילים (יעד 250 עד 450)</span></div>';
+  h+='<div class="stat"><b>'+r.lines+'</b><span>שורות בכתב יד (הערכה)</span></div>';
+  h+='<div class="stat"><b>'+r.paras+'</b><span>פסקאות</span></div>';
+  h+='<div class="stat"><b>'+r.sentences+'</b><span>משפטים</span></div>';
+  h+='<div class="stat"><b>'+r.avg+'</b><span>מילים למשפט (ממוצע)</span></div>';
+  h+='</div>';
+  h+='<h3>מילות קישור שנמצאו</h3><div>';
+  var keys=Object.keys(r.found);
+  if(!keys.length)h+='<p>לא נמצאו מילות קישור.</p>';
+  keys.forEach(function(k){h+='<span class="chip on">'+esc(k)+' x'+r.found[k]+'</span> ';});
+  h+='</div>';
+  var miss=[];LINKS.forEach(function(g){if(!r.catHit[g.cat])miss.push(g.cat);});
+  if(miss.length)h+='<p class="small">חסר סוג קישור: '+miss.join(', ')+'.</p>';
+  h+='<h3>רשימת בדיקה: '+r.pass+' מתוך '+r.total+'</h3><ul class="chk">';
+  ['תוכן','לשון'].forEach(function(g){
+    h+='<li style="display:block;border:0;background:none;padding:4px 0"><b>'+g+'</b></li>';
+    r.items.filter(function(i){return i.g===g;}).forEach(function(i){
+      h+='<li class="'+(i.ok?'ok':'no')+'"><span class="mk">'+(i.ok?'כן':'חסר')+'</span><span>'+i.t+(i.ok||!i.tip?'':'<br><span class="small">'+esc(i.tip)+'</span>')+'</span></li>';
+    });
+  });
+  h+='</ul>';
+  var o=$('essayOut');o.innerHTML=h;o.classList.remove('hidden');
+}
+function runEssay(){
+  var r=analyzeEssay($('essay').value);
+  st.essay={words:r.words,paras:r.paras,pass:r.pass,total:r.total};
+  if(r.words===0){var o=$('essayOut');o.innerHTML='<p class="err">הדבק קודם חיבור או לחץ על "טען פסקה לדוגמה".</p>';o.classList.remove('hidden');return r;}
+  renderEssay(r);track('essay');
+  return r;
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(){
+  st.cur=0;st.ans=new Array(QUESTIONS.length).fill(null);st.done=false;
+  track('start');show('quiz');
+  st.t0=Date.now();clearInterval(st.tick);
+  st.tick=setInterval(updTimer,1000);updTimer();
+  renderQ();
+}
+function updTimer(){var s=Math.floor((Date.now()-st.t0)/1000);$('timer').textContent=pad(Math.floor(s/60))+':'+pad(s%60);}
+function pad(n){return (n<10?'0':'')+n;}
+function chartSvg(c){
+  var max=Math.max.apply(null,c.values),w=320,h=190,bw=50,gap=20,x0=14,out='';
+  out+='<svg class="chart" viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="גרף עמודות של מכירות חודשיות" style="max-width:420px;direction:ltr">';
+  for(var i=0;i<c.values.length;i++){
+    var bh=Math.round(c.values[i]/max*120),x=x0+i*(bw+gap),y=150-bh;
+    out+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" fill="#1747d6" rx="6"/>';
+    out+='<text x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1630">'+c.values[i]+'</text>';
+    out+='<text x="'+(x+bw/2)+'" y="172" text-anchor="middle" font-size="14" fill="#0b1630">'+c.labels[i]+'</text>';
+  }
+  out+='<line x1="8" y1="150" x2="312" y2="150" stroke="#0b1630" stroke-width="2"/></svg>';
+  return out;
+}
+function renderQ(){
+  var q=QUESTIONS[st.cur],n=QUESTIONS.length,h='';
+  $('qCount').textContent='שאלה '+(st.cur+1)+' מתוך '+n;
+  $('qTopic').textContent=SECNAME[q.sec]+' | '+q.topic;
+  $('bar').style.width=Math.round((st.cur+1)/n*100)+'%';
+  if(q.passage)h+='<div class="passage">'+q.passage+'</div>';
+  if(q.stem)h+='<div class="qtext" style="font-size:1.6rem;text-align:center;direction:rtl">'+q.stem+'</div>';
+  h+='<div class="qtext">'+q.text+'</div>';
+  if(q.chart)h+=chartSvg(q.chart);
+  for(var i=0;i<q.opts.length;i++){
+    h+='<button class="opt'+(st.ans[st.cur]===i?' sel':'')+'" data-i="'+i+'"><span class="l">'+LET[i]+'</span><span>'+q.opts[i]+'</span></button>';
+  }
+  $('qBody').innerHTML=h;
+  $('prev').disabled=st.cur===0;
+  $('next').textContent=st.cur===n-1?'סיום וראיית תוצאות':'הבאה';
+  var d='';
+  for(var j=0;j<n;j++){d+='<button class="dot'+(st.ans[j]!==null?' done':'')+(j===st.cur?' cur':'')+'" data-j="'+j+'" aria-label="שאלה '+(j+1)+'">'+(j+1)+'</button>';}
+  $('dots').innerHTML=d;
+}
+function pick(i){st.ans[st.cur]=i;renderQ();}
+function go(j){if(j<0||j>=QUESTIONS.length)return;st.cur=j;renderQ();window.scrollTo(0,0);}
+function next(){
+  if(st.cur<QUESTIONS.length-1){go(st.cur+1);return;}
+  var miss=st.ans.filter(function(x){return x===null;}).length;
+  if(miss>0&&!confirm('נשארו '+miss+' שאלות בלי תשובה. לסיים בכל זאת?'))return;
+  finish();
+}
+function compute(ans){
+  var r={total:0,quant:0,verbal:0,nq:0,nv:0,topics:{}};
+  QUESTIONS.forEach(function(q,i){
+    var ok=ans[i]===q.a;
+    if(q.sec==='quant')r.nq++;else r.nv++;
+    if(ok){r.total++;if(q.sec==='quant')r.quant++;else r.verbal++;}
+    var t=r.topics[q.topic]||(r.topics[q.topic]={ok:0,n:0,sec:q.sec});
+    t.n++;if(ok)t.ok++;
+  });
+  return r;
+}
+function finish(){
+  clearInterval(st.tick);st.done=true;
+  var r=compute(st.ans);st.lastScore=r;
+  track('complete');
+  var secs=Math.floor((Date.now()-st.t0)/1000);
+  show('results');
+  $('scoreTotal').textContent=r.total+' מתוך '+QUESTIONS.length;
+  $('timeUsed').textContent=$('timerToggle').checked?('זמן: '+pad(Math.floor(secs/60))+':'+pad(secs%60)):'';
+  var tb='';
+  [['quant','חשיבה כמותית',r.quant,r.nq],['verbal','חשיבה מילולית',r.verbal,r.nv]].forEach(function(x){
+    var p=Math.round(x[2]/x[3]*100);
+    tb+='<div><b>'+x[1]+': '+x[2]+' מתוך '+x[3]+' ('+p+'%)</b><div class="bar"><i style="width:'+p+'%"></i></div></div>';
+  });
+  $('byTopic').innerHTML=tb;
+  var weak=weakList(r),w='';
+  if(!weak.length)w='<p><b>מצוין! אין נקודות חולשה בשאלות האלה.</b></p><ul><li>המשך לתרגל שאלות קשות יותר.</li></ul>';
+  else{w='<p>כדאי להתחיל מכאן:</p><ul>';weak.forEach(function(t){w+='<li><b>'+t.name+'</b>: '+t.ok+' מתוך '+t.n+' ('+SECNAME[t.sec]+')</li>';});w+='</ul>';}
+  $('weak').innerHTML=w;
+  var rv='';
+  QUESTIONS.forEach(function(q,i){
+    var ok=st.ans[i]===q.a;
+    rv+='<div class="rev '+(ok?'ok':'bad')+'"><b>שאלה '+(i+1)+': '+(ok?'נכון':'לא נכון')+'</b> <span class="chip">'+q.topic+'</span>';
+    if(q.passage)rv+='<div class="small">(קטע הקריאה מופיע בשאלה 13)</div>';
+    rv+='<div>'+(q.stem?q.stem+'<br>':'')+q.text+'</div>';
+    if(!ok){
+      rv+='<div>התשובה שלך: '+(st.ans[i]===null?'לא ענית':q.opts[st.ans[i]])+'</div>';
+      rv+='<div>התשובה הנכונה: <b>'+q.opts[q.a]+'</b></div>';
+      rv+='<div class="ai"><b>הסבר AI קצר:</b> '+q.exp+'</div>';
+    }
+    rv+='</div>';
+  });
+  $('review').innerHTML=rv;
+}
+function weakList(r){
+  var arr=[];for(var k in r.topics){var t=r.topics[k];if(t.ok<t.n)arr.push({name:k,ok:t.ok,n:t.n,sec:t.sec,miss:t.n-t.ok,rate:t.ok/t.n});}
+  arr.sort(function(a,b){return a.rate-b.rate||b.miss-a.miss;});
+  return arr;
+}
+
+/* ---------- signup with privacy + age consent ---------- */
+function validContact(v){
+  v=String(v).trim();
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'email';
+  var d=v.replace(/[\s\-()]/g,'');
+  if(/^(\+972|0)5\d{8}$/.test(d)||/^(\+972|0)[2-9]\d{7}$/.test(d))return 'phone';
+  return null;
+}
+function planHtml(){
+  var r=st.lastScore;if(!r)return '';
+  var weak=weakList(r).slice(0,3),h='<p><b>התכנית שלך (דוגמה):</b></p><ul>';
+  if(!weak.length)h+='<li>תרגול שאלות קשות 15 דקות ביום.</li>';
+  weak.forEach(function(t,i){h+='<li>שבוע '+(i+1)+': '+t.name+', 15 דקות ביום.</li>';});
+  h+='<li>סימולציה מלאה אחת בשבוע.</li></ul>';return h;
+}
+function onSignup(f){
+  var v=f.querySelector('.contact').value,t=validContact(v),err=f.querySelector('.err');
+  if(!t){err.textContent='נא להזין אימייל או טלפון תקין.';return false;}
+  if(!f.querySelector('.consent').checked){err.textContent='כדי להירשם צריך לאשר: בן/בת 18 ומעלה, או אישור הורה.';return false;}
+  err.textContent='';
+  var src=f.getAttribute('data-src'),ctx={};
+  if(src==='results'&&st.lastScore){ctx={score:st.lastScore.total,quant:st.lastScore.quant,verbal:st.lastScore.verbal};}
+  if(src==='checker'&&st.essay){ctx={essayWords:st.essay.words,essayPass:st.essay.pass};}
+  var sObj={contact:v.trim(),type:t,consent18:true,src:src,ctx:ctx,at:new Date().toISOString()};
+  track('signup',sObj);
+  sendLead(leadRecord('signup',sObj));
+  f.classList.add('hidden');
+  var ok=f.nextElementSibling;
+  if(ok&&ok.classList.contains('signupOk')){ok.classList.remove('hidden');var p=ok.querySelector('#plan');if(p)p.innerHTML=planHtml();}
+  return true;
+}
+function onPreorder(src){
+  var pObj={src:src,price:199,at:new Date().toISOString()};
+  track('preorder',pObj);
+  sendLead(leadRecord('preorder',pObj));
+  $('modal').classList.remove('hidden');$('mClose').focus();
+}
+
+function renderAdmin(){
+  var d=load(),by={};
+  d.signups.forEach(function(s){by[s.src||'?']=(by[s.src||'?']||0)+1;});
+  var pb={};d.preorders.forEach(function(s){pb[s.src||'?']=(pb[s.src||'?']||0)+1;});
+  function fmt(o){var k=Object.keys(o);return k.length?k.map(function(x){return x+': '+o[x];}).join(' | '):'אין';}
+  var h='<b>מצב מייסד (מקומי)</b><br>';
+  h+='התחילו אבחון: <b>'+d.starts+'</b> | סיימו: <b>'+d.completes+'</b> | בדיקות כתיבה: <b>'+(d.essayChecks||0)+'</b><br>';
+  h+='הרשמות: <b>'+d.signups.length+'</b> מתוך 30 | לחיצות הזמנה מוקדמת: <b>'+d.preorders.length+'</b> מתוך 5<br>';
+  h+='הרשמות לפי מקור: '+fmt(by)+'<br>הזמנות לפי מקור: '+fmt(pb)+'<br>';
+  h+=(d.signups.length>=30||d.preorders.length>=5)?'<b>עבר את הסף!</b>':'עוד לא עבר את הסף.';
+  h+='<br><button id="aExp">ייצוא JSON</button><button id="aReset">איפוס</button>';
+  $('adminBody').innerHTML=h;
+  var ex=$('aExp');if(ex)ex.onclick=function(){var w=window.open('','_blank');if(w){w.document.write('<pre>'+esc(JSON.stringify(load(),null,2))+'</pre>');}};
+  var rs=$('aReset');if(rs)rs.onclick=function(){if(confirm('למחוק את כל הנתונים המקומיים?')){save({signups:[],preorders:[],starts:0,completes:0,essayChecks:0});renderAdmin();}};
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-start],[data-preorder],[data-tab],[data-mode],.opt,.dot'):null;
+  if(!t)return;
+  if(t.hasAttribute('data-start'))startQuiz();
+  else if(t.hasAttribute('data-preorder'))onPreorder(t.getAttribute('data-preorder'));
+  else if(t.hasAttribute('data-tab'))openTab(t.getAttribute('data-tab'));
+  else if(t.hasAttribute('data-mode'))setMode(t.getAttribute('data-mode'));
+  else if(t.classList.contains('opt'))pick(+t.getAttribute('data-i'));
+  else if(t.classList.contains('dot'))go(+t.getAttribute('data-j'));
+});
+Array.prototype.forEach.call(document.querySelectorAll('form.signup'),function(f){f.addEventListener('submit',function(e){e.preventDefault();onSignup(f);});});
+$('prev').onclick=function(){go(st.cur-1);};
+$('next').onclick=next;
+$('mClose').onclick=function(){$('modal').classList.add('hidden');};
+$('again').onclick=function(){var f=document.querySelector('form.signup[data-src=results]');f.classList.remove('hidden');f.nextElementSibling.classList.add('hidden');startQuiz();};
+$('home').onclick=function(){show('landing');};
+$('timerToggle').onchange=function(){$('timer').classList.toggle('hidden',!this.checked);};
+$('adminToggle').onclick=function(e){e.preventDefault();$('admin').classList.toggle('hidden');renderAdmin();};
+$('checkEssay').onclick=runEssay;
+$('loadSample').onclick=function(){$('essay').value=SAMPLE_ESSAY;runEssay();};
+$('clearEssay').onclick=function(){$('essay').value='';$('essayOut').classList.add('hidden');};
+['sQ','sV','sW','nQ','nV'].forEach(function(id){$(id).addEventListener('input',renderCalc);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')$('modal').classList.add('hidden');
+  if(!$('quiz').classList.contains('hidden')){
+    if(e.key==='ArrowLeft')next();
+    else if(e.key==='ArrowRight')go(st.cur-1);
+    else if(e.key>='1'&&e.key<='4')pick(+e.key-1);
+  }
+});
+
+/* ---------- init ---------- */
+(function(){
+  var p=new URLSearchParams(location.search);
+  if(p.get('admin')==='1'){$('admin').classList.remove('hidden');}
+  flushLeadQueue();
+  renderAdmin();renderCalc();
+  var demo=p.get('demo');
+  if(demo)document.getElementById('landing').classList.add('focus');
+  if(demo==='quiz'){startQuiz();go(+(p.get('q')||0));if(p.get('pick'))pick(+p.get('pick'));$('timerToggle').checked=true;$('timer').classList.remove('hidden');}
+  if(demo==='results'){startQuiz();QUESTIONS.forEach(function(q,i){st.ans[i]=(i%3===0)?(q.a+1)%4:q.a;});finish();}
+  if(demo==='calc'){openTab('calc');$('sQ').value=72;$('sV').value=65;$('sW').value=55;renderCalc();}
+  if(demo==='essay'){openTab('writing');$('essay').value=SAMPLE_ESSAY;runEssay();}
+  if(p.get('selftest')==='1'){selftest();}
+})();
+
+function selftest(){
+  var out=[];function T(name,cond){out.push(name+':'+(cond?'ok':'FAIL'));}
+  try{
+    window.confirm=function(){return true;};
+    save({signups:[],preorders:[],starts:0,completes:0,essayChecks:0});
+    /* quiz scoring */
+    var all=QUESTIONS.map(function(q){return q.a;});
+    var r=compute(all);T('quizPerfect',r.total===15&&r.quant===8&&r.verbal===7);
+    T('quizZero',compute(QUESTIONS.map(function(q){return (q.a+1)%4;})).total===0);
+    /* calculator */
+    T('calc100/100',calcScore(100,100).total===500);
+    T('calc50/50',calcScore(50,50).total===200);
+    T('calc150/150',calcScore(150,150).total===800);
+    T('calcWeights',calcScore(150,50).total===500&&calcScore(130,90).total===560);
+    T('calcClamp',calcScore(999,-5).total===500);
+    T('calcPct',pctToScaled(0)===50&&pctToScaled(100)===150&&verbalPct(80,40)===70);
+    T('calcRange',calcScore(50,50).low===200&&calcScore(150,150).high===800);
+    $('sQ').value=100;$('sV').value=100;$('sW').value=100;setMode('pct');T('calcUI800',$('calcOut').textContent.indexOf('800')>-1);
+    setMode('scaled');$('nQ').value=100;$('nV').value=100;renderCalc();T('calcUIscaled',$('calcOut').textContent.indexOf('500')>-1);
+    /* essay */
+    var e=analyzeEssay(SAMPLE_ESSAY);
+    T('essayWords',e.words>=250&&e.words<=450);
+    T('essayParas',e.paras===4);
+    T('essayLinks',e.distinct>=8&&e.catHit['ניגוד']&&e.catHit['סיכום']&&e.catHit['דוגמה']&&e.catHit['הוספה']&&e.catHit['סיבה ותוצאה']);
+    T('essayAvg',e.avg>0&&e.avg<=20);
+    T('essayChecklistAll',e.pass===e.total);
+    var e0=analyzeEssay('');T('essayEmpty',e0.words===0&&e0.paras===0);
+    var e1=analyzeEssay('שלום עולם. זה קצר.');T('essayShort',e1.words===4&&e1.pass<e1.total&&!e1.items[0].ok);
+    $('loadSample').click();T('sampleBtn',$('essay').value.length>500&&!$('essayOut').classList.contains('hidden')&&$('essayOut').textContent.indexOf('מילות קישור')>-1);
+    /* consent */
+    var fc=document.querySelector('form.signup[data-src=checker]');
+    fc.querySelector('.contact').value='test@mail.com';fc.querySelector('.consent').checked=false;
+    T('consentBlocks',onSignup(fc)===false&&fc.querySelector('.err').textContent.indexOf('18')>-1&&load().signups.length===0);
+    fc.querySelector('.consent').checked=true;fc.querySelector('.contact').value='bad';
+    T('contactBlocks',onSignup(fc)===false&&load().signups.length===0);
+    fc.querySelector('.contact').value='050-123-4567';
+    T('consentPasses',onSignup(fc)===true&&load().signups.length===1&&load().signups[0].consent18===true);
+    T('formsHaveConsent',document.querySelectorAll('form.signup').length===document.querySelectorAll('form.signup .consent').length&&document.querySelectorAll('form.signup').length>=2);
+    T('privacyNote',document.body.textContent.indexOf('בלי ספאם ובלי מכירה למפרסמים')>-1);
+    /* quiz flow + results signup */
+    startQuiz();QUESTIONS.forEach(function(q,i){st.ans[i]=(i<8)?q.a:null;});st.cur=14;next();
+    T('finish',st.lastScore.quant===8&&st.lastScore.verbal===0);
+    T('weak',$('weak').textContent.indexOf('אנלוגיות')>-1);
+    var fr=document.querySelector('form.signup[data-src=results]');
+    fr.querySelector('.contact').value='a@b.co';fr.querySelector('.consent').checked=false;
+    T('resultsConsentBlocks',onSignup(fr)===false);
+    fr.querySelector('.consent').checked=true;
+    T('resultsSignup',onSignup(fr)===true&&$('plan').textContent.length>10);
+    /* preorder + tabs + admin */
+    onPreorder('checker');T('modal',!$('modal').classList.contains('hidden'));
+    var d=load();T('storage',d.signups.length===2&&d.preorders.length===1&&d.preorders[0].price===199&&d.preorders[0].contact===undefined);
+    openTab('calc');T('tabs',$('panel-calc').classList.contains('on')&&!$('panel-writing').classList.contains('on'));
+    renderAdmin();T('admin',$('adminBody').textContent.indexOf('checker')>-1);
+    T('questions15',QUESTIONS.length===15);
+    /* lead endpoint hook */
+    T('leadUnconfigured',LEAD_ENDPOINT_CONFIG.provider===''&&leadEndpointReady()===false);
+    var netHits=0,origFetch=window.fetch;
+    window.fetch=function(){netHits++;return Promise.resolve({});};
+    try{
+      var fp=document.querySelector('form.signup[data-src=checker]');
+      fp.classList.remove('hidden');fp.querySelector('.contact').value='net@mail.com';fp.querySelector('.consent').checked=true;onSignup(fp);
+      onPreorder('calc');
+      T('noNetworkWhenBlank',netHits===0&&LEAD_NET.attempts===0);
+      var savedCfg=JSON.parse(JSON.stringify(LEAD_ENDPOINT_CONFIG));
+      LEAD_ENDPOINT_CONFIG.provider='formspree';LEAD_ENDPOINT_CONFIG.formspree.endpoint='https://formspree.io/f/TEST';
+      var bodies=[];window.fetch=function(u,o){netHits++;bodies.push({u:u,b:o.body});return Promise.resolve({});};
+      sendLead(leadRecord('signup',{contact:'x@y.zz',type:'email',consent18:true,src:'results',ctx:{score:3},at:'t'}));
+      sendLead(leadRecord('preorder',{src:'calc',price:199,at:'t'}));
+      T('sendWhenConfigured',netHits===2&&bodies[0].u==='https://formspree.io/f/TEST'&&JSON.parse(bodies[0].b).contact==='x@y.zz'&&JSON.parse(bodies[1].b).event==='preorder'&&JSON.parse(bodies[1].b).contact==='');
+      LEAD_ENDPOINT_CONFIG.provider='googleForms';LEAD_ENDPOINT_CONFIG.googleForms.actionUrl='https://docs.google.com/forms/d/e/TEST/formResponse';
+      LEAD_ENDPOINT_CONFIG.googleForms.fields.event='entry.1';LEAD_ENDPOINT_CONFIG.googleForms.fields.contact='entry.2';
+      bodies=[];sendLead(leadRecord('signup',{contact:'g@y.zz',type:'email',consent18:true,src:'checker',ctx:{},at:'t'}));
+      T('googleFormsBody',bodies.length===1&&bodies[0].b.get('entry.1')==='signup'&&bodies[0].b.get('entry.2')==='g@y.zz');
+      LEAD_ENDPOINT_CONFIG.provider='formsubmit';LEAD_ENDPOINT_CONFIG.formsubmit.email='owner@example.com';
+      bodies=[];sendLead(leadRecord('signup',{contact:'f@y.zz',type:'email',consent18:true,src:'checker',ctx:{},at:'t'}));
+      T('formsubmitBody',bodies.length===1&&bodies[0].u==='https://formsubmit.co/ajax/owner%40example.com'&&JSON.parse(bodies[0].b).contact==='f@y.zz');
+      LEAD_ENDPOINT_CONFIG.provider='web3forms';LEAD_ENDPOINT_CONFIG.web3forms.accessKey='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
+      bodies=[];sendLead(leadRecord('preorder',{src:'calc',price:199,at:'t'}));
+      T('web3formsBody',bodies.length===1&&bodies[0].u==='https://api.web3forms.com/submit'&&JSON.parse(bodies[0].b).access_key.length>20&&JSON.parse(bodies[0].b).event==='preorder');
+      LEAD_ENDPOINT_CONFIG.provider=savedCfg.provider;LEAD_ENDPOINT_CONFIG.formsubmit=savedCfg.formsubmit;LEAD_ENDPOINT_CONFIG.web3forms=savedCfg.web3forms;LEAD_ENDPOINT_CONFIG.formspree=savedCfg.formspree;LEAD_ENDPOINT_CONFIG.googleForms=savedCfg.googleForms;
+    }finally{window.fetch=origFetch;}
+    $('modal').classList.add('hidden');
+    save({signups:[],preorders:[],starts:0,completes:0,essayChecks:0});
+  }catch(err){out.push('ERROR '+err.message);}
+  $('selftest').textContent='SELFTEST '+out.join(' ');
+}
+</script>
+</body>
+</html>
