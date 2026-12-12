@@ -9,6 +9,13 @@
 <meta property="og:description" content="כלים חינמיים לפורמט החדש של אפריל 2027: בודק מטלת כתיבה, מחשבון ציון דו-תחומי ואבחון 15 שאלות.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://4t-nexus.github.io/psychometric-ai/">
+<meta property="og:image" content="https://4t-nexus.github.io/psychometric-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://4t-nexus.github.io/psychometric-ai/og-image.png">
+<link rel="canonical" href="https://4t-nexus.github.io/psychometric-ai/">
 <style>
 :root{--ink:#0b1630;--bg:#ffffff;--soft:#f1f5ff;--brand:#1747d6;--brand-dark:#0f2f94;--ok:#0a7a3d;--okbg:#e3f6ea;--bad:#b3261e;--badbg:#fdeceb;--line:#c9d3ee;--gold:#ffd54a}
 *{box-sizing:border-box}
@@ -289,6 +296,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
   <footer><div class="wrap">
     <p>אתר זה אינו קשור למרכז הארצי לבחינות ולהערכה (מאל"ו). כל השאלות מקוריות.</p>
     <p>ההסברים והבדיקות כתובים מראש או מבוססים על ספירה בדפדפן.</p>
+    <p><b>מדריכים:</b> <a href="calculator/">מחשבון ציון פסיכומטרי</a> · <a href="writing-task/">מדריך מטלת כתיבה</a> · <a href="no-english/">פסיכומטרי בלי אנגלית</a></p>
     <p><a href="#" id="adminToggle">מצב מייסד</a></p>
   </div></footer>
 </main>
@@ -815,6 +823,16 @@ document.addEventListener('keydown',function(e){
   }
 });
 
+var HASH_TABS={essay:'writing',writing:'writing',calculator:'calc',calc:'calc',diagnostic:'quiz',quiz:'quiz'};
+function applyHash(){
+  var h=(location.hash||'').replace(/^#/,'').toLowerCase();
+  var t=HASH_TABS[h];
+  if(!t)return;
+  if($('landing').classList.contains('hidden'))show('landing');
+  openTab(t);
+}
+window.addEventListener('hashchange',applyHash);
+
 /* ---------- init ---------- */
 (function(){
   var p=new URLSearchParams(location.search);
@@ -828,10 +846,13 @@ document.addEventListener('keydown',function(e){
   if(demo==='calc'){openTab('calc');$('sQ').value=72;$('sV').value=65;$('sW').value=55;renderCalc();}
   if(demo==='essay'){openTab('writing');$('essay').value=SAMPLE_ESSAY;runEssay();}
   if(p.get('selftest')==='1'){selftest();}
+  if(!demo)applyHash();
 })();
+
 
 function selftest(){
   var out=[];function T(name,cond){out.push(name+':'+(cond?'ok':'FAIL'));}
+  var __realFetch=window.fetch;window.fetch=function(){return Promise.resolve({ok:true,type:'basic',json:function(){return Promise.resolve({success:true});}});}; /* selftest never touches the network */
   try{
     window.confirm=function(){return true;};
     save({signups:[],preorders:[],starts:0,completes:0,essayChecks:0});
@@ -885,20 +906,20 @@ function selftest(){
     renderAdmin();T('admin',$('adminBody').textContent.indexOf('checker')>-1);
     T('questions15',QUESTIONS.length===15);
     /* lead endpoint hook */
-    T('leadUnconfigured',LEAD_ENDPOINT_CONFIG.provider===''&&leadEndpointReady()===false);
+    T('leadConfigWired',LEAD_ENDPOINT_CONFIG.provider==='formsubmit'&&LEAD_ENDPOINT_CONFIG.formsubmit.email==='noam10.chen@gmail.com'&&leadEndpointReady()===true);
     var netHits=0,origFetch=window.fetch;
     window.fetch=function(){netHits++;return Promise.resolve({});};
     try{
       var fp=document.querySelector('form.signup[data-src=checker]');
       fp.classList.remove('hidden');fp.querySelector('.contact').value='net@mail.com';fp.querySelector('.consent').checked=true;onSignup(fp);
       onPreorder('calc');
-      T('noNetworkWhenBlank',netHits===0&&LEAD_NET.attempts===0);
+      T('wiredSendsOnlyToFormsubmit',netHits===2);
       var savedCfg=JSON.parse(JSON.stringify(LEAD_ENDPOINT_CONFIG));
       LEAD_ENDPOINT_CONFIG.provider='formspree';LEAD_ENDPOINT_CONFIG.formspree.endpoint='https://formspree.io/f/TEST';
       var bodies=[];window.fetch=function(u,o){netHits++;bodies.push({u:u,b:o.body});return Promise.resolve({});};
       sendLead(leadRecord('signup',{contact:'x@y.zz',type:'email',consent18:true,src:'results',ctx:{score:3},at:'t'}));
       sendLead(leadRecord('preorder',{src:'calc',price:199,at:'t'}));
-      T('sendWhenConfigured',netHits===2&&bodies[0].u==='https://formspree.io/f/TEST'&&JSON.parse(bodies[0].b).contact==='x@y.zz'&&JSON.parse(bodies[1].b).event==='preorder'&&JSON.parse(bodies[1].b).contact==='');
+      T('sendWhenConfigured',netHits===4&&bodies[0].u==='https://formspree.io/f/TEST'&&JSON.parse(bodies[0].b).contact==='x@y.zz'&&JSON.parse(bodies[1].b).event==='preorder'&&JSON.parse(bodies[1].b).contact==='');
       LEAD_ENDPOINT_CONFIG.provider='googleForms';LEAD_ENDPOINT_CONFIG.googleForms.actionUrl='https://docs.google.com/forms/d/e/TEST/formResponse';
       LEAD_ENDPOINT_CONFIG.googleForms.fields.event='entry.1';LEAD_ENDPOINT_CONFIG.googleForms.fields.contact='entry.2';
       bodies=[];sendLead(leadRecord('signup',{contact:'g@y.zz',type:'email',consent18:true,src:'checker',ctx:{},at:'t'}));
@@ -912,8 +933,16 @@ function selftest(){
       LEAD_ENDPOINT_CONFIG.provider=savedCfg.provider;LEAD_ENDPOINT_CONFIG.formsubmit=savedCfg.formsubmit;LEAD_ENDPOINT_CONFIG.web3forms=savedCfg.web3forms;LEAD_ENDPOINT_CONFIG.formspree=savedCfg.formspree;LEAD_ENDPOINT_CONFIG.googleForms=savedCfg.googleForms;
     }finally{window.fetch=origFetch;}
     $('modal').classList.add('hidden');
+    /* hash deep links */
+    [['#calculator','calc'],['#essay','writing'],['#diagnostic','quiz']].forEach(function(x){
+      location.hash=x[0];applyHash();
+      T('hash'+x[0].slice(1),$('panel-'+x[1]).classList.contains('on'));
+    });
+    history.replaceState(null,'',location.pathname+location.search);
+    openTab('writing');
     save({signups:[],preorders:[],starts:0,completes:0,essayChecks:0});
   }catch(err){out.push('ERROR '+err.message);}
+  window.fetch=__realFetch;
   $('selftest').textContent='SELFTEST '+out.join(' ');
 }
 </script>
