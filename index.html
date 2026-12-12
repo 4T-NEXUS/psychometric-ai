@@ -443,7 +443,7 @@ var LEAD_ENDPOINT_CONFIG = {
     fields: { event: '', contact: '', contactType: '', consent18: '', source: '', details: '', at: '' }
   },
   formspree: { endpoint: '' },
-  formsubmit: { email: 'noam10.chen@gmail.com' },
+  formsubmit: { email: '106ae2265f5bef623b679fa186ea50b3' },
   web3forms: { accessKey: '' }
 };
 
@@ -906,7 +906,7 @@ function selftest(){
     renderAdmin();T('admin',$('adminBody').textContent.indexOf('checker')>-1);
     T('questions15',QUESTIONS.length===15);
     /* lead endpoint hook */
-    T('leadConfigWired',LEAD_ENDPOINT_CONFIG.provider==='formsubmit'&&LEAD_ENDPOINT_CONFIG.formsubmit.email==='noam10.chen@gmail.com'&&leadEndpointReady()===true);
+    T('leadConfigWired',LEAD_ENDPOINT_CONFIG.provider==='formsubmit'&&LEAD_ENDPOINT_CONFIG.formsubmit.email==='106ae2265f5bef623b679fa186ea50b3'&&leadEndpointReady()===true);
     var netHits=0,origFetch=window.fetch;
     window.fetch=function(){netHits++;return Promise.resolve({});};
     try{
