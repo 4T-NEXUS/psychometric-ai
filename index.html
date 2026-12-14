@@ -48,7 +48,7 @@ section.block{padding:40px 0;border-bottom:1px solid var(--line)}
 .step-n{display:inline-block;background:var(--brand);color:#fff;width:38px;height:38px;border-radius:50%;text-align:center;line-height:38px;font-weight:800;margin-bottom:8px}
 .price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
 .price .new{font-size:2.6rem;font-weight:900;color:var(--brand)}
-.price .old{font-size:1.3rem;text-decoration:line-through;color:#444}
+.price .old{font-size:1.05rem;color:#444}
 .small{font-size:15px;color:#2a3558}
 details{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
@@ -121,11 +121,18 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 .vs td,.vs th{padding:10px;border:2px solid var(--line);text-align:right;vertical-align:top}
 .vs{border-collapse:collapse;width:100%;margin-bottom:14px}
 .vs th{background:var(--soft)}
+.promo{background:#05060d;color:#fff;font-size:14px;line-height:1.5;padding:7px 0;border-bottom:2px solid var(--gold)}
+.promo .wrap{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;justify-content:center;text-align:center}
+.promo .pb{background:var(--gold);color:#111;font-weight:800;border-radius:99px;padding:0 10px;font-size:13px}
+.promo .pc b{font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:.5px}
+.promo .ph b{font-weight:800}
+.pbadge{display:inline-block;background:var(--gold);color:#111;font-weight:800;border-radius:99px;padding:0 12px;font-size:14px;margin-right:8px;vertical-align:middle}
 </style>
 </head>
 <body>
 
-<div class="proto">גישה מוקדמת לגל הראשון. בלי חיוב כרגע</div>
+<div id="promoBar" class="promo hidden" role="region" aria-label="חלון הצטרפות"><div class="wrap"><span class="pb" id="promoBadge"></span><span class="ph"><b id="promoHead"></b> <span id="promoSub"></span></span><span class="pc"><span id="promoCountLabel"></span> <b id="promoDays"></b> <b id="promoCount" dir="ltr"></b></span></div></div>
+<div class="proto" id="protoLine">גישה מוקדמת לגל הראשון. בלי חיוב כרגע</div>
 
 <div id="admin" class="admin hidden"><div class="wrap" id="adminBody"></div></div>
 
@@ -140,7 +147,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
         <li>משוב AI על מטלת הכתיבה, לפי מחוון מאל"ו</li>
         <li>תכנית אישית למועד 18-19 באפריל 2027</li>
         <li>מחשבון ציון דו-תחומי ואבחון של 15 שאלות</li>
-        <li>גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל: 449 ש"ח ל-90 יום</li>
+        <li id="heroPriceLine">גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל: 449 ש"ח ל-90 יום</li>
       </ul>
       <button class="btn gold big" data-tab="writing">לבדיקת הכתיבה</button>
       <p></p>
@@ -240,7 +247,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <tr><td>לרוב בלי משוב אישי על כתיבה</td><td>משוב AI על מטלת הכתיבה</td></tr>
       <tr><td>כולם לומדים אותו דבר</td><td>תכנית אישית לאפריל 2027</td></tr>
     </table>
-    <p class="small">קורס רגיל עולה לרוב אלפי שקלים. הגל הראשון נכנס ב-199 ש"ח.</p>
+    <p class="small" id="vsPriceLine">קורס רגיל עולה לרוב אלפי שקלים. הגל הראשון נכנס ב-199 ש"ח.</p>
   </div></section>
 
   <section class="block"><div class="wrap">
@@ -275,9 +282,10 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <li>גישה ל-90 יום</li>
     </ul>
     <div class="card" style="border-color:var(--brand)">
-      <h3>הגל הראשון · אפריל 2027</h3>
-      <div class="price"><span class="new">199 ש"ח</span><span class="old">449 ש"ח</span></div>
-      <p>הגישה נפתחת קודם לגל הראשון.<br>199 ש"ח לגל הראשון. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
+      <h3>הגל הראשון · אפריל 2027<span class="pbadge hidden" id="cardBadge"></span></h3>
+      <div class="price"><span class="new" id="cardNew">199 ש"ח</span><span class="old" id="cardOld">המחיר הרגיל מ-11.2.2027: 449 ש"ח</span></div>
+      <p id="cardPriceLine">הגישה נפתחת קודם לגל הראשון.<br>199 ש"ח לגל הראשון. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
+      <p class="small hidden" id="cardBonus"></p>
       <button class="btn big" data-preorder="landing">כניסה לגל הראשון · 199 ש"ח</button>
       <p class="small">בלי חיוב כרגע. זה רק שריון מקום.</p>
     </div>
@@ -353,7 +361,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 
   <div class="card">
     <h2>הצעד הבא</h2>
-    <p>גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
+    <p id="resPriceLine">גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
     <button class="btn gold big" data-preorder="results">כניסה לגל הראשון · 199 ש"ח</button>
     <p class="small">בלי חיוב כרגע.</p>
   </div>
@@ -457,9 +465,9 @@ function leadEndpointReady(){
   return false;
 }
 function leadRecord(kind, obj){
-  var rec = { event: kind, contact: '', contactType: '', consent18: '', source: obj.src || '', details: '', at: obj.at || new Date().toISOString() };
-  if (kind === 'signup') { rec.contact = obj.contact || ''; rec.contactType = obj.type || ''; rec.consent18 = obj.consent18 ? 'yes' : 'no'; rec.details = JSON.stringify(obj.ctx || {}); }
-  else { rec.details = JSON.stringify({ price: obj.price }); }
+  var rec = { event: kind, contact: '', contactType: '', consent18: '', source: (obj.src || '') + (obj.promo ? ' | ' + obj.promo : ''), details: '', at: obj.at || new Date().toISOString() };
+  if (kind === 'signup') { rec.contact = obj.contact || ''; rec.contactType = obj.type || ''; rec.consent18 = obj.consent18 ? 'yes' : 'no'; rec.details = JSON.stringify(Object.assign({}, obj.ctx || {}, obj.promo ? { promo: obj.promo } : {})); }
+  else { rec.details = JSON.stringify(obj.promo ? { price: obj.price, promo: obj.promo } : { price: obj.price }); }
   return rec;
 }
 function sendLead(rec){
@@ -760,7 +768,7 @@ function onSignup(f){
   var src=f.getAttribute('data-src'),ctx={};
   if(src==='results'&&st.lastScore){ctx={score:st.lastScore.total,quant:st.lastScore.quant,verbal:st.lastScore.verbal};}
   if(src==='checker'&&st.essay){ctx={essayWords:st.essay.words,essayPass:st.essay.pass};}
-  var sObj={contact:v.trim(),type:t,consent18:true,src:src,ctx:ctx,at:new Date().toISOString()};
+  var sObj={contact:v.trim(),type:t,consent18:true,src:src,ctx:ctx,promo:ACTIVE_PROMO?ACTIVE_PROMO.id:'',at:new Date().toISOString()};
   track('signup',sObj);
   sendLead(leadRecord('signup',sObj));
   f.classList.add('hidden');
@@ -769,7 +777,7 @@ function onSignup(f){
   return true;
 }
 function onPreorder(src){
-  var pObj={src:src,price:199,at:new Date().toISOString()};
+  var pObj={src:src,price:ACTIVE_PROMO?ACTIVE_PROMO.priceNum:199,promo:ACTIVE_PROMO?ACTIVE_PROMO.id:'',at:new Date().toISOString()};
   track('preorder',pObj);
   sendLead(leadRecord('preorder',pObj));
   $('modal').classList.remove('hidden');$('mClose').focus();
@@ -833,11 +841,97 @@ function applyHash(){
 }
 window.addEventListener('hashchange',applyHash);
 
+
+/* ---------- promo windows (Asia/Jerusalem; each window has a real end) ----------
+   Fields: id, name, start, end (ISO with offset), headline, subline, badge, price (text),
+   priceNum, priceNote, cta, countLabel, bonus. No window matches: static copy stays. */
+var PROMO_CONFIG = [
+  {"id":"first-wave","name":"הגל הראשון","start":"2026-12-14T00:00:00+02:00","end":"2026-12-23T23:59:59+02:00","headline":"הגל הראשון פתוח.","subline":"בונוס: בדיקת כתיבה נוספת עד 23.12. 199 ש\"ח עד 10.2.","badge":"גל ראשון","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"בדיקת כתיבה נוספת למצטרפים עד 23.12"},
+  {"id":"xmas","name":"חלון חג המולד","start":"2026-12-24T00:00:00+02:00","end":"2026-12-26T23:59:59+02:00","headline":"חלון 25.12. שלושה ימים.","subline":"בונוס: 2 בדיקות כתיבה נוספות. נסגר 26.12 בחצות.","badge":"חלון 25.12","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"2 בדיקות כתיבה נוספות"},
+  {"id":"nye","name":"סילבסטר: נועלים את 2026","start":"2026-12-27T00:00:00+02:00","end":"2027-01-01T23:59:59+02:00","headline":"נועלים את 2026.","subline":"בונוס: תוכנית אישית ל-100 הימים הראשונים של 2027. נסגר 1.1.","badge":"סילבסטר","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית אישית ל-100 הימים הראשונים של 2027"},
+  {"id":"jan-clean","name":"ינואר: התחלה נקייה","start":"2027-01-02T00:00:00+02:00","end":"2027-01-07T23:59:59+02:00","headline":"ינואר. התחלה נקייה.","subline":"בונוס: גישה עד יום הבחינה, 19.4.2027. נסגר 7.1.","badge":"ינואר","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"גישה מורחבת עד יום הבחינה (19.4.2027)"},
+  {"id":"d100","name":"100 ימים לבחינה","start":"2027-01-08T00:00:00+02:00","end":"2027-01-14T23:59:59+02:00","headline":"100 ימים. אפריל קרוב.","subline":"בונוס: תוכנית יומית ל-100 הימים. נסגר 14.1.","badge":"100 ימים","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית יומית ל-100 הימים"},
+  {"id":"tu-bishvat","name":"ט\"ו בשבט: שורשים","start":"2027-01-15T00:00:00+02:00","end":"2027-01-27T23:59:59+02:00","headline":"שורשים לפני אפריל.","subline":"בונוס: מפת חולשות מלאה. נסגר 27.1.","badge":"ט\"ו בשבט","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"מפת חולשות מלאה לפי תחום ונושא"},
+  {"id":"d80","name":"80 ימים לבחינה","start":"2027-01-28T00:00:00+02:00","end":"2027-02-03T23:59:59+02:00","headline":"80 ימים. עדיין יש זמן.","subline":"בונוס: סימולציה מלאה נוספת. נסגר 3.2.","badge":"80 ימים","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"סימולציה מלאה נוספת בפורמט החדש"},
+  {"id":"last-reg","name":"השבוע האחרון להרשמה","start":"2027-02-04T00:00:00+02:00","end":"2027-02-10T23:59:59+02:00","headline":"ההרשמה נסגרת ב-10.2.","subline":"הגל הראשון ב-199 ש\"ח נסגר איתה. אחרי זה 449 ש\"ח.","badge":"שבוע אחרון","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"ההרשמה והגל הראשון נסגרים בעוד","bonus":"2 בדיקות כתיבה נוספות וגישה עד יום הבחינה"},
+  {"id":"wave2","name":"הגל השני: רשומים לאפריל","start":"2027-02-11T00:00:00+02:00","end":"2027-02-26T23:59:59+02:00","headline":"ההרשמה נסגרה. הלמידה לא.","subline":"מחיר רגיל 449 ש\"ח. בונוס: בדיקת כתיבה נוספת. נסגר 26.2.","badge":"גל שני","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"בדיקת כתיבה נוספת"},
+  {"id":"d50","name":"50 ימים לבחינה","start":"2027-02-27T00:00:00+02:00","end":"2027-03-17T23:59:59+02:00","headline":"50 ימים. עכשיו מתכננים.","subline":"בונוס: תוכנית 50 ימים אישית. נסגר 17.3.","badge":"50 ימים","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית אישית ל-50 הימים"},
+  {"id":"d30","name":"חודש לבחינה","start":"2027-03-18T00:00:00+02:00","end":"2027-03-21T23:59:59+02:00","headline":"חודש לבחינה.","subline":"בונוס: סימולציית בחינה מלאה. נסגר 21.3.","badge":"חודש","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"סימולציית בחינה מלאה נוספת"},
+  {"id":"purim","name":"פורים: מורידים מסכות","start":"2027-03-22T00:00:00+02:00","end":"2027-03-27T23:59:59+03:00","headline":"פורים. בלי תחפושת.","subline":"בונוס: בדיקת כתיבה נוספת. נסגר 27.3.","badge":"פורים","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"בדיקת כתיבה נוספת"},
+  {"id":"w3","name":"3 שבועות לבחינה","start":"2027-03-28T00:00:00+03:00","end":"2027-04-03T23:59:59+03:00","headline":"3 שבועות.","subline":"בונוס: מפת טעויות אישית. נסגר 3.4.","badge":"3 שבועות","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"מפת טעויות אישית"},
+  {"id":"w2","name":"שבועיים לבחינה","start":"2027-04-04T00:00:00+03:00","end":"2027-04-10T23:59:59+03:00","headline":"שבועיים.","subline":"בונוס: סימולציה מלאה וניתוח. נסגר 10.4.","badge":"שבועיים","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"סימולציה מלאה וניתוח"},
+  {"id":"last-week","name":"השבוע האחרון","start":"2027-04-11T00:00:00+03:00","end":"2027-04-17T23:59:59+03:00","headline":"שבוע אחרון.","subline":"בונוס: תוכנית 7 ימים. נסגר 17.4 בחצות.","badge":"שבוע אחרון","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית 7 הימים האחרונים"}
+];
+var ACTIVE_PROMO = null;
+var PROMO_OFFSET = 0;
+function nowP(){ return new Date(Date.now() + PROMO_OFFSET); }
+function pickPromo(now){
+  var t = (now && now.getTime ? now : nowP()).getTime();
+  for (var i = 0; i < PROMO_CONFIG.length; i++) {
+    var p = PROMO_CONFIG[i], s = Date.parse(p.start), e = Date.parse(p.end) + 1000;
+    if (t >= s && t < e) return p;
+  }
+  return null;
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmtCountdown(ms){
+  var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  return { days: d > 1 ? d + ' ימים' : d === 1 ? 'יום' : '', time: pad2(h) + ':' + pad2(m) + ':' + pad2(sec) };
+}
+function promoSet(el, txt){
+  if (!el) return;
+  if (el.getAttribute('data-orig') === null) el.setAttribute('data-orig', el.textContent);
+  el.textContent = txt === null ? el.getAttribute('data-orig') : txt;
+}
+function renderCountdown(now){
+  var el = $('promoCount');
+  if (!el || !ACTIVE_PROMO) return '';
+  var c = fmtCountdown(Date.parse(ACTIVE_PROMO.end) + 1000 - now.getTime());
+  $('promoDays').textContent = c.days;
+  el.textContent = c.time;
+  return (c.days ? c.days + ' ' : '') + c.time;
+}
+function applyPromo(now){
+  var p = pickPromo(now);
+  ACTIVE_PROMO = p;
+  var bar = $('promoBar');
+  if (bar) { if (p) bar.classList.remove('hidden'); else bar.classList.add('hidden'); }
+  if (p) {
+    $('promoBadge').textContent = p.badge;
+    $('promoHead').textContent = p.headline;
+    $('promoSub').textContent = p.subline;
+    $('promoCountLabel').textContent = p.countLabel || 'נסגר בעוד';
+    renderCountdown(now);
+  }
+  var line = p ? 'גישה ל-90 יום: ' + p.price + '. ' + p.priceNote : null;
+  promoSet($('heroPriceLine'), line);
+  promoSet($('cardPriceLine'), p ? p.price + ' ל-90 יום. ' + p.priceNote : null);
+  promoSet($('resPriceLine'), line);
+  promoSet($('vsPriceLine'), p ? 'קורס רגיל עולה לרוב אלפי שקלים. הגישה כאן: ' + p.price + ' ל-90 יום.' : null);
+  promoSet($('cardNew'), p ? p.price : null);
+  promoSet($('cardOld'), p ? p.priceNote : null);
+  promoSet($('protoLine'), p && p.priceNum !== 199 ? 'הרשמה מוקדמת לגישה. בלי חיוב כרגע' : null);
+  promoSet($('mTitle'), p && p.priceNum !== 199 ? 'המקום שלך שמור' : null);
+  var cb = $('cardBadge'); if (cb) { if (p) { cb.textContent = p.badge; cb.classList.remove('hidden'); } else cb.classList.add('hidden'); }
+  var bn = $('cardBonus'); if (bn) { if (p && p.bonus) { bn.textContent = 'בונוס החלון: ' + p.bonus; bn.classList.remove('hidden'); } else bn.classList.add('hidden'); }
+  var btns = document.querySelectorAll('[data-preorder]');
+  for (var i = 0; i < btns.length; i++) promoSet(btns[i], p ? p.cta : null);
+  return p;
+}
+function promoTick(){
+  var n = nowP();
+  if (ACTIVE_PROMO && n.getTime() >= Date.parse(ACTIVE_PROMO.end) + 1000) applyPromo(n);
+  else if (!ACTIVE_PROMO && pickPromo(n)) applyPromo(n);
+  else renderCountdown(n);
+}
+
 /* ---------- init ---------- */
 (function(){
   var p=new URLSearchParams(location.search);
   if(p.get('admin')==='1'){$('admin').classList.remove('hidden');}
   flushLeadQueue();
+  if(p.get('promodate')){var md=Date.parse(p.get('promodate'));if(!isNaN(md))PROMO_OFFSET=md-Date.now();}
+  applyPromo(nowP());setInterval(promoTick,1000);
   renderAdmin();renderCalc();
   var demo=p.get('demo');
   if(demo)document.getElementById('landing').classList.add('focus');
@@ -901,7 +995,7 @@ function selftest(){
     T('resultsSignup',onSignup(fr)===true&&$('plan').textContent.length>10);
     /* preorder + tabs + admin */
     onPreorder('checker');T('modal',!$('modal').classList.contains('hidden'));
-    var d=load();T('storage',d.signups.length===2&&d.preorders.length===1&&d.preorders[0].price===199&&d.preorders[0].contact===undefined);
+    var d=load();T('storage',d.signups.length===2&&d.preorders.length===1&&d.preorders[0].price===(ACTIVE_PROMO?ACTIVE_PROMO.priceNum:199)&&d.preorders[0].contact===undefined);
     openTab('calc');T('tabs',$('panel-calc').classList.contains('on')&&!$('panel-writing').classList.contains('on'));
     renderAdmin();T('admin',$('adminBody').textContent.indexOf('checker')>-1);
     T('questions15',QUESTIONS.length===15);
@@ -933,6 +1027,28 @@ function selftest(){
       LEAD_ENDPOINT_CONFIG.provider=savedCfg.provider;LEAD_ENDPOINT_CONFIG.formsubmit=savedCfg.formsubmit;LEAD_ENDPOINT_CONFIG.web3forms=savedCfg.web3forms;LEAD_ENDPOINT_CONFIG.formspree=savedCfg.formspree;LEAD_ENDPOINT_CONFIG.googleForms=savedCfg.googleForms;
     }finally{window.fetch=origFetch;}
     $('modal').classList.add('hidden');
+
+    /* promo windows */
+    (function(){
+      var D=function(s){return new Date(s);};
+      T('promoConfig',Array.isArray(PROMO_CONFIG)&&PROMO_CONFIG.length>=10&&PROMO_CONFIG.every(function(w){return w.id&&w.name&&w.start&&w.end&&w.headline&&w.subline&&w.badge&&w.price&&w.cta;}));
+      T('promoPickXmas',pickPromo(D('2026-12-25T10:00:00+02:00')).id==='xmas');
+      T('promoEdges',pickPromo(D('2027-02-10T23:59:59+02:00')).id==='last-reg'&&pickPromo(D('2027-02-11T00:00:00+02:00')).id==='wave2');
+      var gaps=0,t=Date.parse('2026-12-14T00:00:00+02:00'),endT=Date.parse('2027-04-17T23:59:59+03:00');
+      for(;t<=endT;t+=3600*1000){if(!pickPromo(new Date(t)))gaps++;}
+      T('promoNoGaps',gaps===0);
+      T('promoFallback',pickPromo(D('2026-12-13T12:00:00+02:00'))===null&&pickPromo(D('2027-04-18T09:00:00+03:00'))===null);
+      applyPromo(D('2026-12-25T10:00:00+02:00'));
+      T('promoBanner',!$('promoBar').classList.contains('hidden')&&$('promoBadge').textContent==='חלון 25.12'&&$('promoHead').textContent.length>3);
+      T('promoCountdown',$('promoDays').textContent==='יום'&&$('promoCount').textContent==='14:00:00');
+      T('promoCtaBadge',document.querySelector('[data-preorder]').textContent.indexOf('199')>-1&&$('cardBadge').textContent==='חלון 25.12'&&$('cardNew').textContent==='199 ש"ח');
+      T('promoSource',leadRecord('preorder',{src:'calc',promo:'xmas',price:199,at:'t'}).source==='calc | xmas'&&JSON.parse(leadRecord('preorder',{src:'calc',promo:'xmas',price:199,at:'t'}).details).promo==='xmas');
+      applyPromo(D('2027-03-10T10:00:00+02:00'));
+      T('promoPhase2',document.querySelector('[data-preorder]').textContent.indexOf('449')>-1&&$('cardNew').textContent==='449 ש"ח'&&ACTIVE_PROMO.id==='d50');
+      applyPromo(D('2026-12-01T10:00:00+02:00'));
+      T('promoFallbackCopy',$('promoBar').classList.contains('hidden')&&document.querySelector('[data-preorder]').textContent.indexOf('199')>-1&&$('cardNew').textContent==='199 ש"ח'&&$('cardBadge').classList.contains('hidden'));
+      applyPromo(nowP());
+    })();
     /* hash deep links */
     [['#calculator','calc'],['#essay','writing'],['#diagnostic','quiz']].forEach(function(x){
       location.hash=x[0];applyHash();
