@@ -124,8 +124,7 @@ export function sumAllowed(sum, allowedSums) {
 export async function presentedSecretOk(secret, headerValue, bodyKey) {
   const header = headerValue || "";
   const body = bodyKey || "";
-  if (!header && !body) return true;
-  if (!secret) return false;
+  if (!secret || (!header && !body)) return false;
   if (header && !(await safeEqual(header, secret))) return false;
   if (body && !(await safeEqual(body, secret))) return false;
   return true;
@@ -162,8 +161,6 @@ export function transactionIsPaid(info, expected) {
   if (!expected || !expected.paymentId || String(data.transactionId) !== String(expected.paymentId)) return false;
   if (data.sum == null || data.sum === "" || expected.sum == null || !sameMoney(data.sum, expected.sum)) return false;
   if (!sumAllowed(data.sum, expected.allowedSums) || !sumAllowed(expected.sum, expected.allowedSums)) return false;
-  const page = data.pageCode != null ? data.pageCode : info.pageCode;
-  if (!expected.pageCode || page == null || String(page) !== String(expected.pageCode)) return false;
   const email = String(data.payerEmail || "").trim().toLowerCase();
   if (email && email !== expected.email) return false;
   return true;

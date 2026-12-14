@@ -47,13 +47,26 @@ async function run(req, hooks) {
       if (hooks && hooks.verifyOk === false) return { ok: false };
       const info = hooks && hooks.info ? hooks.info : {
         status: 1,
+        err: "",
         data: {
-          statusCode: 2,
+          asmachta: "300000209",
+          cardSuffix: "1234",
+          cardType: "Local",
+          cardBrand: "Visa",
           status: "שולם",
-          transactionId: paid.paymentId,
+          statusCode: 2,
+          transactionTypeId: "1",
+          paymentType: "1",
           sum: String(paid.sum),
+          paymentsNum: 0,
+          allPaymentsNum: 1,
+          paymentDate: "21/9/23",
+          description: "practice",
+          fullName: "Test User",
+          payerPhone: "0500000000",
           payerEmail: paid.email,
-          pageCode: hooks && hooks.responsePageCode ? hooks.responsePageCode : pageCode
+          transactionId: paid.paymentId,
+          transactionToken: "tok-1"
         }
       };
       return { ok: true, info: info };
@@ -111,17 +124,37 @@ test("grant happens before approve, and approve failure keeps access", async fun
   assert.deepEqual(failed.calls.order, ["grant", "approve"]);
 });
 
-test("1 NIS and a wrong pageCode are rejected", async function () {
+test("1 NIS is rejected", async function () {
   const cheap = await run(withHeader("https://example.test/grow", paidBody({ paymentSum: 1 })));
   assert.equal(cheap.body.granted, false);
   assert.equal(cheap.calls.verify, 0);
   assert.equal(cheap.grants.length, 0);
+});
 
-  const wrongPage = await run(withHeader("https://example.test/grow", paidBody()), { responsePageCode: "OTHER" });
-  assert.equal(wrongPage.status, 422);
-  assert.equal(wrongPage.body.granted, false);
-  assert.equal(wrongPage.calls.verify, 1);
-  assert.equal(wrongPage.grants.length, 0);
+test("a callback with no secret is rejected", async function () {
+  const missing = await run(post("https://example.test/grow", paidBody()));
+  assert.equal(missing.status, 401);
+  assert.equal(missing.body.error, "unauthorized");
+  assert.equal(missing.calls.verify, 0);
+  assert.equal(missing.grants.length, 0);
+});
+
+test("a plain duplicate paid callback is idempotent", async function () {
+  const store = new Map();
+  function grant(paid) {
+    const decision = entitlementWrite(store.get(paid.email) || null, paid);
+    if (decision.action === "skip") return { ok: false, revoked: true };
+    if (decision.action === "insert") store.set(paid.email, Object.assign({}, decision.row));
+    if (decision.action === "update") store.set(paid.email, Object.assign({}, store.get(paid.email), decision.row));
+    return { ok: true };
+  }
+  const first = await run(withHeader("https://example.test/grow", paidBody()), { grant: grant });
+  const second = await run(withHeader("https://example.test/grow", paidBody()), { grant: grant });
+  assert.equal(first.body.granted, true);
+  assert.equal(second.status, 200);
+  assert.equal(second.body.granted, true);
+  assert.equal(second.body.error, undefined);
+  assert.equal(store.size, 1);
 });
 
 test("a duplicate callback after revoke does not re-grant", async function () {
@@ -146,20 +179,28 @@ test("a duplicate callback after revoke does not re-grant", async function () {
   assert.equal(second.calls.approve, 0);
 });
 
-test("getTransactionInfo requires an allowed sum and our pageCode", function () {
-  const expected = { paymentId: "T1", sum: 199, email: "demo@example.com", pageCode: pageCode, allowedSums: [199, 449] };
-  assert.equal(transactionIsPaid({
+test("getTransactionInfo matches Grow's documented response and the allowed sums", function () {
+  const expected = { paymentId: "33500000", sum: 199, email: "demo@example.com", allowedSums: [199, 449] };
+  const documented = {
     status: 1,
-    data: { statusCode: 2, status: "שולם", transactionId: "T1", sum: "199", payerEmail: "demo@example.com", pageCode: pageCode }
-  }, expected), true);
-  assert.equal(transactionIsPaid({
-    status: 1,
-    data: { statusCode: 2, transactionId: "T1", sum: "1", payerEmail: "demo@example.com", pageCode: pageCode }
-  }, Object.assign({}, expected, { sum: 1 })), false);
-  assert.equal(transactionIsPaid({
-    status: 1,
-    data: { statusCode: 2, transactionId: "T1", sum: "199", payerEmail: "demo@example.com", pageCode: "OTHER" }
-  }, expected), false);
+    err: "",
+    data: {
+      asmachta: "300000209",
+      cardSuffix: "1234",
+      cardType: "Local",
+      status: "שולם",
+      statusCode: 2,
+      transactionTypeId: "1",
+      paymentType: "1",
+      sum: "199",
+      payerEmail: "demo@example.com",
+      transactionId: "33500000",
+      transactionToken: "ecfd7fe4c8a16a1a1a1a1a1a1a1"
+    }
+  };
+  assert.equal(Object.prototype.hasOwnProperty.call(documented.data, "pageCode"), false);
+  assert.equal(transactionIsPaid(documented, expected), true);
+  assert.equal(transactionIsPaid(documented, Object.assign({}, expected, { sum: 1 })), false);
   assert.equal(transactionIsPaid({ status: 0, err: { id: 716 }, data: "" }, expected), false);
 });
 
