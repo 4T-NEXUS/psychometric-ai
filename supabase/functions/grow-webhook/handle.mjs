@@ -1,4 +1,6 @@
-import { needsApprove, paidEvent, parseBody, queryHasSecret, safeEqual } from "./parse.mjs";
+import {
+  needsApprove, paidEvent, parseBody, presentedSecretOk, queryHasSecret, sumAllowed, transactionIsPaid
+} from "./parse.mjs";
 
 const DEFAULT_UNTIL = "2027-04-19T23:59:59+03:00";
 const SECRET_HEADER = "x-grow-webhook-secret";
@@ -10,14 +12,19 @@ function json(body, status) {
   });
 }
 
-/* deps.secret, deps.configured, deps.verify(paid), deps.approve(paid), deps.grant(paid) */
+function logApproveFailure(deps, paid) {
+  const line = "approve_failed payment " + paid.paymentId;
+  if (deps && typeof deps.log === "function") deps.log(line);
+  else console.error(line);
+}
+
+/* Order: secret, paid status, getTransactionInfo, grant, then approveTransaction.
+   Approve failure does not revoke. A later callback can approve again because grant is idempotent.
+   https://developers.grow.business/reference/server-response-1 */
 export async function handleGrowRequest(req, deps) {
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
-  const secret = String((deps && deps.secret) || "");
-  if (!secret || (deps && deps.configured === false)) return json({ ok: false, error: "not_configured" }, 503);
+  if (deps && deps.configured === false) return json({ ok: false, error: "not_configured" }, 503);
   if (queryHasSecret(req.url)) return json({ ok: false, error: "query_secret" }, 401);
-  const header = req.headers.get(SECRET_HEADER) || "";
-  if (!(await safeEqual(header, secret))) return json({ ok: false, error: "unauthorized" }, 401);
   const raw = await req.text();
   let parsed;
   try {
@@ -25,22 +32,50 @@ export async function handleGrowRequest(req, deps) {
   } catch (err) {
     return json({ ok: false, error: "bad_payload" }, 400);
   }
+  const secret = String((deps && deps.secret) || "");
+  const bodyKey = String((parsed.fields && (parsed.fields.webhookKey || parsed.fields.webhook_key)) || "");
+  const header = req.headers.get(SECRET_HEADER) || "";
+  if ((header || bodyKey) && !secret) return json({ ok: false, error: "not_configured" }, 503);
+  if (!(await presentedSecretOk(secret, header, bodyKey))) return json({ ok: false, error: "unauthorized" }, 401);
   const paid = paidEvent(parsed);
-  if (!paid) return json({ ok: true, granted: false }, 200);
+  if (!paid || !sumAllowed(paid.sum, deps && deps.allowedSums)) return json({ ok: true, granted: false }, 200);
   if (!paid.transactionToken) return json({ ok: false, granted: false, error: "unverified" }, 422);
-  const verified = await deps.verify(paid);
-  if (!verified || !verified.ok) return json({ ok: false, granted: false, error: "unverified" }, 422);
-  if (needsApprove(paid.fields)) {
-    const approved = await deps.approve(paid);
-    if (!approved || !approved.ok) return json({ ok: false, granted: false, error: "approve_failed" }, 502);
+  let verified;
+  try {
+    verified = await deps.verify(paid);
+  } catch (err) {
+    return json({ ok: false, granted: false, error: "unverified" }, 422);
   }
+  const info = verified && verified.info;
+  if (!verified || verified.ok === false || !transactionIsPaid(info, {
+    paymentId: paid.paymentId,
+    sum: paid.sum,
+    email: paid.email,
+    pageCode: deps && deps.pageCode,
+    allowedSums: deps && deps.allowedSums
+  })) return json({ ok: false, granted: false, error: "unverified" }, 422);
   const result = await deps.grant({
     email: paid.email,
     paymentId: paid.paymentId,
     sum: paid.sum,
     expiresAt: (deps && deps.expiresAt) || DEFAULT_UNTIL
   });
-  if (!result || !result.ok) return json({ ok: false, error: "grant_failed" }, 500);
+  if (!result || !result.ok) {
+    if (result && result.revoked) return json({ ok: true, granted: false, revoked: true }, 200);
+    return json({ ok: false, error: "grant_failed" }, 500);
+  }
+  if (needsApprove(paid.fields)) {
+    try {
+      const approved = await deps.approve(paid);
+      if (!approved || !approved.ok) {
+        logApproveFailure(deps, paid);
+        return json({ ok: true, granted: true, approve: "retry" }, 200);
+      }
+    } catch (err) {
+      logApproveFailure(deps, paid);
+      return json({ ok: true, granted: true, approve: "retry" }, 200);
+    }
+  }
   return json({ ok: true, granted: true }, 200);
 }
 

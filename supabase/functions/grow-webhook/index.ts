@@ -1,13 +1,14 @@
 // Not deployed. verify_jwt must stay false: Grow does not send a Supabase JWT.
 // Secrets stay in Edge Function env, never in the site:
 // GROW_WEBHOOK_SECRET, GROW_USER_ID, GROW_PAGE_CODE, GROW_API_BASE, SUPABASE_SERVICE_ROLE_KEY.
-// Lookup: https://developers.grow.business/reference/get-transaction-info
-// Approve after a normal paid update: https://developers.grow.business/reference/server-response-1
+// Account webhooks send webhookKey in the body: https://developers.grow.business/docs/webhooks
+// notifyUrl is a form POST with no custom header: https://developers.grow.business/reference/server-response-1
+// Lookup is the gate: https://developers.grow.business/reference/get-transaction-info
 // ApproveTransaction does not itself change the charge: https://developers.grow.business/reference/approve-transaction
 
 import { createClient } from "npm:@supabase/supabase-js@2.120.0";
 import { handleGrowRequest } from "./handle.mjs";
-import { transactionIsPaid } from "./parse.mjs";
+import { entitlementWrite } from "./parse.mjs";
 
 declare const Deno: {
   serve: (handler: (req: Request) => Promise<Response> | Response) => void;
@@ -37,9 +38,15 @@ Deno.serve(function (req) {
   const userId = Deno.env.get("GROW_USER_ID") || "";
   const pageCode = Deno.env.get("GROW_PAGE_CODE") || "";
   const base = Deno.env.get("GROW_API_BASE") || "";
+  const allowedRaw = Deno.env.get("ALLOWED_SUMS") || "";
+  const allowedSums = allowedRaw
+    ? allowedRaw.split(",").map(function (item) { return Number(item.trim()); }).filter(function (item) { return item > 0; })
+    : [199, 449];
   return handleGrowRequest(req, {
     secret: secret,
-    configured: Boolean(secret && userId && pageCode && base),
+    pageCode: pageCode,
+    allowedSums: allowedSums,
+    configured: Boolean(userId && pageCode && base),
     expiresAt: Deno.env.get("ACCESS_UNTIL") || "2027-04-19T23:59:59+03:00",
     verify: async function (paid) {
       const info = await growPost(base, "/api/light/server/1.0/getTransactionInfo", {
@@ -48,7 +55,7 @@ Deno.serve(function (req) {
         transactionId: paid.paymentId,
         transactionToken: paid.transactionToken
       });
-      return { ok: transactionIsPaid(info, paid) };
+      return { ok: true, info: info };
     },
     approve: async function (paid) {
       const info = await growPost(base, "/api/light/server/1.0/approveTransaction", Object.assign({
@@ -62,14 +69,16 @@ Deno.serve(function (req) {
       const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
       if (!url || !key) return { ok: false };
       const supabase = createClient(url, key);
-      const { error } = await supabase.from("entitlements").upsert({
-        email: paid.email,
-        expires_at: paid.expiresAt,
-        source: "grow",
-        payment_ref: paid.paymentId,
-        revoked_at: null
-      }, { onConflict: "email" });
-      return { ok: !error };
+      const existing = await supabase.from("entitlements").select("email,revoked_at").eq("email", paid.email).maybeSingle();
+      if (existing.error) return { ok: false };
+      const decision = entitlementWrite(existing.data, paid);
+      if (decision.action === "skip") return { ok: false, revoked: true };
+      if (decision.action === "update") {
+        const updated = await supabase.from("entitlements").update(decision.row).eq("email", paid.email).is("revoked_at", null).select("email");
+        return { ok: !updated.error && !!(updated.data && updated.data.length) };
+      }
+      const inserted = await supabase.from("entitlements").insert(decision.row);
+      return { ok: !inserted.error };
     }
   });
 });

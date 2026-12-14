@@ -1,9 +1,11 @@
 /* Grow does not sign webhooks.
-   Account webhook shapes: https://developers.grow.business/docs/webhooks
-   Server update and ApproveTransaction: https://developers.grow.business/reference/server-response-1
-   Transaction lookup: https://developers.grow.business/reference/get-transaction-info
-   The shared secret is accepted only from the x-grow-webhook-secret header.
-   A secret in the query string is rejected so it does not land in access logs. */
+   Account webhooks put webhookKey in the JSON body:
+   https://developers.grow.business/docs/webhooks
+   notifyUrl is a form POST with no custom header, then ApproveTransaction:
+   https://developers.grow.business/reference/server-response-1
+   Lookup is the real gate: https://developers.grow.business/reference/get-transaction-info
+   A secret in the query string is rejected. webhookKey in the body, or the
+   x-grow-webhook-secret header, is accepted when present. */
 
 const QUERY_SECRET_NAMES = ["key", "token", "secret", "webhookkey"];
 
@@ -112,14 +114,56 @@ export function sameMoney(a, b) {
   return Math.round(Number(a) * 100) === Math.round(Number(b) * 100);
 }
 
+export const DEFAULT_ALLOWED_SUMS = [199, 449];
+
+export function sumAllowed(sum, allowedSums) {
+  const list = Array.isArray(allowedSums) && allowedSums.length ? allowedSums : DEFAULT_ALLOWED_SUMS;
+  return list.some(function (item) { return sameMoney(item, sum); });
+}
+
+export async function presentedSecretOk(secret, headerValue, bodyKey) {
+  const header = headerValue || "";
+  const body = bodyKey || "";
+  if (!header && !body) return true;
+  if (!secret) return false;
+  if (header && !(await safeEqual(header, secret))) return false;
+  if (body && !(await safeEqual(body, secret))) return false;
+  return true;
+}
+
+/* Skip a revoked row. Never write revoked_at, so a late duplicate cannot re-grant. */
+export function entitlementWrite(existing, paid) {
+  if (existing && existing.revoked_at) return { action: "skip", ok: false, revoked: true };
+  if (existing) {
+    return {
+      action: "update",
+      ok: true,
+      row: { expires_at: paid.expiresAt, source: "grow", payment_ref: paid.paymentId }
+    };
+  }
+  return {
+    action: "insert",
+    ok: true,
+    row: {
+      email: paid.email,
+      expires_at: paid.expiresAt,
+      source: "grow",
+      payment_ref: paid.paymentId
+    }
+  };
+}
+
 /* getTransactionInfo success shape: https://developers.grow.business/reference/response-get-transaction-info */
 export function transactionIsPaid(info, expected) {
   if (!info || !(info.status === 1 || info.status === "1") || !info.data || typeof info.data !== "object") return false;
   const data = info.data;
   const code = data.statusCode == null ? "" : String(data.statusCode);
   if (!(code === "2" || data.status === "שולם")) return false;
-  if (expected.paymentId && String(data.transactionId) !== String(expected.paymentId)) return false;
-  if (expected.sum != null && data.sum != null && data.sum !== "" && !sameMoney(data.sum, expected.sum)) return false;
+  if (!expected || !expected.paymentId || String(data.transactionId) !== String(expected.paymentId)) return false;
+  if (data.sum == null || data.sum === "" || expected.sum == null || !sameMoney(data.sum, expected.sum)) return false;
+  if (!sumAllowed(data.sum, expected.allowedSums) || !sumAllowed(expected.sum, expected.allowedSums)) return false;
+  const page = data.pageCode != null ? data.pageCode : info.pageCode;
+  if (!expected.pageCode || page == null || String(page) !== String(expected.pageCode)) return false;
   const email = String(data.payerEmail || "").trim().toLowerCase();
   if (email && email !== expected.email) return false;
   return true;
