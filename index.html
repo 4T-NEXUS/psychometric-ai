@@ -125,7 +125,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 </head>
 <body>
 
-<div class="proto">הרשמה מוקדמת ללא חיוב כרגע</div>
+<div class="proto">גישה מוקדמת לגל הראשון. בלי חיוב כרגע</div>
 
 <div id="admin" class="admin hidden"><div class="wrap" id="adminBody"></div></div>
 
@@ -133,67 +133,67 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 <main id="landing">
   <header class="hero">
     <div class="wrap">
-      <p class="chip" style="color:#0b1630">100% פורמט חדש. בלי אנגלית. אפריל 2027.</p>
-      <h1>הפסיכומטרי החדש.<br>עם משוב AI על מטלת הכתיבה.</h1>
-      <p class="sub">תרגול חינם יש בכל מקום. כאן מקבלים גם:</p>
+      <p class="chip" style="color:#0b1630">הגל הראשון · אפריל 2027 · בלי אנגלית</p>
+      <h1>הפסיכומטרי הישן נגמר.<br>אפריל 2027 הוא משחק חדש.</h1>
+      <p class="sub">שני תחומים. חצי כמותי, חצי מילולי. הכנה שבנויה רק לפורמט החדש.</p>
       <ul>
-        <li>משוב AI על מטלת הכתיבה (לפי מחוון מאל"ו)</li>
-        <li>תכנית לימוד אישית למועד 18-19 באפריל 2027</li>
-        <li>רק שני תחומים: כמותי ומילולי</li>
-        <li>הרשמה מוקדמת 199 ש"ח (רגיל: 449 ש"ח ל-90 יום)</li>
+        <li>משוב AI על מטלת הכתיבה, לפי מחוון מאל"ו</li>
+        <li>תכנית אישית למועד 18-19 באפריל 2027</li>
+        <li>מחשבון ציון דו-תחומי ואבחון של 15 שאלות</li>
+        <li>גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל: 449 ש"ח ל-90 יום</li>
       </ul>
-      <button class="btn gold big" data-tab="writing">נסה בודק כתיבה AI חינם</button>
+      <button class="btn gold big" data-tab="writing">לבדיקת הכתיבה</button>
       <p></p>
-      <button class="btn ghost big" data-start>התחל אבחון חינם (5 דקות, 15 שאלות)</button>
-      <p class="small" style="color:#cfd8ff">בלי הרשמה. בלי כרטיס אשראי.</p>
+      <button class="btn ghost big" data-start>לאבחון של 15 שאלות · 5 דקות</button>
+      <p class="small" style="color:#cfd8ff">פתוח לכולם. בלי הרשמה. בלי כרטיס אשראי.</p>
     </div>
   </header>
 
   <section class="block" id="toolsSection"><div class="wrap">
-    <h2>3 כלים חינם. נסה עכשיו.</h2>
+    <h2>שלושה כלים. פתוחים עכשיו.</h2>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="writing" id="tab-writing" aria-selected="true">1) בודק כתיבה AI</button>
-      <button class="tab" role="tab" data-tab="calc" id="tab-calc" aria-selected="false">2) מחשבון ציון</button>
-      <button class="tab" role="tab" data-tab="quiz" id="tab-quiz" aria-selected="false">3) אבחון 15 שאלות</button>
+      <button class="tab" role="tab" data-tab="writing" id="tab-writing" aria-selected="true">כתיבה</button>
+      <button class="tab" role="tab" data-tab="calc" id="tab-calc" aria-selected="false">ציון</button>
+      <button class="tab" role="tab" data-tab="quiz" id="tab-quiz" aria-selected="false">אבחון</button>
     </div>
 
     <!-- WRITING -->
     <div class="panel on" id="panel-writing" role="tabpanel">
-      <h3>בודק מטלת כתיבה AI (הדמיה)</h3>
+      <h3>בודק מטלת כתיבה (הדמיה)</h3>
       <ul>
-        <li>הדבק חיבור או פסקה.</li>
-        <li>תקבל בדיקת מבנה מיידית.</li>
-        <li>במבחן האמיתי כותבים בכתב יד, לפחות 25 שורות.</li>
+        <li>מדביקים חיבור או פסקה.</li>
+        <li>המבנה נבדק מיד.</li>
+        <li>בבחינה כותבים ביד, לפחות 25 שורות.</li>
       </ul>
       <textarea id="essay" aria-label="הדבק כאן חיבור בעברית" placeholder="הדבק כאן חיבור או פסקה בעברית..."></textarea>
       <div class="row">
-        <button class="btn" id="checkEssay">בדוק עכשיו</button>
+        <button class="btn" id="checkEssay">בדיקת מבנה</button>
         <button class="btn gold" id="loadSample">טען פסקה לדוגמה</button>
         <button class="btn ghost" id="clearEssay">נקה</button>
       </div>
       <div id="essayOut" class="hidden"></div>
       <div class="note">זו בדיקת מבנה אוטומטית בסיסית, בתוך הדפדפן. היא לא בודקת איכות תוכן, דקדוק או כתיבה לפי מחוון מאל"ו. את המשוב המלא נבנה בגרסה המלאה.</div>
       <div class="card" style="margin-top:16px;border-color:var(--brand)" id="essayCta">
-        <h3>רוצה משוב AI מלא לפי מחוון מאל"ו?</h3>
-        <ul><li>ציון תוכן ולשון</li><li>איפה לשפר, משפט אחרי משפט</li></ul>
+        <h3>המשוב המלא על הכתיבה.</h3>
+        <ul><li>ציון תוכן ולשון, לפי מחוון מאל"ו</li><li>מה לשפר, משפט אחרי משפט</li></ul>
         <form class="signup" data-src="checker" novalidate>
         <label for="c_checker">אימייל או טלפון (וואטסאפ)</label>
         <input type="text" class="contact" id="c_checker" placeholder="name@mail.com או 050-1234567" autocomplete="email">
         <p class="small">פרטי הקשר משמשים רק לעדכון על ההשקה. בלי ספאם ובלי מכירה למפרסמים. הנתונים נשמרים באמצעות שירות טפסים מאובטח.</p>
         <label class="check"><input type="checkbox" class="consent"><span>אני בן/בת 18 ומעלה, או שיש לי אישור הורה להירשם</span></label>
         <div class="err" role="alert"></div>
-        <button class="btn big" type="submit">קבלו עדכון על משוב AI מלא</button>
+        <button class="btn big" type="submit">עדכון כשהמשוב המלא נפתח</button>
       </form>
         <div class="signupOk hidden"><p><b>נשמר. תודה!</b> נעדכן אותך בהשקה.</p></div>
-        <p>או שריינו מקום עכשיו:</p>
-        <button class="btn gold big" data-preorder="checker">הזמנה מוקדמת ב-199 ש"ח במקום 449 ש"ח ל-90 יום</button>
+        <p>או כניסה לגל הראשון:</p>
+        <button class="btn gold big" data-preorder="checker">כניסה לגל הראשון · 199 ש"ח</button>
         <p class="small">בלי חיוב כרגע.</p>
       </div>
     </div>
 
     <!-- CALC -->
     <div class="panel" id="panel-calc" role="tabpanel">
-      <h3>מחשבון ציון דו-תחומי</h3>
+      <h3>מחשבון הציון הדו-תחומי</h3>
       <ul>
         <li>חשיבה כמותית: 50%</li>
         <li>חשיבה מילולית: 50%</li>
@@ -216,35 +216,35 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <div class="card" id="calcOut" aria-live="polite"></div>
       <div class="note"><b>חשוב:</b> זו הערכה בלבד. הציון הרשמי של מאל"ו נקבע לפי המיקום שלך ביחס לשאר הנבחנים (נורמה), לא לפי מספר התשובות. ההמרה כאן היא קירוב פשוט.</div>
       <p></p>
-      <button class="btn gold big" data-preorder="calc">הזמנה מוקדמת ב-199 ש"ח במקום 449 ש"ח ל-90 יום</button>
+      <button class="btn gold big" data-preorder="calc">כניסה לגל הראשון · 199 ש"ח</button>
       <p class="small">בלי חיוב כרגע.</p>
     </div>
 
     <!-- QUIZ TAB -->
     <div class="panel" id="panel-quiz" role="tabpanel">
-      <h3>אבחון 15 שאלות</h3>
+      <h3>אבחון. 15 שאלות.</h3>
       <ul>
         <li>8 שאלות כמותי, 7 שאלות מילולי</li>
         <li>שאלות מקוריות בפורמט החדש</li>
         <li>תוצאות לפי תחום והסבר על כל טעות</li>
       </ul>
-      <button class="btn big" data-start>התחל אבחון חינם (5 דקות, 15 שאלות)</button>
+      <button class="btn big" data-start>להתחיל את האבחון · 5 דקות</button>
     </div>
   </div></section>
 
   <section class="block"><div class="wrap">
-    <h2>למה לשלם 199 ש"ח אם יש תרגול חינם?</h2>
+    <h2>תרגול חינם נותן שאלות. כאן יש כיוון.</h2>
     <table class="vs">
-      <tr><th>תרגול חינם</th><th>המסלול שלנו</th></tr>
+      <tr><th>תרגול חינם</th><th>הגל הראשון</th></tr>
       <tr><td>שאלות וחומר כללי</td><td>רק הפורמט החדש, בלי אנגלית</td></tr>
       <tr><td>לרוב בלי משוב אישי על כתיבה</td><td>משוב AI על מטלת הכתיבה</td></tr>
       <tr><td>כולם לומדים אותו דבר</td><td>תכנית אישית לאפריל 2027</td></tr>
     </table>
-    <p class="small">קורס רגיל עולה לרוב אלפי שקלים.</p>
+    <p class="small">קורס רגיל עולה לרוב אלפי שקלים. הגל הראשון נכנס ב-199 ש"ח.</p>
   </div></section>
 
   <section class="block"><div class="wrap">
-    <h2>מה השתנה בבחינה?</h2>
+    <h2>המציאות החדשה</h2>
     <ul>
       <li>מדצמבר 2026 יש רק <b>שני תחומים</b>: כמותי ומילולי.</li>
       <li>אנגלית יוצאת מהבחינה. היא נבחנת בנפרד (אמירנט).</li>
@@ -257,7 +257,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
   </div></section>
 
   <section class="block"><div class="wrap">
-    <h2>איך זה עובד?</h2>
+    <h2>שלושה צעדים</h2>
     <div class="grid three">
       <div class="card"><span class="step-n">1</span><h3>בדיקה</h3><p>כתיבה, ציון או אבחון.</p></div>
       <div class="card"><span class="step-n">2</span><h3>נקודות חולשה</h3><p>רואים מה לתקן קודם.</p></div>
@@ -266,7 +266,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
   </div></section>
 
   <section class="block"><div class="wrap">
-    <h2>מה מקבלים בהרשמה?</h2>
+    <h2>מה כוללת הגישה</h2>
     <ul>
       <li>משוב AI על מטלת הכתיבה</li>
       <li>תכנית לימוד אישית</li>
@@ -275,10 +275,10 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <li>גישה ל-90 יום</li>
     </ul>
     <div class="card" style="border-color:var(--brand)">
-      <h3>הרשמה מוקדמת</h3>
+      <h3>הגל הראשון · אפריל 2027</h3>
       <div class="price"><span class="new">199 ש"ח</span><span class="old">449 ש"ח</span></div>
-      <p>מחיר רגיל מתוכנן: 449 ש"ח ל-90 יום.<br>עכשיו: 199 ש"ח למשריינים ראשונים.</p>
-      <button class="btn big" data-preorder="landing">הזמנה מוקדמת ב-199 ש"ח במקום 449 ש"ח ל-90 יום</button>
+      <p>הגישה נפתחת קודם לגל הראשון.<br>199 ש"ח לגל הראשון. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
+      <button class="btn big" data-preorder="landing">כניסה לגל הראשון · 199 ש"ח</button>
       <p class="small">בלי חיוב כרגע. זה רק שריון מקום.</p>
     </div>
   </div></section>
@@ -337,24 +337,24 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
   <div id="weak" class="card"></div>
 
   <div class="card" style="border-color:var(--brand)">
-    <h2>תכנית לימוד אישית (חינם)</h2>
-    <p>השאר אימייל או וואטסאפ. נשלח לך תכנית לפי החולשות שלך.</p>
+    <h2>התכנית האישית שלך</h2>
+    <p>משאירים אימייל או וואטסאפ. התכנית נבנית לפי נקודות החולשה שעלו באבחון.</p>
     <form class="signup" data-src="results" novalidate>
         <label for="c_results">אימייל או טלפון (וואטסאפ)</label>
         <input type="text" class="contact" id="c_results" placeholder="name@mail.com או 050-1234567" autocomplete="email">
         <p class="small">פרטי הקשר משמשים רק לעדכון על ההשקה. בלי ספאם ובלי מכירה למפרסמים. הנתונים נשמרים באמצעות שירות טפסים מאובטח.</p>
         <label class="check"><input type="checkbox" class="consent"><span>אני בן/בת 18 ומעלה, או שיש לי אישור הורה להירשם</span></label>
         <div class="err" role="alert"></div>
-        <button class="btn big" type="submit">שלחו לי תכנית אישית</button>
+        <button class="btn big" type="submit">לקבלת התכנית האישית</button>
       </form>
     <div class="signupOk hidden"><p><b>נשמר. תודה!</b></p><div id="plan"></div></div>
     <p class="small">הפרטים משמשים רק לעדכון על ההשקה.</p>
   </div>
 
   <div class="card">
-    <h2>רוצה להמשיך?</h2>
-    <p>מחיר רגיל מתוכנן: 449 ש"ח ל-90 יום.</p>
-    <button class="btn gold big" data-preorder="results">שריין גישה מוקדמת ב-199 ש"ח (במקום 449 ש"ח) ל-90 יום</button>
+    <h2>הצעד הבא</h2>
+    <p>גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
+    <button class="btn gold big" data-preorder="results">כניסה לגל הראשון · 199 ש"ח</button>
     <p class="small">בלי חיוב כרגע.</p>
   </div>
 
@@ -366,8 +366,8 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
-    <h2 id="mTitle">שמרת מקום בהרשמה המוקדמת (בלי חיוב כרגע)</h2>
-    <p>תודה! נעדכן אותך כשנפתח.</p>
+    <h2 id="mTitle">המקום בגל הראשון שמור</h2>
+    <p>בלי חיוב כרגע. העדכון יגיע כשהגישה נפתחת.</p>
     <p class="small">לא נגבה כסף.</p>
     <button class="btn big" id="mClose">סגור</button>
   </div>
