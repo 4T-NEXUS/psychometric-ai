@@ -1,0 +1,4 @@
+# Not deployed. The function must not require a Supabase JWT:
+# Grow calls it server to server.
+[functions.grow-webhook]
+verify_jwt = false
