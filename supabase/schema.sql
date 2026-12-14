@@ -1,4 +1,7 @@
--- Psychometric AI, milestone 1. Not applied to a live project yet.
+-- Psychometric AI. Not applied to a live project yet.
+-- The public site ships only app/sample-questions.json.
+-- Paid questions live in public.questions. RLS returns them only to a user
+-- with a valid, unrevoked entitlements row. sample rows are not that bank.
 -- Service role bypasses RLS and is the only writer for entitlements.
 -- The anon key in app/config.js must never be the service role key.
 
@@ -135,7 +138,7 @@ create policy passages_read on public.passages
 
 create policy questions_read on public.questions
   for select to authenticated
-  using (public.has_access() and status = 'active');
+  using (public.has_access() and status = 'active' and sample = false);
 
 create policy entitlements_read_own on public.entitlements
   for select to authenticated
