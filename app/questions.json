@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "notice": "Original sample items for the practice engine. Not from NITE, not second-model checked, and not an official exam.",
+  "topics": [
+    {"id": "algebra", "domain": "quant", "name": "אלגברה"},
+    {"id": "geometry", "domain": "quant", "name": "גאומטריה"},
+    {"id": "word", "domain": "quant", "name": "בעיות מילוליות"},
+    {"id": "graphs", "domain": "quant", "name": "גרפים וטבלאות"},
+    {"id": "analogy", "domain": "verbal", "name": "אנלוגיות"},
+    {"id": "sentence", "domain": "verbal", "name": "השלמת משפטים"},
+    {"id": "reading", "domain": "verbal", "name": "הבנת הנקרא"},
+    {"id": "logic", "domain": "verbal", "name": "חשיבה לוגית"},
+    {"id": "writing", "domain": "writing", "name": "מטלת כתיבה"}
+  ],
+  "passages": [
+    {
+      "id": "p-lib",
+      "topic": "reading",
+      "body": "הספרייה השכונתית פתוחה מימי ראשון עד חמישי, משמונה בבוקר עד שש בערב. ביום שישי היא פתוחה עד שתים עשרה בצהריים. בשבת היא סגורה. בחודש מרץ נוספו שעתיים בערב, בימי שלישי וחמישי בלבד, כי סטודנטים ביקשו מקום שקט."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-alg-01", "kind": "mcq", "domain": "quant", "topic": "algebra", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "פתרו: 2x + 6 = 20. מהו x?",
+      "choices": ["5", "6", "7", "8"], "answer": 2,
+      "explanation": "מחסרים 6 ואז מחלקים ב-2. התשובה הנכונה: 7."
+    },
+    {
+      "id": "q-alg-02", "kind": "mcq", "domain": "quant", "topic": "algebra", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "מספר גדל ב-25 אחוז והתוצאה היא 50. מה היה המספר לפני הגידול?",
+      "choices": ["37.5", "40", "45", "62.5"], "answer": 1,
+      "explanation": "50 לחלק ל-1.25 שווה 40. התשובה הנכונה: 40."
+    },
+    {
+      "id": "q-alg-03", "kind": "mcq", "domain": "quant", "topic": "algebra", "difficulty": 3, "sample": true, "status": "sample",
+      "stem": "למשוואה x בריבוע פחות 5x ועוד 6 שווה 0 יש שני פתרונות. מה סכום הפתרונות?",
+      "choices": ["1", "4", "5", "6"], "answer": 2,
+      "explanation": "הפתרונות הם 2 ו-3, והסכום שלהם הוא 5. התשובה הנכונה: 5."
+    },
+    {
+      "id": "q-geo-01", "kind": "mcq", "domain": "quant", "topic": "geometry", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "מלבן שאורכו 8 ורוחבו 3. מה שטחו?",
+      "choices": ["11", "24", "16", "32"], "answer": 1,
+      "explanation": "שטח מלבן הוא אורך כפול רוחב: 8 כפול 3. התשובה הנכונה: 24."
+    },
+    {
+      "id": "q-geo-02", "kind": "mcq", "domain": "quant", "topic": "geometry", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "במשולש ישר זווית אורכי הניצבים הם 6 ו-8. מה אורך היתר?",
+      "choices": ["10", "12", "14", "48"], "answer": 0,
+      "explanation": "לפי משפט פיתגורס: 36 ועוד 64 הם 100, והשורש הוא 10. התשובה הנכונה: 10."
+    },
+    {
+      "id": "q-geo-03", "kind": "mcq", "domain": "quant", "topic": "geometry", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "במשולש שתי זוויות הן 50 מעלות ו-60 מעלות. מה גודל הזווית השלישית?",
+      "choices": ["50", "60", "90", "70"], "answer": 3,
+      "explanation": "סכום הזוויות במשולש הוא 180. 180 פחות 110 הוא 70. התשובה הנכונה: 70."
+    },
+    {
+      "id": "q-word-01", "kind": "mcq", "domain": "quant", "topic": "word", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "קונים 4 עטים. כל עט עולה 7 שקלים. כמה משלמים בסך הכל?",
+      "choices": ["11", "21", "28", "47"], "answer": 2,
+      "explanation": "4 כפול 7. התשובה הנכונה: 28."
+    },
+    {
+      "id": "q-word-02", "kind": "mcq", "domain": "quant", "topic": "word", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "באוטובוס 30 נוסעים. בתחנה ירדו 8 ועלו 5. כמה נוסעים נשארו באוטובוס?",
+      "choices": ["22", "27", "35", "43"], "answer": 1,
+      "explanation": "30 פחות 8 הם 22, ועוד 5 הם 27. התשובה הנכונה: 27."
+    },
+    {
+      "id": "q-word-03", "kind": "mcq", "domain": "quant", "topic": "word", "difficulty": 3, "sample": true, "status": "sample",
+      "stem": "חולצה עולה 80 שקלים אחרי הנחה של 20 אחוז. מה היה המחיר לפני ההנחה?",
+      "choices": ["100", "96", "64", "84"], "answer": 0,
+      "explanation": "80 הם 80 אחוז מהמחיר המקורי. 80 לחלק ל-0.8. התשובה הנכונה: 100."
+    },
+    {
+      "id": "q-graph-01", "kind": "mcq", "domain": "quant", "topic": "graphs", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "בטבלה: יום ראשון 4, יום שני 6, יום שלישי 5. באיזה יום הערך הגבוה ביותר?",
+      "choices": ["יום ראשון", "יום שני", "יום שלישי", "הערכים שווים"], "answer": 1,
+      "explanation": "6 גדול מ-4 ומ-5. התשובה הנכונה: יום שני."
+    },
+    {
+      "id": "q-graph-02", "kind": "mcq", "domain": "quant", "topic": "graphs", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "ישר עובר בנקודות (0, 2) ו-(2, 6). מה השיפוע של הישר?",
+      "choices": ["1", "2", "3", "4"], "answer": 1,
+      "explanation": "השיפוע הוא (6 פחות 2) לחלק ל-(2 פחות 0). התשובה הנכונה: 2."
+    },
+    {
+      "id": "q-graph-03", "kind": "mcq", "domain": "quant", "topic": "graphs", "difficulty": 3, "sample": true, "status": "sample",
+      "stem": "ציוני כמותי: 80, 90, 70. ציוני מילולי: 100, 60, 80. מה נכון על הממוצעים?",
+      "choices": ["ממוצע הכמותי גבוה יותר", "ממוצע המילולי גבוה יותר", "הממוצעים שווים", "אי אפשר לחשב ממוצע"], "answer": 2,
+      "explanation": "שני הסכומים הם 240, ובכל תחום יש 3 ציונים, ולכן שני הממוצעים הם 80. התשובה הנכונה: הממוצעים שווים."
+    },
+    {
+      "id": "q-an-01", "kind": "mcq", "domain": "verbal", "topic": "analogy", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "עט : כתיבה = מכחול : ?",
+      "choices": ["ציור", "צבע", "נייר", "בד"], "answer": 0,
+      "explanation": "עט הוא כלי לכתיבה, ומכחול הוא כלי לציור. התשובה הנכונה: ציור."
+    },
+    {
+      "id": "q-an-02", "kind": "mcq", "domain": "verbal", "topic": "analogy", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "רופא : חולה = מורה : ?",
+      "choices": ["ספר", "תלמיד", "כיתה", "לוח"], "answer": 1,
+      "explanation": "רופא מטפל בחולה, ומורה מלמד תלמיד. התשובה הנכונה: תלמיד."
+    },
+    {
+      "id": "q-an-03", "kind": "mcq", "domain": "verbal", "topic": "analogy", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "מפה : ניווט = מתכון : ?",
+      "choices": ["מטבח", "סופר", "בישול", "צלחת"], "answer": 2,
+      "explanation": "מפה משמשת לניווט, ומתכון משמש לבישול. התשובה הנכונה: בישול."
+    },
+    {
+      "id": "q-sc-01", "kind": "mcq", "domain": "verbal", "topic": "sentence", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "ירד גשם חזק, ______ המשחק נדחה.",
+      "choices": ["לכן", "למרות", "אלא", "כדי"], "answer": 0,
+      "explanation": "הגשם הוא סיבה לדחיית המשחק. התשובה הנכונה: לכן."
+    },
+    {
+      "id": "q-sc-02", "kind": "mcq", "domain": "verbal", "topic": "sentence", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "הוא למד כל הערב, ______ נכשל במבחן.",
+      "choices": ["לכן", "כי", "ובכל זאת", "כדי"], "answer": 2,
+      "explanation": "הכישלון מנוגד לציפייה אחרי למידה. התשובה הנכונה: ובכל זאת."
+    },
+    {
+      "id": "q-log-01", "kind": "mcq", "domain": "verbal", "topic": "logic", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "כל התלמידים בחדר לומדים מתמטיקה. רוני תלמידה בחדר. מה נובע בהכרח?",
+      "choices": ["רוני לומדת מתמטיקה", "כל מי שלומד מתמטיקה נמצא בחדר", "רוני לא בחדר", "אי אפשר לדעת אם רוני לומדת מתמטיקה"], "answer": 0,
+      "explanation": "רוני נכללת בקבוצה שכולה לומדת מתמטיקה. התשובה הנכונה: רוני לומדת מתמטיקה."
+    },
+    {
+      "id": "q-log-02", "kind": "mcq", "domain": "verbal", "topic": "logic", "difficulty": 3, "sample": true, "status": "sample",
+      "stem": "אם יש מבחן מחר, דנה לומדת הערב. דנה לא לומדת הערב. מה נובע בהכרח?",
+      "choices": ["יש מבחן מחר", "אין מבחן מחר", "דנה תלמד מחר", "דנה לא תלמידה"], "answer": 1,
+      "explanation": "אם המבחן היה מחר, דנה הייתה לומדת הערב. היא לא לומדת, ולכן אין מבחן מחר. התשובה הנכונה: אין מבחן מחר."
+    },
+    {
+      "id": "q-rd-01", "kind": "mcq", "domain": "verbal", "topic": "reading", "difficulty": 1, "sample": true, "status": "sample", "passageId": "p-lib",
+      "stem": "מתי הספרייה סגורה?",
+      "choices": ["ביום ראשון", "ביום שישי", "ביום חמישי", "בשבת"], "answer": 3,
+      "explanation": "הקטע אומר שבשבת הספרייה סגורה. התשובה הנכונה: בשבת."
+    },
+    {
+      "id": "q-rd-02", "kind": "mcq", "domain": "verbal", "topic": "reading", "difficulty": 1, "sample": true, "status": "sample", "passageId": "p-lib",
+      "stem": "עד מתי הספרייה פתוחה ביום שישי?",
+      "choices": ["שתים עשרה בצהריים", "שש בערב", "שמונה בבוקר", "שמונה בערב"], "answer": 0,
+      "explanation": "הקטע אומר שביום שישי היא פתוחה עד שתים עשרה בצהריים. התשובה הנכונה: שתים עשרה בצהריים."
+    },
+    {
+      "id": "q-rd-03", "kind": "mcq", "domain": "verbal", "topic": "reading", "difficulty": 2, "sample": true, "status": "sample", "passageId": "p-lib",
+      "stem": "באילו ימים במרץ נוספו שעתיים בערב?",
+      "choices": ["ראשון ושישי", "שני ורביעי", "שלישי וחמישי", "כל ימי השבוע"], "answer": 2,
+      "explanation": "הקטע מגביל את התוספת לימי שלישי וחמישי. התשובה הנכונה: שלישי וחמישי."
+    },
+    {
+      "id": "q-rd-04", "kind": "mcq", "domain": "verbal", "topic": "reading", "difficulty": 1, "sample": true, "status": "sample", "passageId": "p-lib",
+      "stem": "למה נוספו השעות בחודש מרץ?",
+      "choices": ["הספרייה עברה בניין", "סטודנטים ביקשו מקום שקט", "התקלקל השעון", "נוספה קומה"], "answer": 1,
+      "explanation": "הקטע נותן סיבה אחת: סטודנטים ביקשו מקום שקט. התשובה הנכונה: סטודנטים ביקשו מקום שקט."
+    },
+    {
+      "id": "w-01", "kind": "writing", "domain": "writing", "topic": "writing", "difficulty": 1, "sample": true, "status": "sample",
+      "stem": "האם כדאי לקבוע שעת שינה קבועה בימי לימודים? כתבו עמדה ונימוק אחד.",
+      "exampleDraft": "אני בעד שעת שינה קבועה. כשקמים באותה שעה קל יותר להתרכז בשיעור הראשון. בימים עמוסים אפשר להזיז מעט, אבל העוגן נשאר."
+    },
+    {
+      "id": "w-02", "kind": "writing", "domain": "writing", "topic": "writing", "difficulty": 2, "sample": true, "status": "sample",
+      "stem": "האם טלפון בכיתה מפריע ללמידה או עוזר לה? כתבו עמדה ונימוק אחד.",
+      "exampleDraft": "טלפון בכיתה מפריע כשהוא פתוח להודעות באמצע הסבר. הוא עוזר רק כשהמורה ביקשה חיפוש קצר. בלי כלל כזה הזמן מתפזר."
+    }
+  ]
+}
