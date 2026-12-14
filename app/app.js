@@ -123,11 +123,11 @@ function view() {
 
 function banner() {
   const local = isLocalMode(cfg)
-    ? '<p class="note">מצב מקומי: אין שרת, וההתקדמות נשמרת רק בדפדפן הזה. אין כאן הגנה אמיתית.</p>'
+    ? '<p class="note">מצב מקומי: אין שרת, וההתקדמות נשמרת רק בדפדפן הזה. אין כאן הגנה אמיתית.</p>' +
+      '<p class="note">שאלות לדוגמה שנכתבו לבדיקת המערכת. הן לא שאלות של מאל"ו, והן לא עברו בדיקה של מודל שני.</p>'
     : "";
-  const sample = '<p class="note">שאלות לדוגמה שנכתבו לבדיקת המערכת. הן לא שאלות של מאל"ו, והן לא עברו בדיקה של מודל שני.</p>';
   const sync = state.syncError ? '<p class="err">' + esc(state.syncError) + "</p>" : "";
-  return local + sample + sync;
+  return local + sync;
 }
 
 function loginView() {
@@ -165,7 +165,7 @@ function deniedView() {
 function homeView() {
   const n = (state.bank.questions || []).filter(function (q) { return q.kind === "mcq"; }).length;
   return '<h1>תרגול</h1>' + banner() +
-    '<p>שלום. גישה עד ' + esc(untilText()) + '. בבנק לדוגמה יש ' + n + ' שאלות.</p>' +
+    '<p>שלום. גישה עד ' + esc(untilText()) + '. ' + (isLocalMode(cfg) ? "בבנק לדוגמה יש " : "בבנק יש ") + n + ' שאלות.</p>' +
     '<div class="stack">' +
     '<button id="start-practice" class="btn big" type="button" data-act="setup" data-mode="practice">תרגול: עד 10 שאלות</button>' +
     '<button id="start-mini" class="btn gold big" type="button" data-act="setup" data-mode="mini">מיני סימולציה: 10 שאלות, 12 דקות</button>' +
@@ -483,16 +483,27 @@ async function submitCode(code) {
     enterApp(state.email);
     return;
   }
+  let client;
   try {
-    const client = await remoteClient();
+    client = await remoteClient();
     const { error } = await client.auth.verifyOtp({ email: state.email, token: clean, type: "email" });
     if (error) throw error;
-    if (!(await remoteAllowed(state.email))) return;
-    enterApp(state.email);
   } catch (err) {
     state.error = "הקוד לא נכון או שפג תוקפו.";
     render();
+    return;
   }
+  if (!(await remoteAllowed(state.email))) return;
+  try {
+    state.bank = await loadPaidBank(client);
+    indexPassages();
+  } catch (err) {
+    state.error = "לא הצלחנו לטעון את השאלות.";
+    state.screen = "login";
+    render();
+    return;
+  }
+  enterApp(state.email);
 }
 
 async function remoteAllowed(email) {
@@ -630,33 +641,96 @@ app.addEventListener("click", function (event) {
   if (act === "finish") finish();
 });
 
-async function boot() {
-  mountGoat();
-  const response = await fetch(new URL("./questions.json", import.meta.url));
-  state.bank = await response.json();
+const TOPIC_NAMES = {
+  algebra: "אלגברה", geometry: "גאומטריה", word: "בעיות מילוליות", graphs: "גרפים וטבלאות",
+  analogy: "אנלוגיות", sentence: "השלמת משפטים", reading: "הבנת הנקרא", logic: "חשיבה לוגית",
+  writing: "מטלת כתיבה"
+};
+
+function indexPassages() {
   state.passages = {};
   (state.bank.passages || []).forEach(function (passage) { state.passages[passage.id] = passage.body; });
+}
+
+function mapQuestion(row) {
+  return {
+    id: row.id,
+    kind: row.kind,
+    domain: row.domain,
+    topic: row.topic,
+    difficulty: row.difficulty,
+    stem: row.stem,
+    choices: row.choices || null,
+    answer: row.answer == null ? null : row.answer,
+    explanation: row.explanation || "",
+    exampleDraft: row.example_draft || row.exampleDraft || "",
+    passageId: row.passage_id || row.passageId || null,
+    sample: row.sample === true,
+    status: row.status
+  };
+}
+
+function bankFromRows(questions, passages) {
+  const topics = [];
+  const seen = new Set();
+  (questions || []).forEach(function (row) {
+    if (seen.has(row.topic)) return;
+    seen.add(row.topic);
+    topics.push({ id: row.topic, domain: row.domain, name: TOPIC_NAMES[row.topic] || row.topic });
+  });
+  return {
+    version: 1,
+    topics: topics,
+    passages: (passages || []).map(function (passage) {
+      return { id: passage.id, topic: passage.topic, body: passage.body };
+    }),
+    questions: (questions || []).map(mapQuestion)
+  };
+}
+
+async function loadSampleBank() {
+  const response = await fetch(new URL("./sample-questions.json", import.meta.url));
+  if (!response.ok) throw new Error("samples");
+  return response.json();
+}
+
+async function loadPaidBank(client) {
+  const questions = await client.from("questions").select("id,kind,domain,topic,difficulty,stem,choices,answer,explanation,example_draft,passage_id,status,sample").eq("status", "active").eq("sample", false);
+  if (questions.error) throw questions.error;
+  const passages = await client.from("passages").select("id,topic,body");
+  if (passages.error) throw passages.error;
+  return bankFromRows(questions.data || [], passages.data || []);
+}
+
+async function boot() {
+  mountGoat();
   if (!isLocalMode(cfg)) {
     try {
       const client = await remoteClient();
       const { data } = await client.auth.getSession();
       const email = data && data.session && data.session.user && data.session.user.email;
       if (email && await remoteAllowed(email)) {
+        state.bank = await loadPaidBank(client);
+        indexPassages();
         enterApp(email);
         return;
       }
     } catch (err) {
       state.error = "לא הצלחנו להתחבר לשרת.";
     }
-  } else {
-    try {
-      const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "");
-      if (saved && saved.email && accessState(saved.email, cfg.LOCAL_ALLOWLIST, Date.now(), cfg.ACCESS_UNTIL) === "ok") {
-        enterApp(saved.email);
-        return;
-      }
-    } catch (err) { /* no saved session */ }
+    state.screen = "login";
+    render();
+    return;
   }
+  state.bank = await loadSampleBank();
+  indexPassages();
+  try {
+    const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "");
+    if (saved && saved.email && accessState(saved.email, cfg.LOCAL_ALLOWLIST, Date.now(), cfg.ACCESS_UNTIL) === "ok") {
+      enterApp(saved.email);
+      return;
+    }
+  } catch (err) { /* no saved session */ }
   state.screen = "login";
   render();
 }

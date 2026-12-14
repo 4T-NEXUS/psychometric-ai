@@ -6,7 +6,7 @@ import {
   isLocalMode, mistakeIds, pickQuestions
 } from "../app/engine.mjs";
 
-const bank = JSON.parse(readFileSync(new URL("../app/questions.json", import.meta.url), "utf8"));
+const bank = JSON.parse(readFileSync(new URL("../app/sample-questions.json", import.meta.url), "utf8"));
 const byId = Object.fromEntries(bank.questions.map(function (q) { return [q.id, q]; }));
 
 function q(id) { return byId[id]; }
