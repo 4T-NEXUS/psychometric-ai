@@ -458,7 +458,7 @@ async function requestCode(email) {
     const client = await remoteClient();
     const { error } = await client.auth.signInWithOtp({
       email: clean,
-      options: { emailRedirectTo: location.origin + location.pathname }
+      options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false }
     });
     if (error) throw error;
     state.localCode = "";
@@ -515,7 +515,7 @@ async function remoteAllowed(email) {
 
 async function remoteClient() {
   if (sb) return sb;
-  await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js");
+  await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js");
   if (!window.supabase || !window.supabase.createClient) throw new Error("supabase-js missing");
   sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
     auth: { persistSession: true, detectSessionInUrl: true }
