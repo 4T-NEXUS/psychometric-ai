@@ -147,11 +147,11 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
         <li>משוב AI על מטלת הכתיבה, לפי מחוון מאל"ו</li>
         <li>תכנית אישית למועד 18-19 באפריל 2027</li>
         <li>מחשבון ציון דו-תחומי ואבחון של 15 שאלות</li>
-        <li id="heroPriceLine">גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל: 449 ש"ח ל-90 יום</li>
+        <li id="heroPriceLine">גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל: 449 ש"ח. גישה מלאה עד יום הבחינה, 19.4.2027</li>
       </ul>
-      <button class="btn gold big" data-tab="writing">לבדיקת הכתיבה</button>
+      <button class="btn gold big" data-start id="heroDiag">אבחון חינם בפורמט החדש: ציון משוער מיד</button>
       <p></p>
-      <button class="btn ghost big" data-start>לאבחון של 15 שאלות · 5 דקות</button>
+      <button class="btn ghost big" data-tab="writing">לבדיקת הכתיבה</button>
       <p class="small" style="color:#cfd8ff">פתוח לכולם. בלי הרשמה. בלי כרטיס אשראי.</p>
     </div>
   </header>
@@ -279,12 +279,12 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <li>תכנית לימוד אישית</li>
       <li>שאלות מקוריות בפורמט החדש</li>
       <li>הסבר קצר על כל טעות</li>
-      <li>גישה ל-90 יום</li>
+      <li>גישה מלאה עד יום הבחינה, 19.4.2027</li>
     </ul>
     <div class="card" style="border-color:var(--brand)">
       <h3>הגל הראשון · אפריל 2027<span class="pbadge hidden" id="cardBadge"></span></h3>
       <div class="price"><span class="new" id="cardNew">199 ש"ח</span><span class="old" id="cardOld">המחיר הרגיל מ-11.2.2027: 449 ש"ח</span></div>
-      <p id="cardPriceLine">הגישה נפתחת קודם לגל הראשון.<br>199 ש"ח לגל הראשון. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
+      <p id="cardPriceLine">הגישה נפתחת קודם לגל הראשון.<br>199 ש"ח לגל הראשון. המחיר הרגיל המתוכנן: 449 ש"ח.<br>גישה מלאה עד יום הבחינה, 19.4.2027.</p>
       <p class="small hidden" id="cardBonus"></p>
       <button class="btn big" data-preorder="landing">כניסה לגל הראשון · 199 ש"ח</button>
       <p class="small">בלי חיוב כרגע. זה רק שריון מקום.</p>
@@ -298,6 +298,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
     <details><summary>השאלות מהבחינה האמיתית?</summary><p>לא. כל השאלות מקוריות. אנחנו לא קשורים למאל"ו.</p></details>
     <details><summary>מה עם אנגלית?</summary><p>אנגלית כבר לא חלק מהפסיכומטרי. אנחנו לא מתרגלים אותה.</p></details>
     <details><summary>מתי המבחן הבא?</summary><p>18-19 באפריל 2027. תמיד בדקו באתר מאל"ו.</p></details>
+    <details><summary>עד מתי הגישה?</summary><p>גישה מלאה עד יום הבחינה, 19.4.2027.</p></details>
     <details><summary>האם יש הבטחה לציון?</summary><p>לא. תרגול עוזר, אבל אין הבטחות.</p></details>
   </div></section>
 
@@ -334,26 +335,33 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 
 <!-- RESULTS -->
 <main id="results" class="hidden"><div class="wrap" style="padding-top:30px;padding-bottom:60px">
-  <h1>התוצאות שלך</h1>
+  <h1>אבחון חינם בפורמט החדש: ציון משוער מיד</h1>
   <div class="card">
-    <div class="score" id="scoreTotal"></div>
+    <p class="small" style="margin:0">טווח משוער (200 עד 800)</p>
+    <div class="score" id="scoreRange"></div>
+    <p class="small">הערכה בלבד לפי 15 שאלות. לא ציון רשמי של מאל"ו.</p>
+    <div class="score hidden" id="scoreTotal"></div>
     <div id="timeUsed" class="small"></div>
   </div>
+  <div id="fullResult" class="hidden">
   <h2>לפי תחום</h2>
   <div id="byTopic"></div>
   <h2>נקודות חולשה</h2>
   <div id="weak" class="card"></div>
+  </div>
 
   <div class="card" style="border-color:var(--brand)">
-    <h2>התכנית האישית שלך</h2>
-    <p>משאירים אימייל או וואטסאפ. התכנית נבנית לפי נקודות החולשה שעלו באבחון.</p>
+    <h2>הציון המשוער המלא והתכנית האישית שלך</h2>
+    <p id="unlockHint">משאירים אימייל. נפתחים הציון המשוער המלא, פירוט לפי תחום ונקודות חולשה, ותכנית קצרה לפי נקודות החולשה שעלו באבחון.</p>
     <form class="signup" data-src="results" novalidate>
-        <label for="c_results">אימייל או טלפון (וואטסאפ)</label>
-        <input type="text" class="contact" id="c_results" placeholder="name@mail.com או 050-1234567" autocomplete="email">
+        <label for="c_results">אימייל</label>
+        <input type="text" class="contact" id="c_results" placeholder="name@mail.com" autocomplete="email">
+        <label for="wa_results">וואטסאפ (לא חובה)</label>
+        <input type="text" id="wa_results" placeholder="050-1234567" autocomplete="tel">
         <p class="small">פרטי הקשר משמשים רק לעדכון על ההשקה. בלי ספאם ובלי מכירה למפרסמים. הנתונים נשמרים באמצעות שירות טפסים מאובטח.</p>
         <label class="check"><input type="checkbox" class="consent"><span>אני בן/בת 18 ומעלה, או שיש לי אישור הורה להירשם</span></label>
         <div class="err" role="alert"></div>
-        <button class="btn big" type="submit">לקבלת התכנית האישית</button>
+        <button class="btn big" type="submit">לפתיחת הציון המלא והתכנית</button>
       </form>
     <div class="signupOk hidden"><p><b>נשמר. תודה!</b></p><div id="plan"></div></div>
     <p class="small">הפרטים משמשים רק לעדכון על ההשקה.</p>
@@ -361,13 +369,15 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 
   <div class="card">
     <h2>הצעד הבא</h2>
-    <p id="resPriceLine">גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל המתוכנן: 449 ש"ח ל-90 יום.</p>
+    <p id="resPriceLine">גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל המתוכנן: 449 ש"ח. גישה מלאה עד יום הבחינה, 19.4.2027.</p>
     <button class="btn gold big" data-preorder="results">כניסה לגל הראשון · 199 ש"ח</button>
     <p class="small">בלי חיוב כרגע.</p>
   </div>
 
+  <div id="reviewWrap" class="hidden">
   <h2>סקירת תשובות</h2>
   <div id="review"></div>
+  </div>
   <button class="btn ghost big" id="again">נסה שוב</button>
   <p style="margin-top:14px"><button class="btn ghost big" id="home">חזרה לדף הראשי</button></p>
 </div></main>
@@ -712,7 +722,10 @@ function finish(){
   track('complete');
   var secs=Math.floor((Date.now()-st.t0)/1000);
   show('results');
-  $('scoreTotal').textContent=r.total+' מתוך '+QUESTIONS.length;
+  $('scoreTotal').textContent='ציון משוער: '+diagEstimate(r).total+' (מתוך 200 עד 800). ענית נכון על '+r.total+' מתוך '+QUESTIONS.length;
+  var est=diagEstimate(r);
+  $('scoreRange').textContent=est.low+' עד '+est.high;
+  setResultsLocked(true);
   $('timeUsed').textContent=$('timerToggle').checked?('זמן: '+pad(Math.floor(secs/60))+':'+pad(secs%60)):'';
   var tb='';
   [['quant','חשיבה כמותית',r.quant,r.nq],['verbal','חשיבה מילולית',r.verbal,r.nv]].forEach(function(x){
@@ -739,6 +752,15 @@ function finish(){
   });
   $('review').innerHTML=rv;
 }
+/* ---------- diagnostic: estimated score + gated full result ---------- */
+function diagEstimate(r){
+  var p=Math.round(r.total/QUESTIONS.length*100), total=Math.round(200+p*6);
+  return {pct:p,total:total,low:Math.max(200,total-40),high:Math.min(800,total+40)};
+}
+function setResultsLocked(locked){
+  ['fullResult','reviewWrap'].forEach(function(id){var e=$(id);if(e)e.classList.toggle('hidden',locked);});
+  var t=$('scoreTotal');if(t)t.classList.toggle('hidden',locked);
+}
 function weakList(r){
   var arr=[];for(var k in r.topics){var t=r.topics[k];if(t.ok<t.n)arr.push({name:k,ok:t.ok,n:t.n,sec:t.sec,miss:t.n-t.ok,rate:t.ok/t.n});}
   arr.sort(function(a,b){return a.rate-b.rate||b.miss-a.miss;});
@@ -762,11 +784,14 @@ function planHtml(){
 }
 function onSignup(f){
   var v=f.querySelector('.contact').value,t=validContact(v),err=f.querySelector('.err');
-  if(!t){err.textContent='נא להזין אימייל או טלפון תקין.';return false;}
+  var isResults=f.getAttribute('data-src')==='results';
+  if(!t){err.textContent=isResults?'נא להזין אימייל תקין.':'נא להזין אימייל או טלפון תקין.';return false;}
+  if(isResults&&t!=='email'){err.textContent='לפתיחת הציון המלא צריך אימייל תקין. וואטסאפ הוא לא חובה.';return false;}
   if(!f.querySelector('.consent').checked){err.textContent='כדי להירשם צריך לאשר: בן/בת 18 ומעלה, או אישור הורה.';return false;}
   err.textContent='';
   var src=f.getAttribute('data-src'),ctx={};
-  if(src==='results'&&st.lastScore){ctx={score:st.lastScore.total,quant:st.lastScore.quant,verbal:st.lastScore.verbal};}
+  if(src==='results'&&st.lastScore){ctx={score:st.lastScore.total,quant:st.lastScore.quant,verbal:st.lastScore.verbal,est:diagEstimate(st.lastScore).total};
+    var wa=$('wa_results');if(wa&&wa.value.trim()){var wv=wa.value.trim().replace(/[\s\-()]/g,'');if(!/^(\+972|0)5\d{8}$/.test(wv)){err.textContent='מספר הוואטסאפ לא תקין. אפשר להשאיר את השדה ריק.';return false;}ctx.whatsapp=wa.value.trim();}}
   if(src==='checker'&&st.essay){ctx={essayWords:st.essay.words,essayPass:st.essay.pass};}
   var sObj={contact:v.trim(),type:t,consent18:true,src:src,ctx:ctx,promo:ACTIVE_PROMO?ACTIVE_PROMO.id:'',at:new Date().toISOString()};
   track('signup',sObj);
@@ -774,6 +799,7 @@ function onSignup(f){
   f.classList.add('hidden');
   var ok=f.nextElementSibling;
   if(ok&&ok.classList.contains('signupOk')){ok.classList.remove('hidden');var p=ok.querySelector('#plan');if(p)p.innerHTML=planHtml();}
+  if(src==='results')setResultsLocked(false);
   return true;
 }
 function onPreorder(src){
@@ -814,7 +840,7 @@ Array.prototype.forEach.call(document.querySelectorAll('form.signup'),function(f
 $('prev').onclick=function(){go(st.cur-1);};
 $('next').onclick=next;
 $('mClose').onclick=function(){$('modal').classList.add('hidden');};
-$('again').onclick=function(){var f=document.querySelector('form.signup[data-src=results]');f.classList.remove('hidden');f.nextElementSibling.classList.add('hidden');startQuiz();};
+$('again').onclick=function(){var f=document.querySelector('form.signup[data-src=results]');f.classList.remove('hidden');f.nextElementSibling.classList.add('hidden');setResultsLocked(true);startQuiz();};
 $('home').onclick=function(){show('landing');};
 $('timerToggle').onchange=function(){$('timer').classList.toggle('hidden',!this.checked);};
 $('adminToggle').onclick=function(e){e.preventDefault();$('admin').classList.toggle('hidden');renderAdmin();};
@@ -849,11 +875,11 @@ var PROMO_CONFIG = [
   {"id":"first-wave","name":"הגל הראשון","start":"2026-12-14T00:00:00+02:00","end":"2026-12-23T23:59:59+02:00","headline":"הגל הראשון פתוח.","subline":"בונוס: בדיקת כתיבה נוספת עד 23.12. 199 ש\"ח עד 10.2.","badge":"גל ראשון","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"בדיקת כתיבה נוספת למצטרפים עד 23.12"},
   {"id":"xmas","name":"חלון חג המולד","start":"2026-12-24T00:00:00+02:00","end":"2026-12-26T23:59:59+02:00","headline":"חלון 25.12. שלושה ימים.","subline":"בונוס: 2 בדיקות כתיבה נוספות. נסגר 26.12 בחצות.","badge":"חלון 25.12","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"2 בדיקות כתיבה נוספות"},
   {"id":"nye","name":"סילבסטר: נועלים את 2026","start":"2026-12-27T00:00:00+02:00","end":"2027-01-01T23:59:59+02:00","headline":"נועלים את 2026.","subline":"בונוס: תוכנית אישית ל-100 הימים הראשונים של 2027. נסגר 1.1.","badge":"סילבסטר","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית אישית ל-100 הימים הראשונים של 2027"},
-  {"id":"jan-clean","name":"ינואר: התחלה נקייה","start":"2027-01-02T00:00:00+02:00","end":"2027-01-07T23:59:59+02:00","headline":"ינואר. התחלה נקייה.","subline":"בונוס: גישה עד יום הבחינה, 19.4.2027. נסגר 7.1.","badge":"ינואר","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"גישה מורחבת עד יום הבחינה (19.4.2027)"},
+  {"id":"jan-clean","name":"ינואר: התחלה נקייה","start":"2027-01-02T00:00:00+02:00","end":"2027-01-07T23:59:59+02:00","headline":"ינואר. התחלה נקייה.","subline":"בונוס: תוכנית שבועית אישית לינואר. נסגר 7.1.","badge":"ינואר","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית שבועית אישית לינואר"},
   {"id":"d100","name":"100 ימים לבחינה","start":"2027-01-08T00:00:00+02:00","end":"2027-01-14T23:59:59+02:00","headline":"100 ימים. אפריל קרוב.","subline":"בונוס: תוכנית יומית ל-100 הימים. נסגר 14.1.","badge":"100 ימים","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית יומית ל-100 הימים"},
   {"id":"tu-bishvat","name":"ט\"ו בשבט: שורשים","start":"2027-01-15T00:00:00+02:00","end":"2027-01-27T23:59:59+02:00","headline":"שורשים לפני אפריל.","subline":"בונוס: מפת חולשות מלאה. נסגר 27.1.","badge":"ט\"ו בשבט","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"מפת חולשות מלאה לפי תחום ונושא"},
   {"id":"d80","name":"80 ימים לבחינה","start":"2027-01-28T00:00:00+02:00","end":"2027-02-03T23:59:59+02:00","headline":"80 ימים. עדיין יש זמן.","subline":"בונוס: סימולציה מלאה נוספת. נסגר 3.2.","badge":"80 ימים","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"סימולציה מלאה נוספת בפורמט החדש"},
-  {"id":"last-reg","name":"השבוע האחרון להרשמה","start":"2027-02-04T00:00:00+02:00","end":"2027-02-10T23:59:59+02:00","headline":"ההרשמה נסגרת ב-10.2.","subline":"הגל הראשון ב-199 ש\"ח נסגר איתה. אחרי זה 449 ש\"ח.","badge":"שבוע אחרון","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"ההרשמה והגל הראשון נסגרים בעוד","bonus":"2 בדיקות כתיבה נוספות וגישה עד יום הבחינה"},
+  {"id":"last-reg","name":"השבוע האחרון להרשמה","start":"2027-02-04T00:00:00+02:00","end":"2027-02-10T23:59:59+02:00","headline":"ההרשמה נסגרת ב-10.2.","subline":"הגל הראשון ב-199 ש\"ח נסגר איתה. אחרי זה 449 ש\"ח.","badge":"שבוע אחרון","price":"199 ש\"ח","priceNum":199,"priceNote":"המחיר הרגיל מ-11.2.2027: 449 ש\"ח","cta":"כניסה לגל הראשון · 199 ש\"ח","countLabel":"ההרשמה והגל הראשון נסגרים בעוד","bonus":"3 בדיקות כתיבה נוספות"},
   {"id":"wave2","name":"הגל השני: רשומים לאפריל","start":"2027-02-11T00:00:00+02:00","end":"2027-02-26T23:59:59+02:00","headline":"ההרשמה נסגרה. הלמידה לא.","subline":"מחיר רגיל 449 ש\"ח. בונוס: בדיקת כתיבה נוספת. נסגר 26.2.","badge":"גל שני","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"בדיקת כתיבה נוספת"},
   {"id":"d50","name":"50 ימים לבחינה","start":"2027-02-27T00:00:00+02:00","end":"2027-03-17T23:59:59+02:00","headline":"50 ימים. עכשיו מתכננים.","subline":"בונוס: תוכנית 50 ימים אישית. נסגר 17.3.","badge":"50 ימים","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"תוכנית אישית ל-50 הימים"},
   {"id":"d30","name":"חודש לבחינה","start":"2027-03-18T00:00:00+02:00","end":"2027-03-21T23:59:59+02:00","headline":"חודש לבחינה.","subline":"בונוס: סימולציית בחינה מלאה. נסגר 21.3.","badge":"חודש","price":"449 ש\"ח","priceNum":449,"priceNote":"הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.","cta":"כניסה לחלון · 449 ש\"ח","countLabel":"הבונוס נסגר בעוד","bonus":"סימולציית בחינה מלאה נוספת"},
@@ -903,11 +929,11 @@ function applyPromo(now){
     $('promoCountLabel').textContent = p.countLabel || 'נסגר בעוד';
     renderCountdown(now);
   }
-  var line = p ? 'גישה ל-90 יום: ' + p.price + '. ' + p.priceNote : null;
+  var line = p ? 'גישה מלאה עד יום הבחינה, 19.4.2027: ' + p.price + '. ' + p.priceNote : null;
   promoSet($('heroPriceLine'), line);
-  promoSet($('cardPriceLine'), p ? p.price + ' ל-90 יום. ' + p.priceNote : null);
+  promoSet($('cardPriceLine'), p ? 'גישה מלאה עד יום הבחינה, 19.4.2027: ' + p.price + '. ' + p.priceNote : null);
   promoSet($('resPriceLine'), line);
-  promoSet($('vsPriceLine'), p ? 'קורס רגיל עולה לרוב אלפי שקלים. הגישה כאן: ' + p.price + ' ל-90 יום.' : null);
+  promoSet($('vsPriceLine'), p ? 'קורס רגיל עולה לרוב אלפי שקלים. הגישה כאן: ' + p.price + ' עד יום הבחינה, 19.4.2027.' : null);
   promoSet($('cardNew'), p ? p.price : null);
   promoSet($('cardOld'), p ? p.priceNote : null);
   promoSet($('protoLine'), p && p.priceNum !== 199 ? 'הרשמה מוקדמת לגישה. בלי חיוב כרגע' : null);
@@ -1048,6 +1074,24 @@ function selftest(){
       applyPromo(D('2026-12-01T10:00:00+02:00'));
       T('promoFallbackCopy',$('promoBar').classList.contains('hidden')&&document.querySelector('[data-preorder]').textContent.indexOf('199')>-1&&$('cardNew').textContent==='199 ש"ח'&&$('cardBadge').classList.contains('hidden'));
       applyPromo(nowP());
+    })();
+    /* diagnostic lead magnet */
+    (function(){
+      T('diagHeroPrimary',(function(){var b=document.querySelector('.hero .btn');return b&&b.hasAttribute('data-start')&&b.textContent.indexOf('אבחון חינם בפורמט החדש')>-1;})());
+      startQuiz();QUESTIONS.forEach(function(q,i){st.ans[i]=(i%3===0)?(q.a+1)%4:q.a;});finish();
+      var e0=diagEstimate(compute(st.ans));
+      T('diagTeaserRange',$('scoreRange').textContent===e0.low+' עד '+e0.high&&e0.low>=200&&e0.high<=800);
+      T('diagLockedBeforeSignup',$('fullResult').classList.contains('hidden')&&$('reviewWrap').classList.contains('hidden')&&$('scoreTotal').classList.contains('hidden'));
+      var fr2=document.querySelector('form.signup[data-src=results]');
+      fr2.classList.remove('hidden');fr2.nextElementSibling.classList.add('hidden');
+      fr2.querySelector('.contact').value='050-1234567';fr2.querySelector('.consent').checked=true;
+      T('diagPhoneOnlyBlocked',onSignup(fr2)===false&&$('fullResult').classList.contains('hidden'));
+      fr2.querySelector('.contact').value='unlock@mail.com';fr2.querySelector('.consent').checked=false;
+      T('diagConsentBlocksUnlock',onSignup(fr2)===false&&$('fullResult').classList.contains('hidden'));
+      fr2.querySelector('.consent').checked=true;
+      T('diagUnlockOnEmail',onSignup(fr2)===true&&!$('fullResult').classList.contains('hidden')&&!$('reviewWrap').classList.contains('hidden')&&!$('scoreTotal').classList.contains('hidden')&&$('plan').textContent.length>10);
+      T('diagOfferAfterResult',document.querySelector('[data-preorder=results]').textContent.indexOf('199')>-1);
+      setResultsLocked(true);show('landing');
     })();
     /* hash deep links */
     [['#calculator','calc'],['#essay','writing'],['#diagnostic','quiz']].forEach(function(x){
