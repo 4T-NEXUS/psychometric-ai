@@ -1,6 +1,7 @@
 -- Let warmup and core batches load.
--- Warmup rows are inserted with sample = true, so the existing questions_read
--- policy keeps them out of the paid bank. Core rows stay sample = false.
+-- Warmup rows are paid only and stay sample = false, the same as core.
+-- The questions_read policy returns those rows only to a signed-in user with access.
+-- The only public questions are the 25 static rows in app/sample-questions.json.
 -- This file does not change RLS.
 
 do $$
