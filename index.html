@@ -28,6 +28,13 @@ ul{padding:0 22px 0 0;margin:0 0 14px}
 li{margin-bottom:10px}
 .proto{background:#f3f6fc;color:#1d2b52;border-bottom:1px solid var(--line);text-align:center;font-weight:600;font-size:14px;padding:6px 12px}
 .hero{background:var(--ink);color:#fff;padding:44px 0 48px}
+.hero .btn.gold{margin:2px 0 14px}
+@media(max-width:420px){
+  .hero{padding:16px 0 28px}
+  .hero h1{font-size:1.65rem;margin-bottom:10px}
+  #promoSub{display:none}
+  .proto{padding:4px 12px}
+}
 .hero h1{color:#fff}
 .hero .sub{font-size:1.15rem;color:#dbe4ff}
 .hero ul{list-style:none;padding:0}
@@ -51,8 +58,9 @@ section.block{padding:40px 0;border-bottom:1px solid var(--line)}
 .price .old{font-size:1.05rem;color:#444}
 .small{font-size:15px;color:#2a3558}
 details{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}
+summary{font-weight:700;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:10px 0}
 footer{padding:30px 0 60px;font-size:15px;color:#2a3558}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px}
 .hidden{display:none!important}
 /* quiz */
 .topbar{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--line);padding:12px 0;z-index:5}
@@ -70,7 +78,7 @@ footer{padding:30px 0 60px;font-size:15px;color:#2a3558}
 .nav{display:flex;gap:12px;margin:18px 0}
 .nav .btn{flex:1}
 .dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 30px}
-.dot{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.dot{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0}
 .dot.done{background:var(--soft);border-color:var(--brand)}
 .dot.cur{background:var(--brand);color:#fff;border-color:var(--brand)}
 .chart{margin:10px 0}
@@ -111,18 +119,22 @@ textarea{width:100%;font:inherit;padding:14px;border:3px solid var(--line);borde
 .chip.on{background:var(--okbg);border-color:var(--ok)}
 .chip.off{background:#fff;color:#555}
 .note{background:#fffbe6;border:2px solid #e6d27a;border-radius:12px;padding:10px 14px;font-size:15px}
-label.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:17px}
-label.check input{width:26px;height:26px;flex:none;margin-top:4px}
+label.check{display:flex;gap:12px;align-items:center;margin:10px 0;font-size:17px;min-height:44px;padding:10px 0;cursor:pointer}
+label.check input{width:24px;height:24px;flex:none;margin:0}
+label.timer-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 6px;cursor:pointer}
+label.timer-toggle input{width:24px;height:24px;margin:0}
 .sl{margin:16px 0}
 .sl label{display:flex;justify-content:space-between;font-weight:700}
-input[type=range]{width:100%;height:36px;accent-color:#1747d6;direction:ltr}
+input[type=range]{width:100%;height:44px;accent-color:#1747d6;direction:ltr;cursor:pointer}
 input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--line);border-radius:12px;min-height:52px;direction:ltr;text-align:right}
 .focus .hero,.focus .block:not(#toolsSection),.focus footer{display:none}
 .vs td,.vs th{padding:10px;border:2px solid var(--line);text-align:right;vertical-align:top}
 .vs{border-collapse:collapse;width:100%;margin-bottom:14px}
 .vs th{background:var(--soft)}
-.promo{background:#05060d;color:#fff;font-size:14px;line-height:1.5;padding:7px 0;border-bottom:2px solid var(--gold)}
-.promo .wrap{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;justify-content:center;text-align:center}
+.promo{background:#05060d;color:#fff;font-size:13px;line-height:1.35;padding:4px 0;border-bottom:2px solid var(--gold)}
+.promo .wrap{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;justify-content:center;text-align:center}
+.promo .ph{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+#mClose{margin-top:12px}
 .promo .pb{background:var(--gold);color:#111;font-weight:800;border-radius:99px;padding:0 10px;font-size:13px}
 .promo .pc b{font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:.5px}
 .promo .ph b{font-weight:800}
@@ -142,6 +154,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
     <div class="wrap">
       <p class="chip" style="color:#0b1630">הגל הראשון · אפריל 2027 · בלי אנגלית</p>
       <h1>הפסיכומטרי הישן נגמר.<br>אפריל 2027 הוא משחק חדש.</h1>
+      <button class="btn gold big" data-start id="heroDiag">אבחון חינם בפורמט החדש: ציון משוער מיד</button>
       <p class="sub">שני תחומים. חצי כמותי, חצי מילולי. הכנה שבנויה רק לפורמט החדש.</p>
       <ul>
         <li>בדיקת מבנה מיידית למטלת הכתיבה. משוב AI מלא נפתח ב-15.1.2027</li>
@@ -149,8 +162,6 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
         <li>מחשבון ציון דו-תחומי ואבחון של 15 שאלות</li>
         <li id="heroPriceLine">גישה מוקדמת לגל הראשון: 199 ש"ח. המחיר הרגיל: 449 ש"ח. גישה מלאה עד יום הבחינה, 19.4.2027</li>
       </ul>
-      <button class="btn gold big" data-start id="heroDiag">אבחון חינם בפורמט החדש: ציון משוער מיד</button>
-      <p></p>
       <button class="btn ghost big" data-tab="writing">לבדיקת הכתיבה</button>
       <p class="small" style="color:#cfd8ff">פתוח לכולם. בלי הרשמה. בלי כרטיס אשראי.</p>
     </div>
@@ -170,7 +181,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <ul>
         <li>מדביקים חיבור או פסקה.</li>
         <li>המבנה נבדק מיד.</li>
-        <li>בכתב יד או במחשב, לפי מאל"ו. כותבים לפחות 25 שורות.</li>
+        <li>בכתב יד, בעיפרון. מחשב רק בתנאי בחינה מותאמים. כותבים לפחות 25 שורות.</li>
       </ul>
       <textarea id="essay" aria-label="הדבק כאן חיבור בעברית" placeholder="הדבק כאן חיבור או פסקה בעברית..."></textarea>
       <div class="row">
@@ -220,7 +231,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
         <div class="sl"><label for="nV">ציון בחשיבה מילולית (50 עד 150)</label><input type="number" id="nV" min="50" max="150" value="100"></div>
       </div>
       <div class="card" id="calcOut" aria-live="polite"></div>
-      <div class="note"><b>חשוב:</b> זו הערכה בלבד. הציון הרשמי של מאל"ו נקבע לפי המיקום שלך ביחס לשאר הנבחנים (נורמה), לא לפי מספר התשובות. ההמרה כאן היא קירוב פשוט.</div>
+      <div class="note"><b>חשוב:</b> זו הערכה בלבד. הציון הרשמי של מאל"ו הוא ציון על סולם אחיד. ההמרה כאן היא קירוב פשוט.</div>
       <p></p>
       <button class="btn gold big" data-preorder="calc">שריון מחיר 199 · בלי תשלום עכשיו</button>
     </div>
@@ -245,7 +256,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <tr><td>לרוב בלי משוב אישי על כתיבה</td><td>בדיקת מבנה מיידית למטלת הכתיבה</td></tr>
       <tr><td>כולם לומדים אותו דבר</td><td>תכנית אישית לאפריל 2027</td></tr>
     </table>
-    <p class="small" id="vsPriceLine">קורס רגיל עולה לרוב אלפי שקלים. הגל הראשון נכנס ב-199 ש"ח.</p>
+    <p class="small" id="vsPriceLine">הגל הראשון נכנס ב-199 ש"ח.</p>
   </div></section>
 
   <section class="block"><div class="wrap">
@@ -305,7 +316,6 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
     <p>אתר זה אינו קשור למרכז הארצי לבחינות ולהערכה (מאל"ו). כל השאלות מקוריות.</p>
     <p>ההסברים והבדיקות כתובים מראש או מבוססים על ספירה בדפדפן.</p>
     <p><b>מדריכים:</b> <a href="calculator/">מחשבון ציון פסיכומטרי</a> · <a href="writing-task/">מדריך מטלת כתיבה</a> · <a href="no-english/">פסיכומטרי בלי אנגלית</a></p>
-    <p><a href="#" id="adminToggle">מצב מייסד</a></p>
   </div></footer>
 </main>
 
@@ -315,7 +325,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
     <div class="meta">
       <span id="qCount">שאלה 1 מתוך 15</span>
       <span class="chip" id="qTopic"></span>
-      <label class="small"><input type="checkbox" id="timerToggle"> טיימר</label>
+      <label class="small timer-toggle" for="timerToggle"><input type="checkbox" id="timerToggle"> טיימר</label>
       <span id="timer" class="chip hidden">00:00</span>
     </div>
     <div class="progress"><i id="bar"></i></div>
@@ -394,7 +404,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
         <button class="btn big" type="submit" id="lockSubmit">לשריין את המחיר</button>
       </form>
     <div class="signupOk hidden" id="lockOk"><p><b>המחיר משוריין. תודה!</b></p><p class="small">נעדכן אותך כשהגישה נפתחת ב-15.1.2027.</p></div>
-    <button class="btn big" id="mClose">סגור</button>
+    <button class="btn ghost big" id="mClose">סגור</button>
   </div>
 </div>
 <div id="selftest"></div>
@@ -864,7 +874,7 @@ $('mClose').onclick=function(){$('modal').classList.add('hidden');};
 $('again').onclick=function(){var f=document.querySelector('form.signup[data-src=results]');f.classList.remove('hidden');f.nextElementSibling.classList.add('hidden');setResultsLocked(true);startQuiz();};
 $('home').onclick=function(){show('landing');};
 $('timerToggle').onchange=function(){$('timer').classList.toggle('hidden',!this.checked);};
-$('adminToggle').onclick=function(e){e.preventDefault();$('admin').classList.toggle('hidden');renderAdmin();};
+if($('adminToggle'))$('adminToggle').onclick=function(e){e.preventDefault();$('admin').classList.toggle('hidden');renderAdmin();};
 $('checkEssay').onclick=runEssay;
 $('loadSample').onclick=function(){$('essay').value=SAMPLE_ESSAY;runEssay();};
 $('clearEssay').onclick=function(){$('essay').value='';$('essayOut').classList.add('hidden');};
@@ -901,7 +911,7 @@ var PROMO_CONFIG = [
   {"id": "tu-bishvat", "name": "ט\"ו בשבט: שורשים", "start": "2027-01-15T00:00:00+02:00", "end": "2027-01-27T23:59:59+02:00", "headline": "שורשים לפני אפריל.", "subline": "בונוס: מפת חולשות מלאה. נסגר 27.1.", "badge": "ט\"ו בשבט", "price": "199 ש\"ח", "priceNum": 199, "priceNote": "המחיר הרגיל מ-11.2.2027: 449 ש\"ח", "cta": "שריון מחיר 199 · בלי תשלום עכשיו", "countLabel": "הבונוס נסגר בעוד", "bonus": "מפת חולשות מלאה לפי תחום ונושא"},
   {"id": "d80", "name": "80 ימים לבחינה", "start": "2027-01-28T00:00:00+02:00", "end": "2027-02-03T23:59:59+02:00", "headline": "80 ימים. עדיין יש זמן.", "subline": "בונוס: סימולציה מלאה נוספת. נסגר 3.2.", "badge": "80 ימים", "price": "199 ש\"ח", "priceNum": 199, "priceNote": "המחיר הרגיל מ-11.2.2027: 449 ש\"ח", "cta": "שריון מחיר 199 · בלי תשלום עכשיו", "countLabel": "הבונוס נסגר בעוד", "bonus": "סימולציה מלאה נוספת בפורמט החדש"},
   {"id": "last-reg", "name": "השבוע האחרון להרשמה", "start": "2027-02-04T00:00:00+02:00", "end": "2027-02-10T23:59:59+02:00", "headline": "ההרשמה נסגרת ב-10.2.", "subline": "שריון מחיר 199 נסגר עם ההרשמה. בלי תשלום עכשיו. אחרי 10.2: 449.", "badge": "שבוע אחרון", "price": "199 ש\"ח", "priceNum": 199, "priceNote": "המחיר הרגיל מ-11.2.2027: 449 ש\"ח", "cta": "שריון מחיר 199 · בלי תשלום עכשיו", "countLabel": "ההרשמה והגל הראשון נסגרים בעוד", "bonus": "3 בדיקות כתיבה נוספות"},
-  {"id": "wave2", "name": "הגל השני: רשומים לאפריל", "start": "2027-02-11T00:00:00+02:00", "end": "2027-02-26T23:59:59+02:00", "headline": "ההרשמה נסגרה. הלמידה לא.", "subline": "מחיר 449 ש\"ח. בלי תשלום עכשיו. בונוס: בדיקת כתיבה נוספת. נסגר 26.2.", "badge": "גל שני", "price": "449 ש\"ח", "priceNum": 449, "priceNote": "הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.", "cta": "שריון מקום · 449 ש\"ח · בלי תשלום עכשיו", "countLabel": "הבונוס נסגר בעוד", "bonus": "בדיקת כתיבה נוספת"},
+  {"id": "wave2", "name": "הגל השני: רשומים לאפריל", "start": "2027-02-11T00:00:00+02:00", "end": "2027-02-26T23:59:59+02:00", "headline": "ההרשמה הרגילה נסגרה, יש הרשמה מאוחרת בתשלום גבוה יותר.", "subline": "מחיר 449 ש\"ח. בלי תשלום עכשיו. בונוס: בדיקת כתיבה נוספת. נסגר 26.2.", "badge": "גל שני", "price": "449 ש\"ח", "priceNum": 449, "priceNote": "הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.", "cta": "שריון מקום · 449 ש\"ח · בלי תשלום עכשיו", "countLabel": "הבונוס נסגר בעוד", "bonus": "בדיקת כתיבה נוספת"},
   {"id": "d50", "name": "50 ימים לבחינה", "start": "2027-02-27T00:00:00+02:00", "end": "2027-03-17T23:59:59+02:00", "headline": "50 ימים. עכשיו מתכננים.", "subline": "בונוס: תוכנית 50 ימים אישית. נסגר 17.3.", "badge": "50 ימים", "price": "449 ש\"ח", "priceNum": 449, "priceNote": "הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.", "cta": "שריון מקום · 449 ש\"ח · בלי תשלום עכשיו", "countLabel": "הבונוס נסגר בעוד", "bonus": "תוכנית אישית ל-50 הימים"},
   {"id": "d30", "name": "חודש לבחינה", "start": "2027-03-18T00:00:00+02:00", "end": "2027-03-21T23:59:59+02:00", "headline": "חודש לבחינה.", "subline": "בונוס: סימולציית בחינה מלאה. נסגר 21.3.", "badge": "חודש", "price": "449 ש\"ח", "priceNum": 449, "priceNote": "הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.", "cta": "שריון מקום · 449 ש\"ח · בלי תשלום עכשיו", "countLabel": "הבונוס נסגר בעוד", "bonus": "סימולציית בחינה מלאה נוספת"},
   {"id": "purim", "name": "פורים: מורידים מסכות", "start": "2027-03-22T00:00:00+02:00", "end": "2027-03-27T23:59:59+03:00", "headline": "פורים. בלי תחפושת.", "subline": "בונוס: בדיקת כתיבה נוספת. נסגר 27.3.", "badge": "פורים", "price": "449 ש\"ח", "priceNum": 449, "priceNote": "הגל הראשון ב-199 ש\"ח נסגר ב-10.2.2027.", "cta": "שריון מקום · 449 ש\"ח · בלי תשלום עכשיו", "countLabel": "הבונוס נסגר בעוד", "bonus": "בדיקת כתיבה נוספת"},
@@ -954,7 +964,7 @@ function applyPromo(now){
   promoSet($('heroPriceLine'), line);
   promoSet($('cardPriceLine'), p ? 'גישה מלאה עד יום הבחינה, 19.4.2027: ' + p.price + '. ' + p.priceNote : null);
   promoSet($('resPriceLine'), line);
-  promoSet($('vsPriceLine'), p ? 'קורס רגיל עולה לרוב אלפי שקלים. הגישה כאן: ' + p.price + ' עד יום הבחינה, 19.4.2027.' : null);
+  promoSet($('vsPriceLine'), p ? 'הגישה כאן: ' + p.price + ' עד יום הבחינה, 19.4.2027.' : null);
   promoSet($('cardNew'), p ? p.price : null);
   promoSet($('cardOld'), p ? p.priceNote : null);
   promoSet($('protoLine'), p && p.priceNum !== 199 ? 'שריון מקום. בלי תשלום עכשיו' : null);
@@ -1166,7 +1176,7 @@ function selftest(){
       T('analyticsEndpoint',GOATCOUNTER_CODE==='psychometric-ai'&&gcReady()===true&&('https://'+GOATCOUNTER_CODE+'.goatcounter.com/count')==='https://psychometric-ai.goatcounter.com/count');
       gcEvent('diagnostic-start');
       T('analyticsEventQueued',GC_EVENTS.length===1&&GC_EVENTS[0]==='diagnostic-start');
-      T('noHandwritingClaim',txt.indexOf('כותבים ביד')===-1&&txt.indexOf('בכתב יד או במחשב, לפי מאל"ו')>-1);
+      T('handwritingByHand',txt.indexOf('בכתב יד או במחשב')===-1&&txt.indexOf('בכתב יד, בעיפרון')>-1&&txt.indexOf('מחשב רק בתנאי בחינה מותאמים')>-1);
       T('noPreorderWording',txt.indexOf('הזמנה מוקדמת')===-1&&txt.indexOf('בלי חיוב כרגע')===-1);
     })();
     /* hash deep links */
