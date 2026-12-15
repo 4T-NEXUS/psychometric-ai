@@ -1,5 +1,5 @@
 import {
-  PRACTICE_SIZE, MINI_LIMIT_MS, CODE_TTL_MS, REPORTS_TO_CLOSE,
+  DIFFICULTY_LEVELS, PRACTICE_SIZE, MINI_LIMIT_MS, CODE_TTL_MS, REPORTS_TO_CLOSE,
   normalizeEmail, isLocalMode, goatCounterOn, accessState, sixDigitCode, codeStillValid,
   pickQuestions, flushShownTime, gradeRun, mistakeIds, accuracyByTopic,
   reportCount, closedIdsFromReports, clockLabel, remainingMs
@@ -180,7 +180,9 @@ function setupView() {
   const topicOptions = '<option value="">כל הנושאים</option>' + topics.map(function (topic) {
     return '<option value="' + esc(topic.id) + '"' + (state.setup.topic === topic.id ? " selected" : "") + ">" + esc(topic.name) + "</option>";
   }).join("");
-  const diffs = [["0", "כל הרמות"], ["1", "1 קל"], ["2", "2 בינוני"], ["3", "3 קשה"]].map(function (pair) {
+  const diffs = [["0", "כל הרמות"]].concat(DIFFICULTY_LEVELS.map(function (level) {
+    return [String(level), String(level)];
+  })).map(function (pair) {
     return '<option value="' + pair[0] + '"' + (String(state.setup.difficulty) === pair[0] ? " selected" : "") + ">" + pair[1] + "</option>";
   }).join("");
   return '<h1>' + (mode === "mini" ? "מיני סימולציה" : "תרגול") + "</h1>" +

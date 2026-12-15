@@ -1,6 +1,7 @@
 /* Practice-engine rules for the local app and for node tests.
    No network, no storage, no official exam facts. */
 
+export const DIFFICULTY_LEVELS = [1, 2, 3, 4, 5];
 export const MINI_LIMIT_MS = 12 * 60 * 1000;
 export const PRACTICE_SIZE = 10;
 export const REPORTS_TO_CLOSE = 2;
