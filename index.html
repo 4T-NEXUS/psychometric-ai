@@ -973,9 +973,9 @@ function promoTick(){
 
 
 /* ---------- GoatCounter analytics (free, cookieless) ----------
-   Set GOATCOUNTER_CODE to the site code (the part before .goatcounter.com) after the free account exists.
-   Empty code: nothing loads and no request is made. */
-var GOATCOUNTER_CODE = '';
+   GOATCOUNTER_CODE is the site code, the part before .goatcounter.com.
+   The counter endpoint is https://psychometric-ai.goatcounter.com/count. */
+var GOATCOUNTER_CODE = 'psychometric-ai';
 var GC_EVENTS = [];
 function gcReady(){ return /^[a-z0-9][a-z0-9-]{0,62}$/i.test(GOATCOUNTER_CODE); }
 function gcEvent(name){
@@ -1163,9 +1163,9 @@ function selftest(){
       var txt=[].map.call(document.body.children,function(c){return c.tagName==='SCRIPT'?'':c.textContent;}).join(' ');
       T('noOldAiPromise',txt.indexOf('משוב AI על מטלת הכתיבה')===-1&&txt.indexOf('הסבר AI')===-1);
       T('deliveryDateShown',document.querySelectorAll('#deliveryLine').length===1&&$('deliveryLine').textContent.indexOf('הגישה המלאה נפתחת ב-15.1.2027')>-1);
-      T('analyticsOffByDefault',GOATCOUNTER_CODE===''&&gcReady()===false&&document.querySelectorAll('script[src*="gc.zgo.at"],script[data-goatcounter]').length===0);
+      T('analyticsEndpoint',GOATCOUNTER_CODE==='psychometric-ai'&&gcReady()===true&&('https://'+GOATCOUNTER_CODE+'.goatcounter.com/count')==='https://psychometric-ai.goatcounter.com/count');
       gcEvent('diagnostic-start');
-      T('analyticsNoEventsWhenOff',GC_EVENTS.length===0);
+      T('analyticsEventQueued',GC_EVENTS.length===1&&GC_EVENTS[0]==='diagnostic-start');
       T('noHandwritingClaim',txt.indexOf('כותבים ביד')===-1&&txt.indexOf('בכתב יד או במחשב, לפי מאל"ו')>-1);
       T('noPreorderWording',txt.indexOf('הזמנה מוקדמת')===-1&&txt.indexOf('בלי חיוב כרגע')===-1);
     })();
