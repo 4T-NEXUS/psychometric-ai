@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  accessState, accuracyByTopic, closedIdsFromReports, goatCounterOn, gradeRun,
+  DIFFICULTY_LEVELS, accessState, accuracyByTopic, closedIdsFromReports, goatCounterOn, gradeRun,
   isLocalMode, mistakeIds, pickQuestions
 } from "../app/engine.mjs";
 
@@ -10,6 +10,21 @@ const bank = JSON.parse(readFileSync(new URL("../app/sample-questions.json", imp
 const byId = Object.fromEntries(bank.questions.map(function (q) { return [q.id, q]; }));
 
 function q(id) { return byId[id]; }
+
+test("difficulty runs from 1 to 5 and the migration leaves RLS alone", function () {
+  assert.deepEqual(DIFFICULTY_LEVELS, [1, 2, 3, 4, 5]);
+  const hard = { id: "hard", kind: "mcq", domain: "quant", topic: "algebra", difficulty: 5, status: "active", choices: ["a", "b", "c", "d"], answer: 0 };
+  const picked = pickQuestions([hard], { difficulty: 5 }, 1, function () { return 0; });
+  assert.equal(picked.length, 1);
+  assert.equal(pickQuestions([hard], { difficulty: 3 }, 1, function () { return 0; }).length, 0);
+  const migration = readFileSync(new URL("../supabase/migrations/20261215063000_questions_tier_difficulty.sql", import.meta.url), "utf8");
+  assert.match(migration, /difficulty between 1 and 5/);
+  assert.match(migration, /tier text not null default 'core'/);
+  assert.match(migration, /tier in \('warmup', 'core'\)/);
+  assert.equal(/create policy/i.test(migration), false);
+  const original = readFileSync(new URL("../supabase/schema.sql", import.meta.url), "utf8");
+  assert.match(original, /difficulty between 1 and 3/);
+});
 
 test("sample bank is original mcq plus two writing prompts", function () {
   const mcq = bank.questions.filter(function (item) { return item.kind === "mcq"; });
