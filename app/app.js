@@ -87,12 +87,12 @@ function stopTimer() {
 function mountGoat() {
   if (!goatCounterOn(cfg) || document.getElementById("goatcounter")) return;
   const site = String(cfg.GOATCOUNTER_SITE).trim();
-  if (!/^[a-z0-9.-]+$/i.test(site)) return;
+  if (!/^[a-z0-9][a-z0-9-]{0,62}$/i.test(site)) return;
   const script = document.createElement("script");
   script.id = "goatcounter";
   script.async = true;
   script.src = "https://gc.zgo.at/count.js";
-  script.dataset.goatcounter = "https://" + site + "/count";
+  script.dataset.goatcounter = "https://" + site + ".goatcounter.com/count";
   document.body.appendChild(script);
 }
 
