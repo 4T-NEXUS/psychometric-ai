@@ -2,3 +2,7 @@
 # Grow calls it server to server.
 [functions.grow-webhook]
 verify_jwt = false
+
+# PayPal calls this server to server. No Supabase JWT.
+[functions.paypal-webhook]
+verify_jwt = false

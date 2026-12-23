@@ -2,6 +2,6 @@
   "name": "psychometric-ai",
   "private": true,
   "scripts": {
-    "test": "node --test test/engine.test.mjs test/grow-webhook.test.mjs"
+    "test": "node --test test/engine.test.mjs test/grow-webhook.test.mjs test/paypal-webhook.test.mjs"
   }
 }
