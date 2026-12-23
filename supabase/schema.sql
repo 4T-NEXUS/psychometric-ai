@@ -38,7 +38,7 @@ create table public.questions (
 create table public.entitlements (
   email text primary key,
   expires_at timestamptz not null,
-  source text not null default 'manual' check (source in ('manual', 'grow')),
+  source text not null default 'manual' check (source in ('manual', 'grow', 'paypal')),
   payment_ref text unique,
   created_at timestamptz not null default now(),
   revoked_at timestamptz,
