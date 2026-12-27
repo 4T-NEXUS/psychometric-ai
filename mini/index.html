@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 שאלות ב-60 שניות | מיני מבחן פסיכומטרי</title>
+<meta name="description" content="מיני מבחן חינמי: 10 שאלות ב-60 שניות. בלי מחשבון. בלי הרשמה.">
+<meta property="og:title" content="10 שאלות ב-60 שניות | מיני מבחן פסיכומטרי">
+<meta property="og:description" content="יש לכם 60 שניות? 10 שאלות. בלי מחשבון. נסו לנצח את החברים.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://4t-nexus.github.io/psychometric-ai/mini/">
+<meta property="og:image" content="https://4t-nexus.github.io/psychometric-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://4t-nexus.github.io/psychometric-ai/og-image.png">
+<link rel="canonical" href="https://4t-nexus.github.io/psychometric-ai/mini/">
+<link rel="stylesheet" href="mini.css">
+</head>
+<body>
+
+<div class="proto">מיני מבחן חינמי. בלי הרשמה.</div>
+
+<main id="start">
+  <header class="hero">
+    <div class="wrap">
+      <p class="chip">10 שאלות ב-60 שניות</p>
+      <h1>יש לכם 60 שניות? 10 שאלות. בלי מחשבון.</h1>
+      <p class="sub">חמש שאלות כמותי וחמש מילולי. בוחרים תשובה, והשאלה הבאה עולה מיד.</p>
+      <button class="btn gold big" id="startBtn" type="button">מתחילים</button>
+      <p class="small">שאלות לדוגמה מקוריות. לא מהבחינה של מאל"ו.</p>
+    </div>
+  </header>
+  <footer><div class="wrap">
+    <p>אתר זה אינו קשור למרכז הארצי לבחינות ולהערכה (מאל"ו).</p>
+    <p><a href="../">לדף הראשי</a></p>
+  </div></footer>
+</main>
+
+<main id="quiz" class="hidden">
+  <div class="topbar"><div class="wrap">
+    <div class="meta">
+      <span id="qCount">שאלה 1 מתוך 10</span>
+      <span class="chip" id="qTopic"></span>
+      <span id="clock" class="clock" aria-live="polite">60</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </div></div>
+  <div class="wrap" style="padding-top:8px;padding-bottom:40px">
+    <div id="qBody"></div>
+  </div>
+</main>
+
+<main id="results" class="hidden"><div class="wrap" style="padding-top:28px;padding-bottom:56px">
+  <h1>התוצאה שלכם</h1>
+  <div class="card">
+    <p class="small" style="margin:0">ציון במיני מבחן</p>
+    <div class="score" id="scoreLine">0/10</div>
+    <p class="label" id="scoreLabel"></p>
+    <p class="small" id="timeLine"></p>
+  </div>
+
+  <button class="btn gold big" id="shareBtn" type="button">שתפו את התוצאה</button>
+  <div class="share-row" id="shareFallback">
+    <button class="btn ghost" id="copyBtn" type="button">העתקת קישור</button>
+    <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
+    <a class="btn ghost" id="fbBtn" href="#" target="_blank" rel="noopener">שיתוף בפייסבוק</a>
+  </div>
+  <p class="small" id="copyStatus" role="status"></p>
+
+  <div class="card" style="border-color:var(--brand);margin-top:18px">
+    <h2>רוצים לדעת איפה אתם עומדים באמת?</h2>
+    <p>אבחון חינמי מלא של 15 שאלות, עם תוצאה לפי תחום.</p>
+    <a class="btn big" id="diagCta" href="../#diagnostic">אבחון חינמי מלא</a>
+  </div>
+
+  <h2>התשובות הנכונות</h2>
+  <div id="review"></div>
+  <button class="btn ghost big" id="againBtn" type="button">נסו שוב</button>
+  <p style="margin-top:14px"><a class="btn ghost big" href="../">חזרה לדף הראשי</a></p>
+</div></main>
+
+<div id="selftest" class="hidden"></div>
+<noscript><p class="wrap">צריך JavaScript כדי להריץ את המיני מבחן.</p></noscript>
+<script src="mini.js"></script>
+<script data-goatcounter="https://psychometric-ai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
