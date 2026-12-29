@@ -677,7 +677,7 @@ function runEssay(){
 /* ---------- quiz ---------- */
 function startQuiz(){
   st.cur=0;st.ans=new Array(QUESTIONS.length).fill(null);st.done=false;
-  track('start');gcEvent('diagnostic-start');show('quiz');
+  track('start');gcEvent('diagnostic-start');DIAG_STEPS={};show('quiz');
   st.t0=Date.now();clearInterval(st.tick);
   st.tick=setInterval(updTimer,1000);updTimer();
   renderQ();
@@ -701,6 +701,7 @@ function renderQ(){
   $('qCount').textContent='שאלה '+(st.cur+1)+' מתוך '+n;
   $('qTopic').textContent=SECNAME[q.sec]+' | '+q.topic;
   $('bar').style.width=Math.round((st.cur+1)/n*100)+'%';
+  if(!st.done)gcDiagStep(st.cur+1);
   if(q.passage)h+='<div class="passage">'+q.passage+'</div>';
   if(q.stem)h+='<div class="qtext" style="font-size:1.6rem;text-align:center;direction:rtl">'+q.stem+'</div>';
   h+='<div class="qtext">'+q.text+'</div>';
@@ -989,14 +990,35 @@ function promoTick(){
 var GOATCOUNTER_CODE = 'psychometric-ai';
 var GC_EVENTS = [];
 function gcReady(){ return /^[a-z0-9][a-z0-9-]{0,62}$/i.test(GOATCOUNTER_CODE); }
+/* Ref for events: letters, digits, dash, underscore, max 40 chars. 'none' when missing. */
+function gcEventRef(){
+  var raw = new URLSearchParams(location.search).get('ref');
+  var cleaned = raw ? String(raw).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) : '';
+  return cleaned || 'none';
+}
+var GC_PENDING = [];
+function gcLoaded(){ return !!(window.goatcounter && typeof window.goatcounter.count === 'function'); }
+function gcFlush(){
+  if (!gcLoaded()) return;
+  while (GC_PENDING.length) { var pth = GC_PENDING.shift(); try { window.goatcounter.count({ path: pth, title: pth, event: true }); } catch (e) {} }
+}
+/* Every event path carries the ref, e.g. 'diagnostic-start/fb341h2'. */
 function gcEvent(name){
   if (!gcReady()) return;
-  GC_EVENTS.push(name);
-  try { if (window.goatcounter && typeof window.goatcounter.count === 'function') window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+  var path = name + '/' + gcEventRef();
+  GC_EVENTS.push(path);
+  try { if (gcLoaded()) window.goatcounter.count({ path: path, title: path, event: true }); else GC_PENDING.push(path); } catch (e) {}
+}
+var DIAG_STEPS = {};
+function gcDiagStep(n){
+  if (DIAG_STEPS[n]) return;
+  DIAG_STEPS[n] = true;
+  gcEvent('diagnostic-q' + n);
 }
 function gcLoad(){
   if (!gcReady() || new URLSearchParams(location.search).get('selftest') === '1') return;
   var s = document.createElement('script');
+  s.addEventListener('load', gcFlush);
   s.async = true;
   s.src = 'https://gc.zgo.at/count.js';
   s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count');
@@ -1175,8 +1197,9 @@ function selftest(){
       T('noOldAiPromise',txt.indexOf('משוב AI על מטלת הכתיבה')===-1&&txt.indexOf('הסבר AI')===-1);
       T('deliveryDateShown',document.querySelectorAll('#deliveryLine').length===1&&$('deliveryLine').textContent.indexOf('הגישה המלאה נפתחת ב-15.1.2027')>-1);
       T('analyticsEndpoint',GOATCOUNTER_CODE==='psychometric-ai'&&gcReady()===true&&('https://'+GOATCOUNTER_CODE+'.goatcounter.com/count')==='https://psychometric-ai.goatcounter.com/count');
+      var queuedBefore=GC_EVENTS.length;
       gcEvent('diagnostic-start');
-      T('analyticsEventQueued',GC_EVENTS.length===1&&GC_EVENTS[0]==='diagnostic-start');
+      T('analyticsEventQueued',GC_EVENTS.length===queuedBefore+1&&GC_EVENTS[GC_EVENTS.length-1]==='diagnostic-start/'+gcEventRef());
       T('handwritingByHand',txt.indexOf('בכתב יד או במחשב')===-1&&txt.indexOf('בכתב יד, בעיפרון')>-1&&txt.indexOf('מחשב רק בתנאי בחינה מותאמים')>-1);
       T('noPreorderWording',txt.indexOf('הזמנה מוקדמת')===-1&&txt.indexOf('בלי חיוב כרגע')===-1);
     })();

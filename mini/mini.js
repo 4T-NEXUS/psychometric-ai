@@ -58,22 +58,76 @@
     return "../?ref=" + encodeURIComponent(incomingRef()) + "#diagnostic";
   }
   function gcReady() { return /^[a-z0-9][a-z0-9-]{0,62}$/i.test(GOATCOUNTER_CODE); }
+  // Ref for events: letters, digits, dash, underscore, max 40 chars. "none" when missing.
+  function eventRef() {
+    var raw = new URLSearchParams(location.search).get("ref");
+    var cleaned = raw ? String(raw).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) : "";
+    return cleaned || "none";
+  }
+  var GC_PENDING = [];
+  function gcLoaded() { return !!(window.goatcounter && typeof window.goatcounter.count === "function"); }
+  function gcSend(path) {
+    window.goatcounter.count({ path: path, title: path, event: true });
+  }
+  function gcFlush() {
+    if (!gcLoaded()) return;
+    while (GC_PENDING.length) {
+      try { gcSend(GC_PENDING.shift()); } catch (e) {}
+    }
+  }
+  // Every event path carries the ref, e.g. "mini-start/fb341h2".
   function gcEvent(name) {
     if (!gcReady()) return;
-    GC_EVENTS.push(name);
+    var path = name + "/" + eventRef();
+    GC_EVENTS.push(path);
     try {
-      if (window.goatcounter && typeof window.goatcounter.count === "function") {
-        window.goatcounter.count({ path: name, title: name, event: true });
-      }
+      if (gcLoaded()) gcSend(path);
+      else GC_PENDING.push(path);
     } catch (e) {}
+  }
+  var stepsSeen = {};
+  function gcStep(n) {
+    if (state.demo || stepsSeen[n]) return;
+    stepsSeen[n] = true;
+    gcEvent("mini-q" + n);
+  }
+  // Keep the incoming ref on links to the main site.
+  function withRef(href) {
+    var ref = eventRef();
+    if (ref === "none") return href;
+    var hash = "";
+    var i = href.indexOf("#");
+    if (i > -1) { hash = href.slice(i); href = href.slice(0, i); }
+    return href + (href.indexOf("?") > -1 ? "&" : "?") + "ref=" + encodeURIComponent(ref) + hash;
+  }
+  function wireHomeLinks() {
+    var links = document.querySelectorAll("a[data-keep-ref]");
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute("href", withRef(links[i].getAttribute("href")));
+    }
+  }
+  function gcBind(script) {
+    if (!script) return;
+    script.addEventListener("load", gcFlush);
+    if (gcLoaded()) gcFlush();
   }
   function gcLoad() {
     if (!gcReady() || new URLSearchParams(location.search).get("selftest") === "1") return;
-    if (document.querySelector("script[data-goatcounter]")) return;
+    var existing = document.querySelector("script[data-goatcounter]");
+    if (existing) {
+      gcBind(existing);
+      return;
+    }
+    // mini.js runs before the HTML count.js tag. Wait so that tag is reused.
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", gcLoad);
+      return;
+    }
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://gc.zgo.at/count.js";
     s.setAttribute("data-goatcounter", "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count");
+    gcBind(s);
     document.head.appendChild(s);
   }
   function scoreLabel(score) {
@@ -106,6 +160,9 @@
     $("qCount").textContent = "שאלה " + (state.cur + 1) + " מתוך " + n;
     $("qTopic").textContent = (DOMAIN[q.domain] || q.domain) + " | " + (TOPIC[q.topic] || q.topic);
     $("bar").style.width = Math.round(((state.cur + 1) / n) * 100) + "%";
+    gcStep(state.cur + 1);
+    var early = $("earlyBtn");
+    if (early) early.classList.toggle("hidden", state.cur < 1);
     var h = '<div class="qtext">' + rich(q.stem) + "</div>";
     for (var i = 0; i < q.choices.length; i++) {
       h += '<button class="opt" type="button" data-i="' + i + '"><span class="l">' + LET[i] + "</span><span>" + rich(q.choices[i]) + "</span></button>";
@@ -170,7 +227,11 @@
     wireShare();
     renderReview();
     show("results");
-    if (!state.demo) gcEvent("mini-finish");
+    if (!state.demo) {
+      gcEvent("mini-finish");
+      if (reason === "time") gcEvent("mini-finish-time");
+      if (reason === "early") gcEvent("mini-finish-early");
+    }
   }
   function startQuiz() {
     if (!questions.length) {
@@ -185,12 +246,14 @@
     state.done = false;
     state.score = 0;
     state.t0 = Date.now();
+    stepsSeen = {};
+    leaveSent = false;
     clearInterval(state.tick);
     state.tick = setInterval(renderClock, 200);
     renderClock();
+    if (!state.demo) gcEvent("mini-start");
     renderQuestion();
     show("quiz");
-    if (!state.demo) gcEvent("mini-start");
   }
   function onShareClick() {
     gcEvent("mini-share");
@@ -259,7 +322,22 @@
     $("selftest").classList.remove("hidden");
   }
 
+  function finishEarly() {
+    if (state.done || $("quiz").classList.contains("hidden")) return;
+    finish("early");
+  }
+  // Leaving mid-quiz (tab closed, back button, app switch on mobile) used to leave no trace.
+  var leaveSent = false;
+  function onLeave() {
+    if (leaveSent || state.demo || state.done || !state.t0 || $("quiz").classList.contains("hidden")) return;
+    leaveSent = true;
+    gcEvent("mini-leave-q" + (state.cur + 1));
+    gcFlush();
+  }
+
   $("startBtn").onclick = startQuiz;
+  if ($("earlyBtn")) $("earlyBtn").onclick = finishEarly;
+  window.addEventListener("pagehide", onLeave);
   $("againBtn").onclick = startQuiz;
   $("shareBtn").onclick = onShareClick;
   $("copyBtn").onclick = copyLink;
@@ -273,6 +351,7 @@
 
   gcLoad();
   $("diagCta").href = diagnosticHref();
+  wireHomeLinks();
   loadQuestions().then(function () {
     applyDemo();
     if (new URLSearchParams(location.search).get("selftest") === "1") selftest();
@@ -287,6 +366,8 @@
     scoreLabel: scoreLabel,
     shareText: shareText,
     incomingRef: incomingRef,
+    eventRef: eventRef,
+    withRef: withRef,
     diagnosticHref: diagnosticHref,
     GC_EVENTS: GC_EVENTS
   };
