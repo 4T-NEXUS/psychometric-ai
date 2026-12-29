@@ -34,7 +34,7 @@
   </header>
   <footer><div class="wrap">
     <p>אתר זה אינו קשור למרכז הארצי לבחינות ולהערכה (מאל"ו).</p>
-    <p><a href="../">לדף הראשי</a></p>
+    <p><a href="../" data-keep-ref>לדף הראשי</a></p>
   </div></footer>
 </main>
 
@@ -47,6 +47,7 @@
     </div>
     <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   </div></div>
+  <div class="earlybar"><div class="wrap"><button class="early hidden" id="earlyBtn" type="button">סיום והצגת התוצאה</button></div></div>
   <div class="wrap" style="padding-top:8px;padding-bottom:40px">
     <div id="qBody"></div>
   </div>
@@ -61,7 +62,13 @@
     <p class="small" id="timeLine"></p>
   </div>
 
-  <button class="btn gold big" id="shareBtn" type="button">שתפו את התוצאה</button>
+  <div class="card next" style="border-color:var(--brand)">
+    <h2>רוצים לדעת איפה אתם עומדים באמת?</h2>
+    <p>אבחון חינמי מלא של 15 שאלות, עם תוצאה לפי תחום.</p>
+    <a class="btn gold big" id="diagCta" href="../#diagnostic">אבחון חינמי מלא</a>
+  </div>
+
+  <button class="btn ghost big" id="shareBtn" type="button">שתפו את התוצאה</button>
   <div class="share-row" id="shareFallback">
     <button class="btn ghost" id="copyBtn" type="button">העתקת קישור</button>
     <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
@@ -69,16 +76,10 @@
   </div>
   <p class="small" id="copyStatus" role="status"></p>
 
-  <div class="card" style="border-color:var(--brand);margin-top:18px">
-    <h2>רוצים לדעת איפה אתם עומדים באמת?</h2>
-    <p>אבחון חינמי מלא של 15 שאלות, עם תוצאה לפי תחום.</p>
-    <a class="btn big" id="diagCta" href="../#diagnostic">אבחון חינמי מלא</a>
-  </div>
-
   <h2>התשובות הנכונות</h2>
   <div id="review"></div>
   <button class="btn ghost big" id="againBtn" type="button">נסו שוב</button>
-  <p style="margin-top:14px"><a class="btn ghost big" href="../">חזרה לדף הראשי</a></p>
+  <p style="margin-top:14px"><a class="btn ghost big" href="../" data-keep-ref>חזרה לדף הראשי</a></p>
 </div></main>
 
 <div id="selftest" class="hidden"></div>

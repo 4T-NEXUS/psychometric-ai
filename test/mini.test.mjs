@@ -59,6 +59,12 @@ test("mini flow, share links, diagnostic CTA, and GoatCounter events", function 
   assert.match(html, /אבחון חינמי מלא/);
   assert.match(html, /רוצים לדעת איפה אתם עומדים באמת\?/);
   assert.match(js, /return cleaned \|\| "mini"/);
+  assert.match(js, /return cleaned \|\| "none"/);
+  assert.match(js, /name \+ "\/" \+ eventRef\(\)/);
+  assert.match(js, /gcStep\(state\.cur \+ 1\)/);
+  assert.match(js, /gcEvent\("mini-q" \+ n\)/);
+  assert.match(html, /id="earlyBtn"/);
+  assert.match(html, /data-keep-ref/);
   assert.match(js, /#diagnostic/);
   assert.match(home, /href="mini\/"/);
 });

@@ -40,6 +40,8 @@ p{margin:0 0 12px}
 .rev.ok{background:var(--okbg);border-color:var(--ok)}
 .rev.bad{background:var(--badbg);border-color:var(--bad)}
 .explain{background:#fff;border-radius:10px;padding:10px 14px;margin-top:10px;border:2px dashed var(--brand)}
+.earlybar{background:#fff}.early{display:block;margin:6px 0 0 auto;background:#fff;color:var(--brand);border:2px solid var(--brand);border-radius:12px;padding:4px 12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;min-height:38px}
+.card.next{margin-top:4px}
 .share-row{display:flex;flex-direction:column;gap:10px;margin:12px 0}
 .share-row .btn{width:100%}
 .note{background:#fffbe6;border:2px solid #e6d27a;border-radius:12px;padding:10px 14px;font-size:15px}
