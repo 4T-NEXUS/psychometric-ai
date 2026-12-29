@@ -65,6 +65,8 @@ test("mini flow, share links, diagnostic CTA, and GoatCounter events", function 
   assert.match(js, /gcEvent\("mini-q" \+ n\)/);
   assert.match(html, /id="earlyBtn"/);
   assert.match(html, /data-keep-ref/);
+  assert.match(js, /DOMContentLoaded/);
+  assert.match(home, /queuedBefore=GC_EVENTS\.length/);
   assert.match(js, /#diagnostic/);
   assert.match(home, /href="mini\/"/);
 });

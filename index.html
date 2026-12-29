@@ -1197,8 +1197,9 @@ function selftest(){
       T('noOldAiPromise',txt.indexOf('משוב AI על מטלת הכתיבה')===-1&&txt.indexOf('הסבר AI')===-1);
       T('deliveryDateShown',document.querySelectorAll('#deliveryLine').length===1&&$('deliveryLine').textContent.indexOf('הגישה המלאה נפתחת ב-15.1.2027')>-1);
       T('analyticsEndpoint',GOATCOUNTER_CODE==='psychometric-ai'&&gcReady()===true&&('https://'+GOATCOUNTER_CODE+'.goatcounter.com/count')==='https://psychometric-ai.goatcounter.com/count');
+      var queuedBefore=GC_EVENTS.length;
       gcEvent('diagnostic-start');
-      T('analyticsEventQueued',GC_EVENTS.length===1&&GC_EVENTS[0]==='diagnostic-start/'+gcEventRef());
+      T('analyticsEventQueued',GC_EVENTS.length===queuedBefore+1&&GC_EVENTS[GC_EVENTS.length-1]==='diagnostic-start/'+gcEventRef());
       T('handwritingByHand',txt.indexOf('בכתב יד או במחשב')===-1&&txt.indexOf('בכתב יד, בעיפרון')>-1&&txt.indexOf('מחשב רק בתנאי בחינה מותאמים')>-1);
       T('noPreorderWording',txt.indexOf('הזמנה מוקדמת')===-1&&txt.indexOf('בלי חיוב כרגע')===-1);
     })();

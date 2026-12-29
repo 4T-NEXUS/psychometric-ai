@@ -106,18 +106,28 @@
       links[i].setAttribute("href", withRef(links[i].getAttribute("href")));
     }
   }
+  function gcBind(script) {
+    if (!script) return;
+    script.addEventListener("load", gcFlush);
+    if (gcLoaded()) gcFlush();
+  }
   function gcLoad() {
     if (!gcReady() || new URLSearchParams(location.search).get("selftest") === "1") return;
     var existing = document.querySelector("script[data-goatcounter]");
     if (existing) {
-      existing.addEventListener("load", gcFlush);
+      gcBind(existing);
+      return;
+    }
+    // mini.js runs before the HTML count.js tag. Wait so that tag is reused.
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", gcLoad);
       return;
     }
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://gc.zgo.at/count.js";
     s.setAttribute("data-goatcounter", "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count");
-    s.addEventListener("load", gcFlush);
+    gcBind(s);
     document.head.appendChild(s);
   }
   function scoreLabel(score) {
@@ -237,6 +247,7 @@
     state.score = 0;
     state.t0 = Date.now();
     stepsSeen = {};
+    leaveSent = false;
     clearInterval(state.tick);
     state.tick = setInterval(renderClock, 200);
     renderClock();
@@ -316,8 +327,10 @@
     finish("early");
   }
   // Leaving mid-quiz (tab closed, back button, app switch on mobile) used to leave no trace.
+  var leaveSent = false;
   function onLeave() {
-    if (state.demo || state.done || !state.t0 || $("quiz").classList.contains("hidden")) return;
+    if (leaveSent || state.demo || state.done || !state.t0 || $("quiz").classList.contains("hidden")) return;
+    leaveSent = true;
     gcEvent("mini-leave-q" + (state.cur + 1));
     gcFlush();
   }

@@ -150,6 +150,49 @@ test("mini early finish and timeout both reach the result", { skip }, async func
   assert.ok(ev.includes("mini-q3/partner03"));
   assert.ok(!ev.includes("mini-q4/partner03"));
   await ctx.close();
+
+  const timed = await mobilePage();
+  await timed.page.goto(base + "mini/?ref=partner03");
+  await timed.page.click("#startBtn");
+  await timed.page.evaluate(function () {
+    var real = Date.now;
+    Date.now = function () { return real() + 61000; };
+  });
+  await timed.page.waitForSelector("#results:not(.hidden)");
+  ev = await timed.page.evaluate(function () { return window.MINI_TEST.GC_EVENTS; });
+  assert.ok(ev.includes("mini-finish/partner03"));
+  assert.ok(ev.includes("mini-finish-time/partner03"));
+  await timed.ctx.close();
+});
+
+test("mini queues events until count.js loads, uses one counter script, and records leave once", { skip }, async function () {
+  const { ctx, page, sent } = await mobilePage();
+  let release;
+  const gate = new Promise(function (resolve) { release = resolve; });
+  await page.route(/gc\.zgo\.at\/count\.js/, async function (route) {
+    await gate;
+    const res = await route.fetch();
+    const body = (await res.text()) + "\n;window.goatcounter.allow_local = true;";
+    route.fulfill({ response: res, body });
+  });
+  await page.goto(base + "mini/?ref=fb341h2", { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator("script[data-goatcounter]").count(), 1);
+  await page.click("#startBtn");
+  await page.locator("#qBody .opt").first().click();
+  assert.equal(await page.evaluate(function () { return !!(window.goatcounter && window.goatcounter.count); }), false);
+  release();
+  await page.waitForFunction(function () { return window.goatcounter && window.goatcounter.count; });
+  await page.waitForTimeout(400);
+  const paths = sent.filter(function (u) { return /[?&]e=true/.test(u); }).map(function (u) { return new URL(u).searchParams.get("p"); });
+  assert.ok(paths.includes("mini-start/fb341h2"), JSON.stringify(paths));
+  assert.ok(paths.includes("mini-q2/fb341h2"), JSON.stringify(paths));
+  await page.evaluate(function () {
+    window.dispatchEvent(new Event("pagehide"));
+    window.dispatchEvent(new Event("pagehide"));
+  });
+  const ev = await page.evaluate(function () { return window.MINI_TEST.GC_EVENTS; });
+  assert.equal(ev.filter(function (name) { return name === "mini-leave-q2/fb341h2"; }).length, 1);
+  await ctx.close();
 });
 
 test("full mobile flow sends ref events to the GoatCounter endpoint", { skip }, async function () {
