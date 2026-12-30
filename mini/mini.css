@@ -42,6 +42,13 @@ p{margin:0 0 12px}
 .explain{background:#fff;border-radius:10px;padding:10px 14px;margin-top:10px;border:2px dashed var(--brand)}
 .earlybar{background:#fff}.early{display:block;margin:6px 0 0 auto;background:#fff;color:var(--brand);border:2px solid var(--brand);border-radius:12px;padding:4px 12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;min-height:38px}
 .card.next{margin-top:4px}
+.card.lock{border-color:var(--brand);background:#fff}
+.card.lock h2{margin-bottom:8px}
+.card.lock label{display:block;font-weight:700;margin:0 0 4px}
+input[type=email],input[type=text]{width:100%;font:inherit;padding:12px 14px;border:3px solid var(--line);border-radius:12px;margin:0 0 8px;min-height:52px;direction:ltr;text-align:right}
+.err{color:var(--bad);font-weight:700;min-height:1.2em;margin:0 0 8px}
+.okmsg{font-weight:800;margin:0}
+.results-wrap{padding-top:20px;padding-bottom:56px}
 .share-row{display:flex;flex-direction:column;gap:10px;margin:12px 0}
 .share-row .btn{width:100%}
 .note{background:#fffbe6;border:2px solid #e6d27a;border-radius:12px;padding:10px 14px;font-size:15px}
@@ -53,5 +60,11 @@ footer a{color:var(--brand);font-weight:700}
   .hero h1{font-size:1.55rem}
   body{font-size:18px}
   .qtext{font-size:1.15rem}
+  .results-wrap{padding-top:12px;padding-bottom:40px}
+  #results h1{font-size:1.45rem;margin-bottom:10px}
+  #results .card{padding:14px;margin-bottom:12px}
+  #results .score{font-size:2.35rem}
+  #results .label{font-size:1.05rem;margin-top:4px}
+  #results .btn{padding:14px 18px;min-height:52px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}.progress>i{transition:none}}

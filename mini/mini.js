@@ -20,6 +20,7 @@
   };
   var DOMAIN = { quant: "כמותי", verbal: "מילולי" };
   var GOATCOUNTER_CODE = "psychometric-ai";
+  var FORM_ALIAS = "106ae2265f5bef623b679fa186ea50b3";
   var GC_EVENTS = [];
 
   var questions = [];
@@ -209,6 +210,64 @@
     $("fbBtn").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SHARE_URL) + "&quote=" + encodeURIComponent(payload.text);
     $("diagCta").href = diagnosticHref();
     $("diagCta").textContent = "אבחון חינמי מלא";
+    fillLockRef();
+  }
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
+  }
+  function fillLockRef() {
+    if ($("lockRef")) $("lockRef").value = eventRef();
+    if ($("lockSource")) $("lockSource").value = "mini-price-lock";
+  }
+  function resetLockForm() {
+    var form = $("lockForm");
+    if (!form) return;
+    form.classList.remove("hidden");
+    form.reset();
+    fillLockRef();
+    $("lockErr").textContent = "";
+    $("lockOk").classList.add("hidden");
+    $("lockSubmit").disabled = false;
+  }
+  function sendLockLead(email) {
+    if (new URLSearchParams(location.search).get("selftest") === "1") return Promise.resolve(true);
+    var rec = {
+      event: "signup",
+      contact: email,
+      contactType: "email",
+      source: "mini-price-lock",
+      ref: eventRef(),
+      details: JSON.stringify({ intent: "price-lock", price: 199, ref: eventRef(), score: state.score }),
+      at: new Date().toISOString()
+    };
+    return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FORM_ALIAS), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(Object.assign({ _subject: "Psychometric lead: signup", _template: "table", _captcha: "false" }, rec)),
+      keepalive: true
+    }).then(function (res) {
+      if (res && res.ok === false) throw new Error("http");
+      return true;
+    });
+  }
+  function onLockSubmit(e) {
+    e.preventDefault();
+    var email = $("lockEmail").value.trim();
+    var err = $("lockErr");
+    if (!validEmail(email)) {
+      err.textContent = "נא להזין אימייל תקין.";
+      return;
+    }
+    err.textContent = "";
+    $("lockSubmit").disabled = true;
+    sendLockLead(email).then(function () {
+      $("lockForm").classList.add("hidden");
+      $("lockOk").classList.remove("hidden");
+      if (!state.demo) gcEvent("price-lock");
+    }).catch(function () {
+      $("lockSubmit").disabled = false;
+      err.textContent = "לא הצלחנו לשמור. נסו שוב.";
+    });
   }
   function finish(reason) {
     if (state.done) return;
@@ -224,6 +283,7 @@
     $("scoreLabel").textContent = scoreLabel(state.score);
     $("timeLine").textContent = "זמן: " + state.usedSec + " שניות מתוך 60";
     $("copyStatus").textContent = "";
+    resetLockForm();
     wireShare();
     renderReview();
     show("results");
@@ -318,6 +378,10 @@
     T("shareUrl", SHARE_URL === "https://4t-nexus.github.io/psychometric-ai/mini/?ref=share");
     T("labels", scoreLabel(2) && scoreLabel(5) && scoreLabel(7) && scoreLabel(10));
     T("noDash", document.documentElement.innerHTML.indexOf("\u2014") === -1 && document.documentElement.innerHTML.indexOf("\u2013") === -1);
+    T("lockCopy", document.body.textContent.indexOf("שמרו לי 199 ₪ עד 10.2") > -1 && $("lockSubmit").textContent === "שמרו לי את המחיר");
+    T("lockFields", $("lockSource").value === "mini-price-lock" && $("lockEmail") && $("lockForm").querySelectorAll("input:not([type=hidden])").length === 1);
+    T("lockAlias", FORM_ALIAS === "106ae2265f5bef623b679fa186ea50b3");
+    T("lockOkCopy", $("lockOk").textContent === "נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1");
     $("selftest").textContent = "SELFTEST " + out.join(" ");
     $("selftest").classList.remove("hidden");
   }
@@ -336,6 +400,8 @@
   }
 
   $("startBtn").onclick = startQuiz;
+  if ($("lockForm")) $("lockForm").addEventListener("submit", onLockSubmit);
+  fillLockRef();
   if ($("earlyBtn")) $("earlyBtn").onclick = finishEarly;
   window.addEventListener("pagehide", onLeave);
   $("againBtn").onclick = startQuiz;
@@ -369,6 +435,8 @@
     eventRef: eventRef,
     withRef: withRef,
     diagnosticHref: diagnosticHref,
+    FORM_ALIAS: FORM_ALIAS,
+    validEmail: validEmail,
     GC_EVENTS: GC_EVENTS
   };
 })();

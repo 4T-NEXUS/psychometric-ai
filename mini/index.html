@@ -53,13 +53,26 @@
   </div>
 </main>
 
-<main id="results" class="hidden"><div class="wrap" style="padding-top:28px;padding-bottom:56px">
+<main id="results" class="hidden"><div class="wrap results-wrap">
   <h1>התוצאה שלכם</h1>
   <div class="card">
     <p class="small" style="margin:0">ציון במיני מבחן</p>
     <div class="score" id="scoreLine">0/10</div>
     <p class="label" id="scoreLabel"></p>
     <p class="small" id="timeLine"></p>
+  </div>
+
+  <div class="card lock" id="lockCard">
+    <h2>שמרו לי 199 ₪ עד 10.2</h2>
+    <form id="lockForm" novalidate>
+      <input type="hidden" name="source" id="lockSource" value="mini-price-lock">
+      <input type="hidden" name="ref" id="lockRef" value="">
+      <label for="lockEmail">אימייל</label>
+      <input type="email" id="lockEmail" class="contact" name="email" placeholder="name@mail.com" autocomplete="email" inputmode="email">
+      <div class="err" id="lockErr" role="alert"></div>
+      <button class="btn big" id="lockSubmit" type="submit">שמרו לי את המחיר</button>
+    </form>
+    <p class="okmsg hidden" id="lockOk" role="status">נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1</p>
   </div>
 
   <div class="card next" style="border-color:var(--brand)">
