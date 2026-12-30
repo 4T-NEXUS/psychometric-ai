@@ -18,7 +18,7 @@ function logApproveFailure(deps, paid) {
   else console.error(line);
 }
 
-/* Order: secret, paid status, getTransactionInfo, grant, then approveTransaction.
+/* Order: secret, paid status, getTransactionInfo, grant, buyer login account, then approveTransaction.
    Approve failure does not revoke. A later callback can approve again because grant is idempotent.
    https://developers.grow.business/reference/server-response-1 */
 export async function handleGrowRequest(req, deps) {
@@ -63,6 +63,17 @@ export async function handleGrowRequest(req, deps) {
   if (!result || !result.ok) {
     if (result && result.revoked) return json({ ok: true, granted: false, revoked: true }, 200);
     return json({ ok: false, error: "grant_failed" }, 500);
+  }
+  /* Only a granted (paid, not revoked) buyer gets a login account.
+     Failure returns 500 so Grow retries; grant and account creation are idempotent. */
+  if (deps && typeof deps.ensureBuyer === "function") {
+    let buyer;
+    try {
+      buyer = await deps.ensureBuyer(paid.email);
+    } catch (err) {
+      buyer = null;
+    }
+    if (!buyer || !buyer.ok) return json({ ok: false, granted: true, error: "buyer_user_failed" }, 500);
   }
   if (needsApprove(paid.fields)) {
     try {

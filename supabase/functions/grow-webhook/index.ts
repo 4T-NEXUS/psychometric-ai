@@ -9,6 +9,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.120.0";
 import { handleGrowRequest } from "./handle.mjs";
 import { entitlementWrite } from "./parse.mjs";
+import { ensureBuyerUser } from "./buyer.mjs";
 
 declare const Deno: {
   serve: (handler: (req: Request) => Promise<Response> | Response) => void;
@@ -63,6 +64,13 @@ Deno.serve(function (req) {
         pageCode: pageCode
       }, paid.approveFields));
       return { ok: !!(info && (info.status === 1 || info.status === "1") && !info.err) };
+    },
+    ensureBuyer: async function (email) {
+      const url = Deno.env.get("SUPABASE_URL") || "";
+      const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+      if (!url || !key) return { ok: false };
+      const supabase = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
+      return ensureBuyerUser(supabase.auth.admin, email);
     },
     grant: async function (paid) {
       const url = Deno.env.get("SUPABASE_URL") || "";
