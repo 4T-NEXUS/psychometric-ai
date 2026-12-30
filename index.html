@@ -34,6 +34,9 @@ li{margin-bottom:10px}
   .hero h1{font-size:1.65rem;margin-bottom:10px}
   #promoSub{display:none}
   .proto{padding:4px 12px}
+  #results h1{font-size:1.45rem}
+  #results .card{padding:14px}
+  #results .score{font-size:2.4rem}
 }
 .hero h1{color:#fff}
 .hero .sub{font-size:1.15rem;color:#dbe4ff}
@@ -90,7 +93,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px
 .rev.ok{background:var(--okbg);border-color:var(--ok)}
 .rev.bad{background:var(--badbg);border-color:var(--bad)}
 .ai{background:#fff;border-radius:10px;padding:10px 14px;margin-top:10px;border:2px dashed var(--brand)}
-input[type=text]{width:100%;font:inherit;padding:14px;border:3px solid var(--line);border-radius:12px;margin:8px 0;min-height:56px;direction:ltr;text-align:right}
+input[type=text],input[type=email]{width:100%;font:inherit;padding:14px;border:3px solid var(--line);border-radius:12px;margin:8px 0;min-height:56px;direction:ltr;text-align:right}
 .err{color:var(--bad);font-weight:700}
 .modal{position:fixed;inset:0;background:rgba(5,10,30,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal .box{background:#fff;border-radius:20px;padding:28px;max-width:460px;width:100%;text-align:center}
@@ -155,7 +158,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
       <p class="chip" style="color:#0b1630">הגל הראשון · אפריל 2027 · בלי אנגלית</p>
       <h1>הפסיכומטרי הישן נגמר.<br>אפריל 2027 הוא משחק חדש.</h1>
       <button class="btn gold big" data-start id="heroDiag">אבחון חינם בפורמט החדש: ציון משוער מיד</button>
-      <p class="small" style="margin:0 0 14px"><a href="mini/" style="color:#ffd54a;font-weight:800">יש לכם 60 שניות? 10 שאלות</a></p>
+      <p class="small" style="margin:0 0 14px"><a href="mini/" data-keep-ref style="color:#ffd54a;font-weight:800">יש לכם 60 שניות? 10 שאלות</a></p>
       <p class="sub">שני תחומים. חצי כמותי, חצי מילולי. הכנה שבנויה רק לפורמט החדש.</p>
       <ul>
         <li>בדיקת מבנה מיידית למטלת הכתיבה. משוב AI מלא נפתח ב-15.1.2027</li>
@@ -316,7 +319,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
   <footer><div class="wrap">
     <p>אתר זה אינו קשור למרכז הארצי לבחינות ולהערכה (מאל"ו). כל השאלות מקוריות.</p>
     <p>ההסברים והבדיקות כתובים מראש או מבוססים על ספירה בדפדפן.</p>
-    <p><b>מדריכים:</b> <a href="calculator/">מחשבון ציון פסיכומטרי</a> · <a href="writing-task/">מדריך מטלת כתיבה</a> · <a href="no-english/">פסיכומטרי בלי אנגלית</a> · <a href="mini/">מיני מבחן 60 שניות</a></p>
+    <p><b>מדריכים:</b> <a href="calculator/" data-keep-ref>מחשבון ציון פסיכומטרי</a> · <a href="writing-task/" data-keep-ref>מדריך מטלת כתיבה</a> · <a href="no-english/" data-keep-ref>פסיכומטרי בלי אנגלית</a> · <a href="mini/" data-keep-ref>מיני מבחן 60 שניות</a></p>
   </div></footer>
 </main>
 
@@ -347,34 +350,31 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
 <main id="results" class="hidden"><div class="wrap" style="padding-top:30px;padding-bottom:60px">
   <h1>אבחון חינם בפורמט החדש: ציון משוער מיד</h1>
   <div class="card">
-    <p class="small" style="margin:0">טווח משוער (200 עד 800)</p>
-    <div class="score" id="scoreRange"></div>
+    <p class="small" style="margin:0">ציון משוער (200 עד 800)</p>
+    <div class="score" id="scoreTotal"></div>
+    <p class="small" id="scoreExactLine"></p>
+    <p class="small">טווח משוער: <span id="scoreRange"></span></p>
     <p class="small">הערכה בלבד לפי 15 שאלות. לא ציון רשמי של מאל"ו.</p>
-    <div class="score hidden" id="scoreTotal"></div>
     <div id="timeUsed" class="small"></div>
   </div>
-  <div id="fullResult" class="hidden">
+  <div id="fullResult">
   <h2>לפי תחום</h2>
   <div id="byTopic"></div>
   <h2>נקודות חולשה</h2>
   <div id="weak" class="card"></div>
   </div>
 
-  <div class="card" style="border-color:var(--brand)">
-    <h2>הציון המשוער המלא והתכנית האישית שלך</h2>
-    <p id="unlockHint">משאירים אימייל. נפתחים הציון המשוער המלא, פירוט לפי תחום ונקודות חולשה, ותכנית קצרה לפי נקודות החולשה שעלו באבחון.</p>
-    <form class="signup" data-src="results" novalidate>
+  <div class="card" style="border-color:var(--brand)" id="diagLockCard">
+    <h2>שמרו לי 199 ₪ עד 10.2</h2>
+    <form class="signup" data-src="diagnostic-price-lock" id="diagLockForm" novalidate>
+        <input type="hidden" name="source" id="diagLockSource" value="diagnostic-price-lock">
+        <input type="hidden" name="ref" id="diagLockRef" value="">
         <label for="c_results">אימייל</label>
-        <input type="text" class="contact" id="c_results" placeholder="name@mail.com" autocomplete="email">
-        <label for="wa_results">וואטסאפ (לא חובה)</label>
-        <input type="text" id="wa_results" placeholder="050-1234567" autocomplete="tel">
-        <p class="small">פרטי הקשר משמשים רק לעדכון על ההשקה. בלי ספאם ובלי מכירה למפרסמים. הנתונים נשמרים באמצעות שירות טפסים מאובטח.</p>
-        <label class="check"><input type="checkbox" class="consent"><span>אני בן/בת 18 ומעלה, או שיש לי אישור הורה להירשם</span></label>
+        <input type="email" class="contact" id="c_results" placeholder="name@mail.com" autocomplete="email" inputmode="email">
         <div class="err" role="alert"></div>
-        <button class="btn big" type="submit">לפתיחת הציון המלא והתכנית</button>
+        <button class="btn big" type="submit">שמרו לי את המחיר</button>
       </form>
-    <div class="signupOk hidden"><p><b>נשמר. תודה!</b></p><div id="plan"></div></div>
-    <p class="small">הפרטים משמשים רק לעדכון על ההשקה.</p>
+    <div class="signupOk hidden"><p>נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1</p></div>
   </div>
 
   <div class="card">
@@ -384,7 +384,7 @@ input[type=number]{width:100%;font:inherit;padding:12px;border:3px solid var(--l
     <p class="small"><b>הגישה המלאה נפתחת ב-15.1.2027.</b></p>
   </div>
 
-  <div id="reviewWrap" class="hidden">
+  <div id="reviewWrap">
   <h2>סקירת תשובות</h2>
   <div id="review"></div>
   </div>
@@ -494,7 +494,7 @@ function leadEndpointReady(){
 }
 function leadRecord(kind, obj){
   var rec = { event: kind, contact: '', contactType: '', consent18: '', source: (obj.src || '') + (obj.promo ? ' | ' + obj.promo : ''), details: '', at: obj.at || new Date().toISOString() };
-  if (kind === 'signup') { rec.contact = obj.contact || ''; rec.contactType = obj.type || ''; rec.consent18 = obj.consent18 ? 'yes' : 'no'; rec.details = JSON.stringify(Object.assign({}, obj.ctx || {}, obj.promo ? { promo: obj.promo } : {})); }
+  if (kind === 'signup') { rec.contact = obj.contact || ''; rec.contactType = obj.type || ''; rec.consent18 = obj.consent18 ? 'yes' : 'no'; rec.ref = (obj.ctx && obj.ctx.ref) || gcEventRef(); rec.details = JSON.stringify(Object.assign({}, obj.ctx || {}, obj.promo ? { promo: obj.promo } : {}, { ref: rec.ref })); }
   else { rec.details = JSON.stringify(obj.promo ? { price: obj.price, promo: obj.promo } : { price: obj.price }); }
   return rec;
 }
@@ -741,10 +741,12 @@ function finish(){
   track('complete');gcEvent('diagnostic-finish');
   var secs=Math.floor((Date.now()-st.t0)/1000);
   show('results');
-  $('scoreTotal').textContent='ציון משוער: '+diagEstimate(r).total+' (מתוך 200 עד 800). ענית נכון על '+r.total+' מתוך '+QUESTIONS.length;
   var est=diagEstimate(r);
+  $('scoreTotal').textContent=String(est.total);
+  $('scoreExactLine').textContent='ענית נכון על '+r.total+' מתוך '+QUESTIONS.length;
   $('scoreRange').textContent=est.low+' עד '+est.high;
-  setResultsLocked(true);
+  setResultsLocked(false);
+  fillDiagLockRef();
   $('timeUsed').textContent=$('timerToggle').checked?('זמן: '+pad(Math.floor(secs/60))+':'+pad(secs%60)):'';
   var tb='';
   [['quant','חשיבה כמותית',r.quant,r.nq],['verbal','חשיבה מילולית',r.verbal,r.nv]].forEach(function(x){
@@ -771,7 +773,7 @@ function finish(){
   });
   $('review').innerHTML=rv;
 }
-/* ---------- diagnostic: estimated score + gated full result ---------- */
+/* ---------- diagnostic: estimated score + open full result ---------- */
 function diagEstimate(r){
   var p=Math.round(r.total/QUESTIONS.length*100), total=Math.round(200+p*6);
   return {pct:p,total:total,low:Math.max(200,total-40),high:Math.min(800,total+40)};
@@ -801,28 +803,51 @@ function planHtml(){
   weak.forEach(function(t,i){h+='<li>שבוע '+(i+1)+': '+t.name+', 15 דקות ביום.</li>';});
   h+='<li>סימולציה מלאה אחת בשבוע.</li></ul>';return h;
 }
+function fillDiagLockRef(){
+  if($('diagLockRef'))$('diagLockRef').value=gcEventRef();
+  if($('diagLockSource'))$('diagLockSource').value='diagnostic-price-lock';
+}
+function withRef(href){
+  var ref=gcEventRef();
+  if(ref==='none'||!href||href.charAt(0)==='#'||/^https?:/i.test(href)||href.indexOf('mailto:')===0)return href;
+  var hash='';
+  var i=href.indexOf('#');
+  if(i>-1){hash=href.slice(i);href=href.slice(0,i);}
+  if(/[?&]ref=/.test(href))return href+hash;
+  return href+(href.indexOf('?')>-1?'&':'?')+'ref='+encodeURIComponent(ref)+hash;
+}
+function wireHomeLinks(){
+  var links=document.querySelectorAll('a[data-keep-ref]');
+  for(var i=0;i<links.length;i++){
+    links[i].setAttribute('href',withRef(links[i].getAttribute('href')));
+  }
+}
 function onSignup(f){
   var v=f.querySelector('.contact').value,t=validContact(v),err=f.querySelector('.err');
-  var isResults=f.getAttribute('data-src')==='results',isLock=f.getAttribute('data-src')==='pricelock';
-  var needEmail=isResults||isLock;
+  var src=f.getAttribute('data-src');
+  var isDiagLock=src==='diagnostic-price-lock',isLock=src==='pricelock';
+  var needEmail=isDiagLock||isLock;
+  var consentEl=f.querySelector('.consent');
   if(!t){err.textContent=needEmail?'נא להזין אימייל תקין.':'נא להזין אימייל או טלפון תקין.';return false;}
-  if(isResults&&t!=='email'){err.textContent='לפתיחת הציון המלא צריך אימייל תקין. וואטסאפ הוא לא חובה.';return false;}
+  if(isDiagLock&&t!=='email'){err.textContent='נא להזין אימייל תקין.';return false;}
   if(isLock&&t!=='email'){err.textContent='לשריון המחיר צריך אימייל תקין.';return false;}
-  if(!f.querySelector('.consent').checked){err.textContent='כדי להירשם צריך לאשר: בן/בת 18 ומעלה, או אישור הורה.';return false;}
+  if(consentEl&&!consentEl.checked){err.textContent='כדי להירשם צריך לאשר: בן/בת 18 ומעלה, או אישור הורה.';return false;}
   err.textContent='';
-  var src=f.getAttribute('data-src'),ctx={};
-  if(src==='pricelock'){ctx={intent:'price-lock',price:ACTIVE_PROMO?ACTIVE_PROMO.priceNum:199,reserveSrc:LOCK_SRC};}
-  if(src==='results'&&st.lastScore){ctx={score:st.lastScore.total,quant:st.lastScore.quant,verbal:st.lastScore.verbal,est:diagEstimate(st.lastScore).total};
-    var wa=$('wa_results');if(wa&&wa.value.trim()){var wv=wa.value.trim().replace(/[\s\-()]/g,'');if(!/^(\+972|0)5\d{8}$/.test(wv)){err.textContent='מספר הוואטסאפ לא תקין. אפשר להשאיר את השדה ריק.';return false;}ctx.whatsapp=wa.value.trim();}}
+  var ctx={};
+  if(src==='pricelock'){ctx={intent:'price-lock',price:ACTIVE_PROMO?ACTIVE_PROMO.priceNum:199,reserveSrc:LOCK_SRC,ref:gcEventRef()};}
+  if(src==='diagnostic-price-lock'){
+    ctx={intent:'price-lock',price:199,ref:gcEventRef(),source:'diagnostic-price-lock'};
+    if(st.lastScore){ctx.score=st.lastScore.total;ctx.quant=st.lastScore.quant;ctx.verbal=st.lastScore.verbal;ctx.est=diagEstimate(st.lastScore).total;}
+  }
   if(src==='checker'&&st.essay){ctx={essayWords:st.essay.words,essayPass:st.essay.pass};}
-  var sObj={contact:v.trim(),type:t,consent18:true,src:src,ctx:ctx,promo:ACTIVE_PROMO?ACTIVE_PROMO.id:'',at:new Date().toISOString()};
+  var sObj={contact:v.trim(),type:t,consent18:consentEl?true:false,src:src,ctx:ctx,promo:ACTIVE_PROMO?ACTIVE_PROMO.id:'',at:new Date().toISOString()};
   track('signup',sObj);
   sendLead(leadRecord('signup',sObj));
   f.classList.add('hidden');
   var ok=f.nextElementSibling;
   if(ok&&ok.classList.contains('signupOk')){ok.classList.remove('hidden');var p=ok.querySelector('#plan');if(p)p.innerHTML=planHtml();}
   if(src==='pricelock'){gcEvent('price-lock');}
-  if(src==='results'){setResultsLocked(false);gcEvent('email-unlock');}
+  if(src==='diagnostic-price-lock'){gcEvent('email-unlock');gcEvent('price-lock');}
   return true;
 }
 var LOCK_SRC='';
@@ -873,7 +898,7 @@ Array.prototype.forEach.call(document.querySelectorAll('form.signup'),function(f
 $('prev').onclick=function(){go(st.cur-1);};
 $('next').onclick=next;
 $('mClose').onclick=function(){$('modal').classList.add('hidden');};
-$('again').onclick=function(){var f=document.querySelector('form.signup[data-src=results]');f.classList.remove('hidden');f.nextElementSibling.classList.add('hidden');setResultsLocked(true);startQuiz();};
+$('again').onclick=function(){var f=document.querySelector('form.signup[data-src=diagnostic-price-lock]');if(f){f.classList.remove('hidden');f.nextElementSibling.classList.add('hidden');f.querySelector('.contact').value='';f.querySelector('.err').textContent='';}startQuiz();};
 $('home').onclick=function(){show('landing');};
 $('timerToggle').onchange=function(){$('timer').classList.toggle('hidden',!this.checked);};
 if($('adminToggle'))$('adminToggle').onclick=function(e){e.preventDefault();$('admin').classList.toggle('hidden');renderAdmin();};
@@ -1031,6 +1056,8 @@ function gcLoad(){
   if(p.get('admin')==='1'){$('admin').classList.remove('hidden');}
   flushLeadQueue();
   gcLoad();
+  wireHomeLinks();
+  fillDiagLockRef();
   if(p.get('promodate')){var md=Date.parse(p.get('promodate'));if(!isNaN(md))PROMO_OFFSET=md-Date.now();}
   applyPromo(nowP());setInterval(promoTick,1000);
   renderAdmin();renderCalc();
@@ -1083,17 +1110,18 @@ function selftest(){
     T('contactBlocks',onSignup(fc)===false&&load().signups.length===0);
     fc.querySelector('.contact').value='050-123-4567';
     T('consentPasses',onSignup(fc)===true&&load().signups.length===1&&load().signups[0].consent18===true);
-    T('formsHaveConsent',document.querySelectorAll('form.signup').length===document.querySelectorAll('form.signup .consent').length&&document.querySelectorAll('form.signup').length>=2);
+    T('formsHaveConsent',[].every.call(document.querySelectorAll('form.signup'),function(f){return f.getAttribute('data-src')==='diagnostic-price-lock'||!!f.querySelector('.consent');})&&document.querySelectorAll('form.signup').length>=2);
     T('privacyNote',document.body.textContent.indexOf('בלי ספאם ובלי מכירה למפרסמים')>-1);
     /* quiz flow + results signup */
     startQuiz();QUESTIONS.forEach(function(q,i){st.ans[i]=(i<8)?q.a:null;});st.cur=14;next();
     T('finish',st.lastScore.quant===8&&st.lastScore.verbal===0);
     T('weak',$('weak').textContent.indexOf('אנלוגיות')>-1);
-    var fr=document.querySelector('form.signup[data-src=results]');
-    fr.querySelector('.contact').value='a@b.co';fr.querySelector('.consent').checked=false;
-    T('resultsConsentBlocks',onSignup(fr)===false);
-    fr.querySelector('.consent').checked=true;
-    T('resultsSignup',onSignup(fr)===true&&$('plan').textContent.length>10);
+    var fr=document.querySelector('form.signup[data-src=diagnostic-price-lock]');
+    T('diagOpenBeforeEmail',!$('fullResult').classList.contains('hidden')&&!$('reviewWrap').classList.contains('hidden')&&!$('scoreTotal').classList.contains('hidden')&&$('scoreTotal').textContent.length>0);
+    fr.querySelector('.contact').value='050-1234567';
+    T('resultsPhoneBlocks',onSignup(fr)===false);
+    fr.querySelector('.contact').value='a@b.co';
+    T('resultsSignup',onSignup(fr)===true&&fr.nextElementSibling.textContent.indexOf('נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1')>-1);
     /* preorder + tabs + admin */
     onPreorder('checker');T('modal',!$('modal').classList.contains('hidden'));
     var d=load();T('storage',d.signups.length===2&&d.preorders.length===1&&d.preorders[0].price===(ACTIVE_PROMO?ACTIVE_PROMO.priceNum:199)&&d.preorders[0].contact===undefined);
@@ -1159,17 +1187,20 @@ function selftest(){
       startQuiz();QUESTIONS.forEach(function(q,i){st.ans[i]=(i%3===0)?(q.a+1)%4:q.a;});finish();
       var e0=diagEstimate(compute(st.ans));
       T('diagTeaserRange',$('scoreRange').textContent===e0.low+' עד '+e0.high&&e0.low>=200&&e0.high<=800);
-      T('diagLockedBeforeSignup',$('fullResult').classList.contains('hidden')&&$('reviewWrap').classList.contains('hidden')&&$('scoreTotal').classList.contains('hidden'));
-      var fr2=document.querySelector('form.signup[data-src=results]');
+      T('diagExactScoreOpen',$('scoreTotal').textContent===String(e0.total)&&!$('fullResult').classList.contains('hidden')&&!$('reviewWrap').classList.contains('hidden')&&$('byTopic').textContent.indexOf('חשיבה כמותית')>-1);
+      T('diagLockCopy',$('diagLockCard').textContent.indexOf('שמרו לי 199 ₪ עד 10.2')>-1&&$('diagLockForm').querySelector('button').textContent==='שמרו לי את המחיר'&&$('diagLockForm').querySelectorAll('input:not([type=hidden])').length===1);
+      var fr2=document.querySelector('form.signup[data-src=diagnostic-price-lock]');
       fr2.classList.remove('hidden');fr2.nextElementSibling.classList.add('hidden');
-      fr2.querySelector('.contact').value='050-1234567';fr2.querySelector('.consent').checked=true;
-      T('diagPhoneOnlyBlocked',onSignup(fr2)===false&&$('fullResult').classList.contains('hidden'));
-      fr2.querySelector('.contact').value='unlock@mail.com';fr2.querySelector('.consent').checked=false;
-      T('diagConsentBlocksUnlock',onSignup(fr2)===false&&$('fullResult').classList.contains('hidden'));
-      fr2.querySelector('.consent').checked=true;
-      T('diagUnlockOnEmail',onSignup(fr2)===true&&!$('fullResult').classList.contains('hidden')&&!$('reviewWrap').classList.contains('hidden')&&!$('scoreTotal').classList.contains('hidden')&&$('plan').textContent.length>10);
+      fr2.querySelector('.contact').value='050-1234567';
+      var diagLockBefore=load().signups.filter(function(s){return s.src==='diagnostic-price-lock';}).length;
+      T('diagPhoneOnlyBlocked',onSignup(fr2)===false&&load().signups.filter(function(s){return s.src==='diagnostic-price-lock';}).length===diagLockBefore);
+      fr2.querySelector('.contact').value='unlock@mail.com';
+      var evBefore=GC_EVENTS.length;
+      T('diagLockOnEmail',onSignup(fr2)===true&&fr2.nextElementSibling.textContent.indexOf('נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1')>-1&&GC_EVENTS.indexOf('email-unlock/'+gcEventRef())>-1&&GC_EVENTS.indexOf('price-lock/'+gcEventRef())>-1&&GC_EVENTS.length>=evBefore+2);
+      T('diagLockLead',(function(){var s=load().signups.filter(function(x){return x.src==='diagnostic-price-lock';})[0];if(!s)return false;var r=leadRecord('signup',s);return r.source.indexOf('diagnostic-price-lock')===0&&r.ref===gcEventRef()&&JSON.parse(r.details).intent==='price-lock';})());
       T('diagOfferAfterResult',document.querySelector('[data-preorder=results]').textContent.indexOf('199')>-1);
-      setResultsLocked(true);show('landing');
+      T('diagKeepsRef',typeof withRef==='function'&&(gcEventRef()==='none'||withRef('mini/').indexOf('ref=')>-1));
+      show('landing');
     })();
 
     /* price-lock waitlist */

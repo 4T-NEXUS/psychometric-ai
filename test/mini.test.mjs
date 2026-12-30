@@ -71,6 +71,38 @@ test("mini flow, share links, diagnostic CTA, and GoatCounter events", function 
   assert.match(home, /href="mini\/"/);
 });
 
+test("mini result has an email-only 199 price lock form", function () {
+  assert.match(html, /שמרו לי 199 ₪ עד 10.2/);
+  assert.match(html, /שמרו לי את המחיר/);
+  assert.match(html, /id="lockEmail"/);
+  assert.match(html, /name="source"[^>]*value="mini-price-lock"|id="lockSource" value="mini-price-lock"/);
+  assert.match(html, /id="lockRef"/);
+  assert.match(html, /נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1/);
+  assert.match(js, /FORM_ALIAS = "106ae2265f5bef623b679fa186ea50b3"/);
+  assert.match(js, /formsubmit\.co\/ajax\//);
+  assert.match(js, /source: "mini-price-lock"/);
+  assert.match(js, /gcEvent\("price-lock"\)/);
+  const resultBlock = html.slice(html.indexOf('id="results"'), html.indexOf('id="selftest"'));
+  assert.ok(resultBlock.indexOf('id="scoreLine"') < resultBlock.indexOf('id="lockForm"'));
+  assert.ok(resultBlock.indexOf('id="lockForm"') < resultBlock.indexOf('id="diagCta"'));
+  assert.ok(resultBlock.indexOf('id="diagCta"') < resultBlock.indexOf('id="shareBtn"'));
+  assert.equal((html.match(/id="lockEmail"/g) || []).length, 1);
+});
+
+test("main diagnostic shows the score without an email gate and uses the 199 lock form", function () {
+  assert.match(home, /id="scoreTotal"/);
+  assert.match(home, /data-src="diagnostic-price-lock"/);
+  assert.match(home, /שמרו לי 199 ₪ עד 10.2/);
+  assert.match(home, /שמרו לי את המחיר/);
+  assert.match(home, /diagnostic-price-lock/);
+  assert.match(home, /gcEvent\('email-unlock'\)/);
+  assert.match(home, /gcEvent\('price-lock'\)/);
+  assert.equal(home.includes('לפתיחת הציון המלא והתכנית'), false);
+  assert.equal(home.includes('data-src="results"'), false);
+  assert.match(home, /data-keep-ref/);
+  assert.match(home, /function withRef/);
+});
+
 test("mini copy avoids banned punctuation and phrases", function () {
   const blob = html + "\n" + js + "\n" + css;
   assert.equal(blob.includes("\u2014"), false);
@@ -78,4 +110,12 @@ test("mini copy avoids banned punctuation and phrases", function () {
   assert.equal(blob.includes("אשמח"), false);
   assert.equal(blob.includes("🙏"), false);
   assert.equal(blob.includes("אל תפספסו"), false);
+});
+
+test("homepage lock copy avoids banned punctuation and phrases", function () {
+  assert.equal(home.includes("\u2014"), false);
+  assert.equal(home.includes("אשמח"), false);
+  assert.equal(home.includes("🙏"), false);
+  assert.equal(home.includes("אל תפספסו"), false);
+  assert.equal(/line-through/.test(home), false);
 });
