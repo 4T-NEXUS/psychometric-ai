@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סט תרגול חינמי | פסיכומטרי בפורמט החדש</title>
+<meta name="description" content="סט תרגול חינמי: 10 שאלות מקוריות. אחרי כל בחירה רואים את התשובה והסבר קצר.">
+<meta property="og:title" content="סט תרגול חינמי | פסיכומטרי בפורמט החדש">
+<meta property="og:description" content="10 שאלות מקוריות לתרגול. אחרי כל בחירה רואים את התשובה והסבר קצר.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://4t-nexus.github.io/psychometric-ai/practice/">
+<meta property="og:image" content="https://4t-nexus.github.io/psychometric-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://4t-nexus.github.io/psychometric-ai/og-image.png">
+<link rel="canonical" href="https://4t-nexus.github.io/psychometric-ai/practice/">
+<link rel="stylesheet" href="../mini/mini.css">
+<style>
+.passage{background:#fffbe6;border:2px solid #e6d27a;border-radius:14px;padding:16px;margin:14px 0;font-size:18px}
+.opt.sel{border-color:var(--brand);background:var(--soft);font-weight:700}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.feedback{margin:8px 0 16px}
+.next-row{margin:8px 0 24px}
+</style>
+</head>
+<body>
+
+<div class="proto">סט תרגול חינמי. בלי הרשמה.</div>
+
+<main id="start">
+  <header class="hero">
+    <div class="wrap">
+      <p class="chip">10 שאלות לתרגול</p>
+      <h1>סט תרגול חינמי מהפורמט החדש</h1>
+      <p class="sub">בוחרים תשובה, ומיד רואים אם צדקתם ומה ההסבר.</p>
+      <button class="btn gold big" id="startBtn" type="button">מתחילים</button>
+      <p class="small">שאלות לדוגמה מקוריות. לא מהבחינה של מאל"ו.</p>
+    </div>
+  </header>
+  <footer><div class="wrap">
+    <p>אתר זה אינו קשור למרכז הארצי לבחינות ולהערכה (מאל"ו).</p>
+    <p><a href="../" data-keep-ref>לדף הראשי</a> · <a href="../mini/" data-keep-ref>למיני מבחן</a></p>
+  </div></footer>
+</main>
+
+<main id="quiz" class="hidden">
+  <div class="topbar"><div class="wrap">
+    <div class="meta">
+      <span id="qCount">שאלה 1 מתוך 10</span>
+      <span class="chip" id="qTopic"></span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </div></div>
+  <div class="wrap" style="padding-top:8px;padding-bottom:40px">
+    <div id="qBody"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="next-row">
+      <button class="btn gold big hidden" id="nextBtn" type="button">השאלה הבאה</button>
+    </div>
+  </div>
+</main>
+
+<main id="results" class="hidden"><div class="wrap results-wrap">
+  <h1>סיימתם את סט התרגול</h1>
+  <div class="card">
+    <p class="small" style="margin:0">ציון בתרגול</p>
+    <div class="score" id="scoreLine">0/10</div>
+    <p class="label" id="scoreLabel"></p>
+  </div>
+  <a class="btn gold big" id="diagCta" href="../#diagnostic">להתחיל את האבחון המלא</a>
+  <button class="btn ghost big" id="againBtn" type="button">לתרגל שוב</button>
+  <p style="margin-top:14px"><a class="btn ghost big" href="../" data-keep-ref>חזרה לדף הראשי</a></p>
+</div></main>
+
+<div id="selftest" class="hidden"></div>
+<noscript><p class="wrap">צריך JavaScript כדי להריץ את סט התרגול.</p></noscript>
+<script src="practice.js"></script>
+<script data-goatcounter="https://psychometric-ai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

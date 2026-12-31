@@ -89,7 +89,8 @@ test("mini events carry the sanitized ref, and each step reached is recorded", {
   assert.equal(ev[0], "mini-start/fb341h2");
   for (let q = 1; q <= 10; q++) assert.ok(ev.includes("mini-q" + q + "/fb341h2"), "missing step " + q);
   assert.ok(ev.includes("mini-finish/fb341h2"));
-  assert.equal(await page.getAttribute("#diagCta", "href"), "../?ref=fb341h2#diagnostic");
+  assert.equal(await page.getAttribute("#fullDiagBtn", "href"), "../?ref=fb341h2#diagnostic");
+  assert.equal(await page.getAttribute("#practiceBtn", "href"), "../practice/?ref=fb341h2");
   const home = await page.$$eval("a[data-keep-ref]", function (as) { return as.map(function (a) { return a.getAttribute("href"); }); });
   assert.ok(home.length >= 2);
   home.forEach(function (h) { assert.equal(h, "../?ref=fb341h2"); });
@@ -113,11 +114,11 @@ test("mini ref is sanitized and defaults to none", { skip }, async function () {
   await page.click("#startBtn");
   ev = await page.evaluate(function () { return window.MINI_TEST.GC_EVENTS; });
   assert.equal(ev[0], "mini-start/none");
-  assert.equal(await page.getAttribute("#diagCta", "href"), "../?ref=mini#diagnostic");
+  assert.equal(await page.getAttribute("#fullDiagBtn", "href"), "../?ref=mini#diagnostic");
   await ctx.close();
 });
 
-test("mini result is shown first, then the 199 lock form is visible on a 375px screen", { skip }, async function () {
+test("mini result is shown first, then the free offer block is visible on a 375px screen", { skip }, async function () {
   const { ctx, page, sent } = await mobilePage(375, 667);
   await page.goto(base + "mini/?ref=fb576h3");
   const start = await page.locator("#startBtn").boundingBox();
@@ -130,25 +131,30 @@ test("mini result is shown first, then the 199 lock form is visible on a 375px s
   await answerAll(page, 7);
   await page.waitForSelector("#results:not(.hidden)");
   assert.match(await page.textContent("#scoreLine"), /^\d+\/10$/);
-  assert.equal(await page.locator("#lockEmail").count(), 1);
-  assert.equal(await page.locator("#results input:not([type=hidden])").count(), 1, "email is the only visible field");
-  assert.equal(await page.getAttribute("#lockSource", "value"), "mini-price-lock");
-  assert.equal(await page.getAttribute("#lockRef", "value"), "fb576h3");
+  assert.equal(await page.locator("#offerEmail").count(), 1);
+  assert.equal(await page.locator("#results input[type=email]").count(), 1, "email is the only email field");
+  assert.equal(await page.getAttribute("#offerSource", "value"), "mini-free-offer");
+  assert.equal(await page.getAttribute("#offerRef", "value"), "fb576h3");
+  assert.equal(await page.locator("#practiceBtn").isVisible(), false, "practice stays quiet until signup");
   const score = await page.locator("#scoreLine").boundingBox();
-  const form = await page.locator("#lockForm").boundingBox();
-  const heading = await page.locator("#lockCard h2").boundingBox();
-  const submit = await page.locator("#lockSubmit").boundingBox();
-  assert.ok(score && form && score.y < form.y, "result stays above the lock form");
-  assert.ok(inViewport(heading, 667), "lock heading visible without awkward scrolling, got " + JSON.stringify(heading));
-  assert.ok(submit && submit.y < 667 + 80, "lock button reachable with a short scroll, got " + JSON.stringify(submit));
-  assert.equal(await page.locator("#diagCta").count(), 1);
-  assert.match(await page.textContent("#diagCta"), /אבחון חינמי מלא/);
-  await page.fill("#lockEmail", "lock@mail.com");
-  await page.click("#lockSubmit");
-  await page.waitForSelector("#lockOk:not(.hidden)");
-  assert.equal(await page.textContent("#lockOk"), "נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1");
+  const form = await page.locator("#offerForm").boundingBox();
+  const heading = await page.locator("#offerCard h2").boundingBox();
+  const email = await page.locator("#offerEmail").boundingBox();
+  const submit = await page.locator("#offerSubmit").boundingBox();
+  assert.ok(score && form && score.y < form.y, "result stays above the offer form");
+  assert.ok(inViewport(heading, 667), "offer heading visible above the fold, got " + JSON.stringify(heading));
+  assert.ok(inViewport(email, 667), "email field visible above the fold, got " + JSON.stringify(email));
+  assert.ok(inViewport(submit, 667), "offer button visible above the fold, got " + JSON.stringify(submit));
+  await page.fill("#offerEmail", "lock@mail.com");
+  await page.click("#offerSubmit");
+  await page.waitForSelector("#offerOk:not(.hidden)");
+  assert.equal(await page.locator("#fullDiagBtn").isVisible(), true);
+  assert.equal(await page.locator("#practiceBtn").isVisible(), true);
+  assert.match(await page.textContent("#fullDiagBtn"), /להתחיל את האבחון המלא/);
+  assert.match(await page.textContent("#practiceBtn"), /לסט התרגול החינמי/);
   const ev = await page.evaluate(function () { return window.MINI_TEST.GC_EVENTS; });
-  assert.ok(ev.includes("price-lock/fb576h3"), JSON.stringify(ev));
+  assert.ok(ev.includes("email-unlock/fb576h3"), JSON.stringify(ev));
+  assert.equal(ev.includes("price-lock/fb576h3"), false, JSON.stringify(ev));
   const posted = sent.filter(function (u) { return /formsubmit\.co/.test(u); });
   assert.ok(posted.length >= 0);
   await ctx.close();
@@ -271,7 +277,7 @@ test("main diagnostic start, steps, and finish carry the ref", { skip }, async f
   await ctx.close();
 });
 
-test("mini lock form posts source and ref through FormSubmit", { skip }, async function () {
+test("mini offer form posts source and ref through FormSubmit", { skip }, async function () {
   const { ctx, page } = await mobilePage(375, 667);
   const bodies = [];
   await page.route(/formsubmit\.co/, async function (route) {
@@ -280,13 +286,60 @@ test("mini lock form posts source and ref through FormSubmit", { skip }, async f
   });
   await page.goto(base + "mini/?demo=result&ref=partner03");
   await page.waitForSelector("#results:not(.hidden)");
-  await page.fill("#lockEmail", "mini@mail.com");
-  await page.click("#lockSubmit");
-  await page.waitForSelector("#lockOk:not(.hidden)");
+  await page.fill("#offerEmail", "mini@mail.com");
+  await page.click("#offerSubmit");
+  await page.waitForSelector("#offerOk:not(.hidden)");
   assert.equal(bodies.length, 1);
   const payload = JSON.parse(bodies[0]);
   assert.equal(payload.contact, "mini@mail.com");
-  assert.equal(payload.source, "mini-price-lock");
+  assert.equal(payload.source, "mini-free-offer");
   assert.equal(payload.ref, "partner03");
+  assert.equal(payload.price_lock, undefined);
+  await ctx.close();
+});
+
+test("mini price lock checkbox adds price_lock and fires the existing event", { skip }, async function () {
+  const { ctx, page } = await mobilePage(375, 667);
+  const bodies = [];
+  await page.route(/formsubmit\.co/, async function (route) {
+    bodies.push(route.request().postData() || "");
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true }) });
+  });
+  await page.goto(base + "mini/?ref=partner03");
+  await page.click("#startBtn");
+  await answerAll(page, 10);
+  await page.waitForSelector("#results:not(.hidden)");
+  await page.check("#priceLockCheck");
+  assert.equal(await page.getAttribute("#priceLockField", "value"), "yes");
+  await page.fill("#offerEmail", "mini@mail.com");
+  await page.click("#offerSubmit");
+  await page.waitForSelector("#offerOk:not(.hidden)");
+  const payload = JSON.parse(bodies[0]);
+  assert.equal(payload.source, "mini-free-offer");
+  assert.equal(payload.price_lock, "yes");
+  const ev = await page.evaluate(function () { return window.MINI_TEST.GC_EVENTS; });
+  assert.ok(ev.includes("email-unlock/partner03"), JSON.stringify(ev));
+  assert.ok(ev.includes("price-lock/partner03"), JSON.stringify(ev));
+  await ctx.close();
+});
+
+test("practice page shows answers, keeps the ref, and records start and finish", { skip }, async function () {
+  const { ctx, page, errors } = await mobilePage(375, 667);
+  await page.goto(base + "practice/?ref=qa-test");
+  await page.click("#startBtn");
+  await page.waitForSelector("#quiz:not(.hidden)");
+  let ev = await page.evaluate(function () { return window.PRACTICE_TEST.GC_EVENTS; });
+  assert.equal(ev[0], "practice-start/qa-test");
+  for (let i = 0; i < 10; i++) {
+    await page.locator("#qBody .opt").first().click();
+    await page.waitForSelector("#feedback:not(.hidden)");
+    assert.match(await page.textContent("#feedback"), /התשובה הנכונה/);
+    await page.click("#nextBtn");
+  }
+  await page.waitForSelector("#results:not(.hidden)");
+  ev = await page.evaluate(function () { return window.PRACTICE_TEST.GC_EVENTS; });
+  assert.ok(ev.includes("practice-finish/qa-test"), JSON.stringify(ev));
+  assert.equal(await page.getAttribute("#diagCta", "href"), "../?ref=qa-test#diagnostic");
+  assert.deepEqual(errors, []);
   await ctx.close();
 });

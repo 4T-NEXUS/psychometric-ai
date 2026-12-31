@@ -58,6 +58,9 @@
   function diagnosticHref() {
     return "../?ref=" + encodeURIComponent(incomingRef()) + "#diagnostic";
   }
+  function practiceHref() {
+    return withRef("../practice/");
+  }
   function gcReady() { return /^[a-z0-9][a-z0-9-]{0,62}$/i.test(GOATCOUNTER_CODE); }
   // Ref for events: letters, digits, dash, underscore, max 40 chars. "none" when missing.
   function eventRef() {
@@ -208,38 +211,55 @@
     var payload = sharePayload();
     $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(payload.full);
     $("fbBtn").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SHARE_URL) + "&quote=" + encodeURIComponent(payload.text);
-    $("diagCta").href = diagnosticHref();
-    $("diagCta").textContent = "אבחון חינמי מלא";
-    fillLockRef();
+    if ($("fullDiagBtn")) {
+      $("fullDiagBtn").href = diagnosticHref();
+      $("fullDiagBtn").textContent = "להתחיל את האבחון המלא";
+    }
+    if ($("practiceBtn")) {
+      $("practiceBtn").href = practiceHref();
+      $("practiceBtn").textContent = "לסט התרגול החינמי";
+    }
+    fillOfferRef();
   }
   function validEmail(v) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
   }
-  function fillLockRef() {
-    if ($("lockRef")) $("lockRef").value = eventRef();
-    if ($("lockSource")) $("lockSource").value = "mini-price-lock";
+  function priceLockChecked() {
+    return !!( $("priceLockCheck") && $("priceLockCheck").checked );
   }
-  function resetLockForm() {
-    var form = $("lockForm");
+  function fillOfferRef() {
+    if ($("offerRef")) $("offerRef").value = eventRef();
+    if ($("offerSource")) $("offerSource").value = "mini-free-offer";
+    if ($("priceLockField")) $("priceLockField").value = priceLockChecked() ? "yes" : "";
+  }
+  function resetOfferForm() {
+    var form = $("offerForm");
     if (!form) return;
     form.classList.remove("hidden");
     form.reset();
-    fillLockRef();
-    $("lockErr").textContent = "";
-    $("lockOk").classList.add("hidden");
-    $("lockSubmit").disabled = false;
+    fillOfferRef();
+    $("offerErr").textContent = "";
+    $("offerOk").classList.add("hidden");
+    $("offerSubmit").disabled = false;
   }
-  function sendLockLead(email) {
+  function sendOfferLead(email) {
     if (new URLSearchParams(location.search).get("selftest") === "1") return Promise.resolve(true);
+    var locked = priceLockChecked();
     var rec = {
       event: "signup",
       contact: email,
       contactType: "email",
-      source: "mini-price-lock",
+      source: "mini-free-offer",
       ref: eventRef(),
-      details: JSON.stringify({ intent: "price-lock", price: 199, ref: eventRef(), score: state.score }),
+      details: JSON.stringify({
+        intent: "free-offer",
+        ref: eventRef(),
+        score: state.score,
+        price_lock: locked ? "yes" : ""
+      }),
       at: new Date().toISOString()
     };
+    if (locked) rec.price_lock = "yes";
     return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FORM_ALIAS), {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -250,22 +270,28 @@
       return true;
     });
   }
-  function onLockSubmit(e) {
+  function onOfferSubmit(e) {
     e.preventDefault();
-    var email = $("lockEmail").value.trim();
-    var err = $("lockErr");
+    var email = $("offerEmail").value.trim();
+    var err = $("offerErr");
     if (!validEmail(email)) {
       err.textContent = "נא להזין אימייל תקין.";
       return;
     }
     err.textContent = "";
-    $("lockSubmit").disabled = true;
-    sendLockLead(email).then(function () {
-      $("lockForm").classList.add("hidden");
-      $("lockOk").classList.remove("hidden");
-      if (!state.demo) gcEvent("price-lock");
+    fillOfferRef();
+    $("offerSubmit").disabled = true;
+    var locked = priceLockChecked();
+    sendOfferLead(email).then(function () {
+      $("offerForm").classList.add("hidden");
+      $("offerOk").classList.remove("hidden");
+      wireShare();
+      if (!state.demo) {
+        gcEvent("email-unlock");
+        if (locked) gcEvent("price-lock");
+      }
     }).catch(function () {
-      $("lockSubmit").disabled = false;
+      $("offerSubmit").disabled = false;
       err.textContent = "לא הצלחנו לשמור. נסו שוב.";
     });
   }
@@ -283,7 +309,7 @@
     $("scoreLabel").textContent = scoreLabel(state.score);
     $("timeLine").textContent = "זמן: " + state.usedSec + " שניות מתוך 60";
     $("copyStatus").textContent = "";
-    resetLockForm();
+    resetOfferForm();
     wireShare();
     renderReview();
     show("results");
@@ -373,15 +399,17 @@
     T("mixDomains", questions.filter(function (q) { return q.domain === "quant"; }).length === 5 && questions.filter(function (q) { return q.domain === "verbal"; }).length === 5);
     T("easyMedium", questions.every(function (q) { return q.difficulty >= 1 && q.difficulty <= 2; }));
     T("startCopy", document.body.textContent.indexOf("יש לכם 60 שניות? 10 שאלות. בלי מחשבון.") > -1);
-    T("ctaCopy", $("diagCta").textContent.indexOf("אבחון חינמי מלא") > -1);
+    T("ctaCopy", $("fullDiagBtn").textContent.indexOf("להתחיל את האבחון המלא") > -1 && $("practiceBtn").textContent.indexOf("לסט התרגול החינמי") > -1);
     T("defaultRef", diagnosticHref().indexOf("ref=mini") > -1 || diagnosticHref().indexOf("ref=") > -1);
     T("shareUrl", SHARE_URL === "https://4t-nexus.github.io/psychometric-ai/mini/?ref=share");
     T("labels", scoreLabel(2) && scoreLabel(5) && scoreLabel(7) && scoreLabel(10));
     T("noDash", document.documentElement.innerHTML.indexOf("\u2014") === -1 && document.documentElement.innerHTML.indexOf("\u2013") === -1);
-    T("lockCopy", document.body.textContent.indexOf("שמרו לי 199 ₪ עד 10.2") > -1 && $("lockSubmit").textContent === "שמרו לי את המחיר");
-    T("lockFields", $("lockSource").value === "mini-price-lock" && $("lockEmail") && $("lockForm").querySelectorAll("input:not([type=hidden])").length === 1);
+    T("offerCopy", document.body.textContent.indexOf("קבלו את האבחון המלא ותרגול חינמי") > -1 && $("offerSubmit").textContent === "שלחו לי");
+    T("offerBullets", document.body.textContent.indexOf("אבחון מלא: 15 שאלות, ציון משוער ופירוק לפי נושא") > -1 && document.body.textContent.indexOf("סט תרגול חינמי מהפורמט החדש") > -1 && document.body.textContent.indexOf("עדכון כשהקורס נפתח ב-15.1") > -1);
+    T("offerFields", $("offerSource").value === "mini-free-offer" && $("offerEmail") && $("offerForm").querySelectorAll("input[type=email]").length === 1);
+    T("lockLine", document.body.textContent.indexOf("רוצים לשמור מחיר השקה 199 ₪ עד 10.2? סמנו כאן") > -1 && $("priceLockCheck") && $("priceLockField"));
     T("lockAlias", FORM_ALIAS === "106ae2265f5bef623b679fa186ea50b3");
-    T("lockOkCopy", $("lockOk").textContent === "נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1");
+    T("offerOkCopy", $("offerOk").textContent.indexOf("אפשר להתחיל עכשיו.") > -1 && $("fullDiagBtn") && $("practiceBtn"));
     $("selftest").textContent = "SELFTEST " + out.join(" ");
     $("selftest").classList.remove("hidden");
   }
@@ -400,8 +428,9 @@
   }
 
   $("startBtn").onclick = startQuiz;
-  if ($("lockForm")) $("lockForm").addEventListener("submit", onLockSubmit);
-  fillLockRef();
+  if ($("offerForm")) $("offerForm").addEventListener("submit", onOfferSubmit);
+  if ($("priceLockCheck")) $("priceLockCheck").addEventListener("change", fillOfferRef);
+  fillOfferRef();
   if ($("earlyBtn")) $("earlyBtn").onclick = finishEarly;
   window.addEventListener("pagehide", onLeave);
   $("againBtn").onclick = startQuiz;
@@ -416,7 +445,8 @@
   });
 
   gcLoad();
-  $("diagCta").href = diagnosticHref();
+  if ($("fullDiagBtn")) $("fullDiagBtn").href = diagnosticHref();
+  if ($("practiceBtn")) $("practiceBtn").href = practiceHref();
   wireHomeLinks();
   loadQuestions().then(function () {
     applyDemo();
@@ -435,6 +465,7 @@
     eventRef: eventRef,
     withRef: withRef,
     diagnosticHref: diagnosticHref,
+    practiceHref: practiceHref,
     FORM_ALIAS: FORM_ALIAS,
     validEmail: validEmail,
     GC_EVENTS: GC_EVENTS

@@ -41,10 +41,15 @@ p{margin:0 0 12px}
 .rev.bad{background:var(--badbg);border-color:var(--bad)}
 .explain{background:#fff;border-radius:10px;padding:10px 14px;margin-top:10px;border:2px dashed var(--brand)}
 .earlybar{background:#fff}.early{display:block;margin:6px 0 0 auto;background:#fff;color:var(--brand);border:2px solid var(--brand);border-radius:12px;padding:4px 12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;min-height:38px}
-.card.next{margin-top:4px}
-.card.lock{border-color:var(--brand);background:#fff}
-.card.lock h2{margin-bottom:8px}
-.card.lock label{display:block;font-weight:700;margin:0 0 4px}
+.card.offer{border-color:var(--brand);background:#fff}
+.card.offer h2{margin-bottom:8px}
+.card.offer label[for=offerEmail]{display:block;font-weight:700;margin:0 0 4px}
+.offer-bullets{margin:12px 0 0;padding:0 22px 0 0}
+.offer-bullets li{margin:0 0 6px;font-size:16px;line-height:1.45}
+.lock-line{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.4;margin:0 0 16px;font-weight:600}
+.lock-line input{margin-top:3px;width:18px;height:18px;flex:none}
+#offerOk p{margin:0 0 10px}
+#offerOk .btn{margin-top:10px}
 input[type=email],input[type=text]{width:100%;font:inherit;padding:12px 14px;border:3px solid var(--line);border-radius:12px;margin:0 0 8px;min-height:52px;direction:ltr;text-align:right}
 .err{color:var(--bad);font-weight:700;min-height:1.2em;margin:0 0 8px}
 .okmsg{font-weight:800;margin:0}
@@ -66,5 +71,10 @@ footer a{color:var(--brand);font-weight:700}
   #results .score{font-size:2.35rem}
   #results .label{font-size:1.05rem;margin-top:4px}
   #results .btn{padding:14px 18px;min-height:52px}
+  #results .card.offer{padding:12px}
+  #results .card.offer h2{font-size:1.15rem;margin-bottom:6px}
+  #results .offer-bullets{margin-top:8px}
+  #results .offer-bullets li{font-size:15px;margin-bottom:4px}
+  #results .lock-line{margin-top:8px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}.progress>i{transition:none}}

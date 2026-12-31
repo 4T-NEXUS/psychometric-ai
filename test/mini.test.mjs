@@ -7,6 +7,8 @@ const js = readFileSync(new URL("../mini/mini.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../mini/mini.css", import.meta.url), "utf8");
 const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+const practiceHtml = readFileSync(new URL("../practice/index.html", import.meta.url), "utf8");
+const practiceJs = readFileSync(new URL("../practice/practice.js", import.meta.url), "utf8");
 const bank = JSON.parse(readFileSync(new URL("../app/sample-questions.json", import.meta.url), "utf8"));
 const byId = Object.fromEntries(bank.questions.map(function (q) { return [q.id, q]; }));
 
@@ -56,8 +58,8 @@ test("mini flow, share links, diagnostic CTA, and GoatCounter events", function 
   assert.match(js, /facebook\.com\/sharer\/sharer\.php/);
   assert.match(js, /navigator\.share/);
   assert.match(js, /bdi dir="ltr"/);
-  assert.match(html, /אבחון חינמי מלא/);
-  assert.match(html, /רוצים לדעת איפה אתם עומדים באמת\?/);
+  assert.match(html, /להתחיל את האבחון המלא/);
+  assert.match(html, /לסט התרגול החינמי/);
   assert.match(js, /return cleaned \|\| "mini"/);
   assert.match(js, /return cleaned \|\| "none"/);
   assert.match(js, /name \+ "\/" \+ eventRef\(\)/);
@@ -71,22 +73,56 @@ test("mini flow, share links, diagnostic CTA, and GoatCounter events", function 
   assert.match(home, /href="mini\/"/);
 });
 
-test("mini result has an email-only 199 price lock form", function () {
-  assert.match(html, /שמרו לי 199 ₪ עד 10.2/);
-  assert.match(html, /שמרו לי את המחיר/);
-  assert.match(html, /id="lockEmail"/);
-  assert.match(html, /name="source"[^>]*value="mini-price-lock"|id="lockSource" value="mini-price-lock"/);
-  assert.match(html, /id="lockRef"/);
-  assert.match(html, /נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1/);
+test("mini result offers a free diagnostic and practice set for an email", function () {
+  assert.match(html, /קבלו את האבחון המלא ותרגול חינמי/);
+  assert.match(html, /שלחו לי/);
+  assert.match(html, /אבחון מלא: 15 שאלות, ציון משוער ופירוק לפי נושא/);
+  assert.match(html, /סט תרגול חינמי מהפורמט החדש/);
+  assert.match(html, /עדכון כשהקורס נפתח ב-15.1/);
+  assert.match(html, /id="offerEmail"/);
+  assert.match(html, /id="offerSource" value="mini-free-offer"/);
+  assert.match(html, /id="offerRef"/);
+  assert.match(html, /רוצים לשמור מחיר השקה 199 ₪ עד 10.2\? סמנו כאן/);
+  assert.match(html, /id="priceLockCheck"/);
+  assert.match(html, /id="priceLockField"/);
+  assert.match(html, /id="fullDiagBtn"/);
+  assert.match(html, /id="practiceBtn"/);
+  assert.match(html, /href="\.\.\/practice\/"/);
+  assert.equal(html.includes("שמרו לי את המחיר"), false);
+  assert.equal(html.includes("שבועי"), false);
   assert.match(js, /FORM_ALIAS = "106ae2265f5bef623b679fa186ea50b3"/);
   assert.match(js, /formsubmit\.co\/ajax\//);
-  assert.match(js, /source: "mini-price-lock"/);
+  assert.match(js, /source: "mini-free-offer"/);
+  assert.match(js, /gcEvent\("email-unlock"\)/);
   assert.match(js, /gcEvent\("price-lock"\)/);
+  assert.match(js, /price_lock/);
   const resultBlock = html.slice(html.indexOf('id="results"'), html.indexOf('id="selftest"'));
-  assert.ok(resultBlock.indexOf('id="scoreLine"') < resultBlock.indexOf('id="lockForm"'));
-  assert.ok(resultBlock.indexOf('id="lockForm"') < resultBlock.indexOf('id="diagCta"'));
-  assert.ok(resultBlock.indexOf('id="diagCta"') < resultBlock.indexOf('id="shareBtn"'));
-  assert.equal((html.match(/id="lockEmail"/g) || []).length, 1);
+  assert.ok(resultBlock.indexOf('id="scoreLine"') < resultBlock.indexOf('id="offerForm"'));
+  assert.ok(resultBlock.indexOf('id="offerForm"') < resultBlock.indexOf('id="priceLockCheck"'));
+  assert.ok(resultBlock.indexOf('id="offerOk"') < resultBlock.indexOf('id="shareBtn"'));
+  assert.equal((html.match(/id="offerEmail"/g) || []).length, 1);
+  assert.equal((html.match(/<input type="email"/g) || []).length, 1);
+});
+
+test("practice set uses 10 public sample questions and records start and finish", function () {
+  const idsMatch = practiceJs.match(/var QUESTION_IDS = \[([\s\S]*?)\];/);
+  const practiceIds = idsMatch ? [...idsMatch[1].matchAll(/"([^"]+)"/g)].map(function (m) { return m[1]; }) : [];
+  assert.equal(practiceIds.length, 10);
+  assert.equal(new Set(practiceIds).size, 10);
+  practiceIds.forEach(function (id) {
+    assert.ok(byId[id], "missing sample question " + id);
+    assert.equal(byId[id].kind, "mcq");
+    assert.equal(byId[id].sample, true);
+    assert.ok(byId[id].explanation);
+  });
+  assert.match(practiceHtml, /<html lang="he" dir="rtl">/);
+  assert.match(practiceHtml, /סט תרגול חינמי מהפורמט החדש/);
+  assert.match(practiceJs, /gcEvent\("practice-start"\)/);
+  assert.match(practiceJs, /gcEvent\("practice-finish"\)/);
+  assert.match(practiceJs, /name \+ "\/" \+ eventRef\(\)/);
+  assert.match(practiceJs, /sample-questions\.json/);
+  assert.match(sitemap, /https:\/\/4t-nexus\.github\.io\/psychometric-ai\/practice\//);
+  assert.equal(practiceHtml.includes("אימייל"), false);
 });
 
 test("main diagnostic shows the score without an email gate and uses the 199 lock form", function () {
@@ -104,7 +140,7 @@ test("main diagnostic shows the score without an email gate and uses the 199 loc
 });
 
 test("mini copy avoids banned punctuation and phrases", function () {
-  const blob = html + "\n" + js + "\n" + css;
+  const blob = html + "\n" + js + "\n" + css + "\n" + practiceHtml + "\n" + practiceJs;
   assert.equal(blob.includes("\u2014"), false);
   assert.equal(blob.includes("\u2013"), false);
   assert.equal(blob.includes("אשמח"), false);
