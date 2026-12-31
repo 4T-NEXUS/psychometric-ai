@@ -62,23 +62,33 @@
     <p class="small" id="timeLine"></p>
   </div>
 
-  <div class="card lock" id="lockCard">
-    <h2>שמרו לי 199 ₪ עד 10.2</h2>
-    <form id="lockForm" novalidate>
-      <input type="hidden" name="source" id="lockSource" value="mini-price-lock">
-      <input type="hidden" name="ref" id="lockRef" value="">
-      <label for="lockEmail">אימייל</label>
-      <input type="email" id="lockEmail" class="contact" name="email" placeholder="name@mail.com" autocomplete="email" inputmode="email">
-      <div class="err" id="lockErr" role="alert"></div>
-      <button class="btn big" id="lockSubmit" type="submit">שמרו לי את המחיר</button>
+  <div id="offerBlock">
+    <form id="offerForm" novalidate>
+      <div class="card offer" id="offerCard">
+        <h2>קבלו את האבחון המלא ותרגול חינמי</h2>
+        <input type="hidden" name="source" id="offerSource" value="mini-free-offer">
+        <input type="hidden" name="ref" id="offerRef" value="">
+        <input type="hidden" name="price_lock" id="priceLockField" value="">
+        <label for="offerEmail">אימייל</label>
+        <input type="email" id="offerEmail" class="contact" name="email" placeholder="name@mail.com" autocomplete="email" inputmode="email">
+        <div class="err" id="offerErr" role="alert"></div>
+        <button class="btn gold big" id="offerSubmit" type="submit">שלחו לי</button>
+        <ul class="offer-bullets">
+          <li>אבחון מלא: 15 שאלות, ציון משוער ופירוק לפי נושא</li>
+          <li>סט תרגול חינמי מהפורמט החדש</li>
+          <li>עדכון כשהקורס נפתח ב-15.1</li>
+        </ul>
+      </div>
+      <label class="lock-line" for="priceLockCheck">
+        <input type="checkbox" id="priceLockCheck">
+        <span>רוצים לשמור מחיר השקה 199 ₪ עד 10.2? סמנו כאן</span>
+      </label>
     </form>
-    <p class="okmsg hidden" id="lockOk" role="status">נשמר. נשלח עדכון כשההרשמה נפתחת ב-15.1</p>
-  </div>
-
-  <div class="card next" style="border-color:var(--brand)">
-    <h2>רוצים לדעת איפה אתם עומדים באמת?</h2>
-    <p>אבחון חינמי מלא של 15 שאלות, עם תוצאה לפי תחום.</p>
-    <a class="btn gold big" id="diagCta" href="../#diagnostic">אבחון חינמי מלא</a>
+    <div class="okmsg hidden" id="offerOk" role="status">
+      <p>אפשר להתחיל עכשיו.</p>
+      <a class="btn gold big" id="fullDiagBtn" href="../#diagnostic">להתחיל את האבחון המלא</a>
+      <a class="btn big" id="practiceBtn" href="../practice/">לסט התרגול החינמי</a>
+    </div>
   </div>
 
   <button class="btn ghost big" id="shareBtn" type="button">שתפו את התוצאה</button>
